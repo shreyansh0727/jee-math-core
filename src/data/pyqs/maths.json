@@ -197,5 +197,76 @@
       "$r=(\\tan9^\\circ+\\tan81^\\circ)+(\\tan27^\\circ+\\tan63^\\circ)=\\frac{2}{\\sin18^\\circ}+\\frac{2}{\\sin54^\\circ}=2(\\sqrt5+1)+2(\\sqrt5-1)=4\\sqrt5$.",
       "$pqr=2\\times6\\times4\\sqrt5=48\\sqrt5$."
     ]
+  },
+  {
+    "id": "pyq-maths-2025-jan22s1-01",
+    "subject": "maths",
+    "chapterId": "threed",
+    "patternId": "threed-skew",
+    "year": 2025,
+    "session": "22 Jan 2025, Shift 1",
+    "sourceLabel": "JEE Main 2025 (22 Jan Shift 1) Mathematics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/23/12244-JEE-Main-2025-Question-Papers-With-Solutions-22-01-2025_Shift_1-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "The shortest distance between the lines $\\frac{x-1}{2}=\\frac{y-2}{3}=\\frac{z-1}{4}$ and $\\frac{x+2}{7}=\\frac{y-2}{8}=\\frac{z+1}{2}$ is",
+    "options": [
+      "$\\frac{88}{\\sqrt{1277}}$",
+      "$\\frac{78}{\\sqrt{1277}}$",
+      "$\\frac{66}{\\sqrt{1277}}$",
+      "$\\frac{55}{\\sqrt{1277}}$"
+    ],
+    "answer": 0,
+    "hint": "Both lines are skew, so project the vector joining one point on each line onto $\\vec b_1\\times\\vec b_2$.",
+    "solution": [
+      "The lines pass through $\\vec a_1=(1,2,1)$ and $\\vec a_2=(-2,2,-1)$ with directions $\\vec b_1=(2,3,4)$ and $\\vec b_2=(7,8,2)$, so $\\vec a_2-\\vec a_1=(-3,0,-2)$.",
+      "$\\vec b_1\\times\\vec b_2=\\begin{vmatrix}\\hat i&\\hat j&\\hat k\\\\2&3&4\\\\7&8&2\\end{vmatrix}=-26\\hat i+24\\hat j-5\\hat k$, so $|\\vec b_1\\times\\vec b_2|=\\sqrt{676+576+25}=\\sqrt{1277}$.",
+      "$d=\\frac{|(\\vec a_2-\\vec a_1)\\cdot(\\vec b_1\\times\\vec b_2)|}{|\\vec b_1\\times\\vec b_2|}=\\frac{|78+10|}{\\sqrt{1277}}=\\frac{88}{\\sqrt{1277}}$."
+    ]
+  },
+  {
+    "id": "pyq-maths-2025-jan22s1-02",
+    "subject": "maths",
+    "chapterId": "vectors",
+    "patternId": "vectors-products",
+    "year": 2025,
+    "session": "22 Jan 2025, Shift 1",
+    "sourceLabel": "JEE Main 2025 (22 Jan Shift 1) Mathematics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/23/12244-JEE-Main-2025-Question-Papers-With-Solutions-22-01-2025_Shift_1-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "Let $\\vec b=\\lambda\\hat i+4\\hat k$ with $\\lambda>0$, and let the projection vector of $\\vec b$ on $\\vec a=2\\hat i+2\\hat j-\\hat k$ be $\\vec c$. If $|\\vec a+\\vec c|=7$, then the area of the parallelogram formed by $\\vec b$ and $\\vec c$ is",
+    "options": [
+      "$8$",
+      "$16$",
+      "$32$",
+      "$64$"
+    ],
+    "answer": 2,
+    "hint": "Write $\\vec c=\\frac{\\vec b\\cdot\\vec a}{|\\vec a|^2}\\vec a$, fix $\\lambda$ from $|\\vec a+\\vec c|=7$, then use area $=|\\vec b\\times\\vec c|$.",
+    "solution": [
+      "$|\\vec a|^2=9$ and $\\vec b\\cdot\\vec a=2\\lambda-4$, so $\\vec c=\\frac{2\\lambda-4}{9}\\,\\vec a$.",
+      "$\\vec a+\\vec c=\\left(1+\\frac{2\\lambda-4}{9}\\right)\\vec a=\\frac{2\\lambda+5}{9}\\,\\vec a$, so $|\\vec a+\\vec c|=\\frac{2\\lambda+5}{3}=7$, giving $\\lambda=8$.",
+      "Then $\\vec c=\\frac{4}{3}\\vec a=\\frac{8}{3}\\hat i+\\frac{8}{3}\\hat j-\\frac{4}{3}\\hat k$ and $\\vec b=8\\hat i+4\\hat k$.",
+      "$\\vec b\\times\\vec c=-\\frac{32}{3}\\hat i+\\frac{64}{3}\\hat j+\\frac{64}{3}\\hat k$, so the area is $|\\vec b\\times\\vec c|=\\frac{32}{3}\\sqrt{1+4+4}=32$."
+    ]
+  },
+  {
+    "id": "pyq-maths-2025-jan22s1-03",
+    "subject": "maths",
+    "chapterId": "matrices",
+    "patternId": "matrix-adjoint",
+    "year": 2025,
+    "session": "22 Jan 2025, Shift 1",
+    "sourceLabel": "JEE Main 2025 (22 Jan Shift 1) Mathematics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/23/12244-JEE-Main-2025-Question-Papers-With-Solutions-22-01-2025_Shift_1-PDF-Download.pdf",
+    "type": "numerical",
+    "prompt": "Let $A$ be a $3\\times3$ matrix with $\\det(A)=-2$. If $\\det\\bigl(3\\,\\operatorname{adj}(-6\\,\\operatorname{adj}(3A))\\bigr)=2^m\\cdot3^n$ with $m\\ge n$, then $4m+2n$ is equal to",
+    "answer": 104,
+    "hint": "For $3\\times3$ matrices use $\\det(kM)=k^3\\det M$, $\\operatorname{adj}(kM)=k^2\\operatorname{adj}M$ and $\\det(\\operatorname{adj}M)=(\\det M)^2$.",
+    "solution": [
+      "$\\det(3A)=3^3(-2)=-54$, so $\\det\\bigl(\\operatorname{adj}(3A)\\bigr)=(-54)^2=2916$.",
+      "$\\det\\bigl(-6\\operatorname{adj}(3A)\\bigr)=(-6)^3\\cdot2916=-216\\cdot2916$, hence $\\det\\bigl(\\operatorname{adj}(-6\\operatorname{adj}(3A))\\bigr)=(216\\cdot2916)^2$.",
+      "Multiplying by $3^3$: $\\det\\bigl(3\\operatorname{adj}(-6\\operatorname{adj}(3A))\\bigr)=3^3(216\\cdot2916)^2=3^3(2^5 3^9)^2=2^{10}3^{21}$.",
+      "So $m=21$ and $n=10$, giving $4m+2n=84+20=104$."
+    ]
   }
 ]
