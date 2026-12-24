@@ -214,5 +214,80 @@
       "Gases have much weaker intermolecular forces than liquids, so gas viscosity is lower: Statement I is true.",
       "Insoluble impurities such as oil or dust reduce surface tension: Statement II is true."
     ]
+  },
+  {
+    "id": "pyq-physics-2025-jan22s1-01",
+    "subject": "physics",
+    "chapterId": "phy-rotational",
+    "patternId": "phy-rotational-torque",
+    "year": 2025,
+    "session": "22 Jan 2025, Shift 1",
+    "sourceLabel": "JEE Main 2025 (22 Jan Shift 1) Physics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/23/12244-JEE-Main-2025-Question-Papers-With-Solutions-22-01-2025_Shift_1-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "From a solid sphere of mass $M$ and radius $R$, a spherical cavity of radius $\\frac{R}{2}$ is carved out. The moment of inertia of the remaining body about the axis passing through the centre of the sphere and the centre of the cavity is",
+    "options": [
+      "$\\frac{31}{48}MR^2$",
+      "$\\frac{31}{80}MR^2$",
+      "$\\frac{13}{32}MR^2$",
+      "$\\frac{21}{32}MR^2$"
+    ],
+    "answer": 1,
+    "hint": "Subtract the cavity from the full sphere; the axis passes through the cavity centre, so no parallel-axis term is needed.",
+    "solution": [
+      "The full sphere has $I=\\frac{2}{5}MR^2$ about any diameter.",
+      "The cavity has radius $\\frac{R}{2}$, so it carries mass $\\frac{M}{8}$ and $I_{\\text{cav}}=\\frac{2}{5}\\cdot\\frac{M}{8}\\left(\\frac{R}{2}\\right)^2=\\frac{MR^2}{80}$ about its own centre.",
+      "The axis already passes through that centre, so $I=\\frac{2}{5}MR^2-\\frac{MR^2}{80}=\\frac{32-1}{80}MR^2=\\frac{31}{80}MR^2$."
+    ]
+  },
+  {
+    "id": "pyq-physics-2025-jan22s1-02",
+    "subject": "physics",
+    "chapterId": "phy-shm-waves",
+    "patternId": "phy-waves",
+    "year": 2025,
+    "session": "22 Jan 2025, Shift 1",
+    "sourceLabel": "JEE Main 2025 (22 Jan Shift 1) Physics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/23/12244-JEE-Main-2025-Question-Papers-With-Solutions-22-01-2025_Shift_1-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "A closed organ pipe resonates in its $9^{\\text{th}}$ harmonic with the $4^{\\text{th}}$ harmonic of an open organ pipe. If the closed pipe has length $L_c=10\\ \\text{cm}$, then the length $L_0$ of the open pipe is",
+    "options": [
+      "$15\\ \\text{cm}$",
+      "$\\frac{100}{9}\\ \\text{cm}$",
+      "$\\frac{110}{7}\\ \\text{cm}$",
+      "$\\frac{80}{9}\\ \\text{cm}$"
+    ],
+    "answer": 3,
+    "hint": "A closed pipe has $f_n=\\frac{nv}{4L_c}$ for odd $n$, while an open pipe has $f_n=\\frac{nv}{2L_0}$.",
+    "solution": [
+      "$9^{\\text{th}}$ harmonic of the closed pipe: $f=\\frac{9v}{4L_c}$. $4^{\\text{th}}$ harmonic of the open pipe: $f=\\frac{4v}{2L_0}=\\frac{2v}{L_0}$.",
+      "Resonance means $\\frac{9v}{4L_c}=\\frac{2v}{L_0}$, so $L_0=\\frac{8L_c}{9}$.",
+      "Hence $L_0=\\frac{8\\times10}{9}=\\frac{80}{9}\\ \\text{cm}$."
+    ]
+  },
+  {
+    "id": "pyq-physics-2025-jan22s1-03",
+    "subject": "physics",
+    "chapterId": "phy-modern",
+    "patternId": "phy-modern-photoelectric",
+    "year": 2025,
+    "session": "22 Jan 2025, Shift 1",
+    "sourceLabel": "JEE Main 2025 (22 Jan Shift 1) Physics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/23/12244-JEE-Main-2025-Question-Papers-With-Solutions-22-01-2025_Shift_1-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "Light of wavelength $550\\ \\text{nm}$ falls on the surfaces of cerium and lithium, whose work functions are $1.9\\ \\text{eV}$ and $2.5\\ \\text{eV}$ respectively. Photoelectrons are ejected",
+    "options": [
+      "from cerium only",
+      "from lithium only",
+      "from both of them",
+      "from neither of them"
+    ],
+    "answer": 0,
+    "hint": "Get the photon energy from $E(\\text{eV})=\\frac{1240}{\\lambda(\\text{nm})}$ and compare it with each work function.",
+    "solution": [
+      "Photon energy $E=\\frac{1240}{550}\\approx2.25\\ \\text{eV}$.",
+      "$2.25\\ \\text{eV}>1.9\\ \\text{eV}$ (cerium) but $2.25\\ \\text{eV}<2.5\\ \\text{eV}$ (lithium).",
+      "Emission occurs only from cerium."
+    ]
   }
 ]
