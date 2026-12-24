@@ -15,11 +15,13 @@ concurrency:
 jobs:
   validate-and-merge:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
     steps:
-      - name: Checkout content-staging
+      - name: Checkout staging
         uses: actions/checkout@v7
         with:
-          ref: content-staging
           fetch-depth: 0
       - name: Set up Node
         uses: actions/setup-node@v7
@@ -27,26 +29,34 @@ jobs:
           node-version: 22
           cache: npm
       - name: Only PYQ bank files may change
+        id: scope
         run: |
           git fetch origin main
           changed="$(git diff --name-only origin/main...HEAD)"
           echo "Changed files against main:"
           printf '%s\n' "$changed"
+          if [ -z "$changed" ]; then
+            echo "content-staging matches main; nothing to ingest."
+            echo "has_changes=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "has_changes=true" >> "$GITHUB_OUTPUT"
           bad="$(printf '%s\n' "$changed" | grep -vE '^src/data/pyqs/(maths|physics|chemistry)\.json$' | sed '/^$/d' || true)"
           if [ -n "$bad" ]; then
             echo "::error::content-staging may only change src/data/pyqs/{maths,physics,chemistry}.json"
             printf 'Unexpected files:\n%s\n' "$bad"
             exit 1
           fi
-          if [ -z "$changed" ]; then
-            echo "::error::content-staging has no changes against main"
-            exit 1
-          fi
       - name: Install dependencies
+        if: steps.scope.outputs.has_changes == 'true'
         run: npm ci
       - name: Validate content
+        if: steps.scope.outputs.has_changes == 'true'
         run: npm run validate
-      - name: Merge into main
+      - name: Merge into main and trigger deploy
+        if: steps.scope.outputs.has_changes == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -54,11 +64,7 @@ jobs:
           git merge --no-ff -m "content: merge content-staging ($(git rev-parse --short content-staging))" content-staging
           git push origin main
           git push origin --delete content-staging || true
-
-  deploy:
-    needs: validate-and-merge
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    uses: ./.github/workflows/deploy.yml
+          # Pushes made with GITHUB_TOKEN do not fire `on: push`, so dispatch the
+          # deploy workflow on main explicitly; the github-pages environment only
+          # allows deployments from the main branch.
+          gh workflow run deploy.yml --ref main
