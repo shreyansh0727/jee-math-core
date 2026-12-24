@@ -13,10 +13,11 @@ import {
 } from 'lucide-react'
 import { Ring } from '../components/Ring'
 import { ScoreSimulator } from '../components/ScoreSimulator'
+import { RevisionCard } from '../components/Daily'
 import { useStore } from '../store'
-import { coreExpectedQ } from '../data/chapters'
-import { planWeeks } from '../data/plan'
-import { corePatterns } from '../data/patterns'
+import type { SubjectId } from '../types'
+import { getSubjectContent } from '../data/content'
+import { getSubjectMeta } from '../data/subjects'
 import {
   getActivitySeries,
   getChapterProgress,
@@ -24,7 +25,6 @@ import {
   getCoreProgress,
   getCoreRouteProgress,
   getPlanState,
-  getReadiness,
   getStreak,
   getWeekProgress,
 } from '../selectors'
@@ -35,34 +35,43 @@ import {
   getPipelineOverview,
   stageLabel,
 } from '../pipeline'
+import { getProjection } from '../projection'
+import { getRevisionQueue, getSubjectWarmup } from '../daily'
 import { pct, prettyDate } from '../utils'
 
-const readinessParts = [
-  { key: 'formulaScore', label: 'Formula recall', weight: 30 },
-  { key: 'patternScore', label: 'Pattern mastery', weight: 35 },
-  { key: 'practiceScore', label: 'Practice reps', weight: 20 },
-  { key: 'mockScore', label: 'Latest mock', weight: 15 },
-] as const
+function num1(value: number): string {
+  const rounded = Math.round(value * 10) / 10
+  return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1)
+}
 
-export function Dashboard() {
+export function Dashboard({ subject }: { subject: SubjectId }) {
   const { state, toggleMission } = useStore()
   const [weekId, setWeekId] = useState<number | null>(null)
-  const plan = getPlanState(state)
-  const readiness = getReadiness(state)
-  const projected = Math.round(readiness.score * 60)
-  const core = getCoreProgress(state)
-  const routeProgress = getCoreRouteProgress(state)
-  const banked = getCoreBankedEstimate(state)
+  const content = getSubjectContent(subject)
+  const meta = getSubjectMeta(subject)
+  const plan = getPlanState(state, subject)
+  const projection = getProjection(state, subject)
+  const projected = Math.round(projection.projected)
+  const cleanAnswers = Math.ceil(meta.targetMarks / 4)
+  const core = getCoreProgress(state, subject)
+  const routeProgress = getCoreRouteProgress(state, subject)
+  const banked = getCoreBankedEstimate(state, subject)
   const streak = getStreak(state)
   const activity = getActivitySeries(state, plan.today, 14)
-  const activeWeek = planWeeks.find((week) => week.id === (weekId ?? plan.week.id)) ?? plan.week
-  const weekProgress = getWeekProgress(state, activeWeek.id)
+  const activeWeek = content.plan.weeks.find((week) => week.id === (weekId ?? plan.week.id)) ?? plan.week
+  const weekProgress = getWeekProgress(state, subject, activeWeek.id)
   const maxActivity = Math.max(1, ...activity.map((day) => day.total))
   const doneCount = plan.missions.filter((mission) => plan.missionsDone.includes(mission.id)).length
   const weekChapterIds = [...activeWeek.chapterIds, ...activeWeek.cushionIds]
-  const nextAction = getNextAction(state, plan.today)
-  const overview = getPipelineOverview(state, plan.today)
-  const queue = getPathQueue(state, plan.today, 5)
+  const nextAction = getNextAction(state, subject, plan.today)
+  const overview = getPipelineOverview(state, subject, plan.today)
+  const queue = getPathQueue(state, subject, plan.today, 5)
+  const revision = getRevisionQueue(state, plan.today, subject)
+  const subjectWarmup = getSubjectWarmup(state, subject, plan.today)
+  const warmupDone = state.pyqTests.some(
+    (test) => test.subject === subject && test.date === plan.today && test.mode === 'warmup',
+  )
+  const warmupMinutes = Math.max(2, subjectWarmup.questionIds.length * 2)
 
   return (
     <div className="page-stack">
@@ -95,7 +104,7 @@ export function Dashboard() {
           ) : (
             <>
               <h2 className="hero-title algo-hero-title">
-                All 15 core patterns are <em>ready.</em>
+                All {overview.total} core patterns are <em>ready.</em>
               </h2>
               <p className="hero-copy">
                 Every concept has been taught, every question type guided, and every pattern passed a fresh
@@ -106,8 +115,8 @@ export function Dashboard() {
 
           <div className="hero-eq-grid">
             <div className="hero-eq-item">
-              <span className="hero-eq-value mono-num">15</span>
-              <span className="hero-eq-label">correct × 4 = 60</span>
+              <span className="hero-eq-value mono-num">{cleanAnswers}</span>
+              <span className="hero-eq-label">correct × 4 = {meta.targetMarks}</span>
             </div>
             <div className="hero-eq-item">
               <span className="hero-eq-value mono-num">{overview.readyCount}<small>/{overview.total}</small></span>
@@ -115,7 +124,7 @@ export function Dashboard() {
             </div>
             <div className="hero-eq-item">
               <span className="hero-eq-value mono-num">{projected}</span>
-              <span className="hero-eq-label">projected / 100</span>
+              <span className="hero-eq-label">projected / {meta.maxMarks}</span>
             </div>
             <div className="hero-eq-item">
               <span className="hero-eq-value mono-num">{plan.daysToExam > 0 ? `D−${plan.daysToExam}` : 'Now'}</span>
@@ -145,46 +154,66 @@ export function Dashboard() {
 
         <div className="card readiness-card">
           <div className="readiness-top">
-            <Ring size={148} stroke={10} value={readiness.score} color="#1D6B52" ariaLabel={`Readiness ${pct(readiness.score)}`}>
+            <Ring
+              size={148}
+              stroke={10}
+              value={projection.projected / meta.maxMarks}
+              color={meta.color}
+              ariaLabel={`Projected ${projection.projected} of ${meta.maxMarks}`}
+            >
               <div className="ring-inner">
                 <strong className="mono-num">
-                  {Math.round(readiness.score * 100)}
-                  <small>%</small>
+                  {projected}
+                  <small>/{meta.maxMarks}</small>
                 </strong>
-                <span>ready</span>
+                <span>projected</span>
               </div>
             </Ring>
             <div className="readiness-copy">
-              <span className="micro-label">Exam readiness</span>
+              <span className="micro-label">
+                {projection.status === 'cleared' ? 'Target cleared' : 'Projected marks'}
+              </span>
               <h3>
-                Projected {projected}
-                <span>/100</span>
+                {projection.gap > 0
+                  ? `${num1(projection.gap)} from ${meta.targetMarks}`
+                  : projection.gap === 0
+                    ? `On the ${meta.targetMarks} line`
+                    : `${num1(-projection.gap)} above ${meta.targetMarks}`}
               </h3>
-              <p>If the exam were today. Every guided answer and test moves it.</p>
+              <p>
+                {projection.status === 'cleared'
+                  ? 'Every logged answer keeps the line above target.'
+                  : projection.status === 'close'
+                    ? 'Within reach. The next move below closes the gap.'
+                    : 'Blended from prep coverage, practice, PYQ tests and your latest paper.'}
+              </p>
             </div>
           </div>
 
           <div className="readiness-list">
-            {readinessParts.map((part) => {
-              const value = readiness[part.key]
-              return (
-                <div className="ready-row" key={part.key}>
-                  <div className="ready-row-top">
-                    <span>
-                      {part.label} <em>{part.weight}%</em>
-                    </span>
-                    <strong className="mono-num">{pct(value)}</strong>
-                  </div>
-                  <div className="mini-track">
-                    <span style={{ width: pct(value) }} />
-                  </div>
+            {projection.components.map((component) => (
+              <div className="ready-row" key={component.key}>
+                <div className="ready-row-top">
+                  <span>
+                    {component.label} <em>{Math.round(component.weight * 100)}%</em>
+                  </span>
+                  <strong className="mono-num">{component.active ? num1(component.marks) : '—'}</strong>
                 </div>
-              )
-            })}
+                <div className="mini-track">
+                  <span
+                    style={{
+                      width: pct(component.estimate / meta.maxMarks),
+                      background: component.active ? meta.color : undefined,
+                    }}
+                  />
+                </div>
+                <span className="goal-comp-hint">{component.detail}</span>
+              </div>
+            ))}
           </div>
 
-          <a className="text-link" href="#/progress">
-            Open the full breakdown <ArrowUpRight size={14} />
+          <a className="text-link" href="#/goal">
+            Open the goal page <ArrowUpRight size={14} />
           </a>
         </div>
       </section>
@@ -246,7 +275,7 @@ export function Dashboard() {
           <div className="card-head">
             <div>
               <span className="micro-label">
-                <CalendarDays size={13} /> Today · {plan.isFinalLap ? 'Final lap' : `Day ${plan.dayNumber} of 28`}
+                <CalendarDays size={13} /> Today · {plan.isFinalLap ? 'Final lap' : `Day ${plan.dayNumber} of ${plan.planDays}`}
               </span>
               <h3>{plan.focus.label}</h3>
               <p className="muted">{plan.focus.detail}</p>
@@ -276,7 +305,7 @@ export function Dashboard() {
                     className="mission-check"
                     aria-pressed={done}
                     aria-label={done ? `Mark “${mission.title}” not done` : `Mark “${mission.title}” done`}
-                    onClick={() => toggleMission(plan.today, mission.id)}
+                    onClick={() => toggleMission(plan.today, subject, mission.id)}
                   >
                     {done ? <Check size={15} /> : <Circle size={15} />}
                   </button>
@@ -297,19 +326,33 @@ export function Dashboard() {
         </div>
 
         <div className="stack">
-          <ScoreSimulator />
+          <ScoreSimulator targetMarks={meta.targetMarks} questionCount={meta.questionCount} />
+          <RevisionCard
+            items={revision}
+            eyebrow="Warm-up & revision"
+            title={`Spaced review · ${meta.shortName}`}
+            note="Mistakes return after 1, 3 then 7 days; failed patterns the next day; ready patterns after two weeks. Clear what is due before new drills."
+            limit={5}
+            warmup={{
+              title: `${meta.shortName} warm-up · ${subjectWarmup.questionIds.length} PYQ${subjectWarmup.questionIds.length === 1 ? '' : 's'}`,
+              detail: `${subjectWarmup.fromMistakes > 0 ? `${subjectWarmup.fromMistakes} open mistake${subjectWarmup.fromMistakes === 1 ? '' : 's'} first, then your weakest chapters` : 'Weakest chapters first'} · ${warmupMinutes} min on the clock`,
+              href: '#/test?warmup=1',
+              done: warmupDone,
+            }}
+          />
         </div>
       </section>
 
       <section className="card core-card">
         <div className="card-head">
           <div>
-            <span className="micro-label">The core 8</span>
+            <span className="micro-label">The core {content.coreChapters.length}</span>
             <h3>
-              {coreExpectedQ.toFixed(1)} questions ≈ {Math.round(coreExpectedQ * 4)} marks
+              {content.coreExpectedQ.toFixed(1)} questions ≈ {Math.round(content.coreExpectedQ * 4)} marks
             </h3>
             <p className="muted">
-              Eight chapters, fifteen patterns, four weeks. Open a tile to run its guided pipeline.
+              {content.coreChapters.length} chapters, {content.corePatterns.length} patterns,{' '}
+              {content.plan.weeks.length} weeks. Open a tile to run its guided pipeline.
             </p>
           </div>
           <div className="core-summary">
@@ -320,7 +363,7 @@ export function Dashboard() {
 
         <div className="core-tiles">
           {core.map((item, index) => {
-            const chapterPatterns = corePatterns.filter((pattern) => pattern.chapterId === item.chapter.id)
+            const chapterPatterns = content.corePatterns.filter((pattern) => pattern.chapterId === item.chapter.id)
             const targetPattern =
               chapterPatterns.find((pattern) => getPatternStage(state, pattern.id) !== 'ready') ?? chapterPatterns[0]
             return (
@@ -347,7 +390,7 @@ export function Dashboard() {
         <div className="core-foot">
           <span>
             <Zap size={13} /> {overview.readyCount} of {overview.total} patterns ready · {banked.toFixed(1)} of{' '}
-            {coreExpectedQ.toFixed(1)} Core-8 questions banked
+            {content.coreExpectedQ.toFixed(1)} Core-{content.coreChapters.length} questions banked
           </span>
           <a className="text-link" href="#/path">
             Open guided path <ArrowUpRight size={14} />
@@ -366,7 +409,7 @@ export function Dashboard() {
               </p>
             </div>
             <div className="week-tabs" role="tablist" aria-label="Plan weeks">
-              {planWeeks.map((week) => (
+              {content.plan.weeks.map((week) => (
                 <button
                   key={week.id}
                   type="button"
@@ -383,7 +426,7 @@ export function Dashboard() {
 
           <ul className="week-chapters">
             {weekChapterIds.map((id) => {
-              const item = getChapterProgress(state, id)
+              const item = getChapterProgress(state, subject, id)
               return (
                 <li key={id}>
                   <div className="week-chapter-top">

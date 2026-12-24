@@ -2,25 +2,31 @@ import { Minus, Plus, Target } from 'lucide-react'
 import { useState } from 'react'
 import { clamp } from '../utils'
 
-const presets = [
-  { label: 'Clean 15', correct: 15, wrong: 0 },
-  { label: 'Cushion', correct: 16, wrong: 3 },
-  { label: 'Aggressive', correct: 18, wrong: 6 },
-]
-
-export function ScoreSimulator() {
-  const [correct, setCorrect] = useState(15)
+export function ScoreSimulator({
+  targetMarks = 60,
+  questionCount = 25,
+}: {
+  targetMarks?: number
+  questionCount?: number
+}) {
+  const clean = Math.ceil(targetMarks / 4)
+  const presets = [
+    { label: `Clean ${clean}`, correct: clean, wrong: 0 },
+    { label: 'Cushion', correct: clean + 1, wrong: 3 },
+    { label: 'Aggressive', correct: clean + 3, wrong: 6 },
+  ]
+  const [correct, setCorrect] = useState(clean)
   const [wrong, setWrong] = useState(0)
-  const left = 25 - correct - wrong
+  const left = questionCount - correct - wrong
   const score = 4 * correct - wrong
-  const cleared = score >= 60
+  const cleared = score >= targetMarks
 
   const changeCorrect = (next: number) => {
-    const c = clamp(next, 0, 25 - wrong)
+    const c = clamp(next, 0, questionCount - wrong)
     setCorrect(c)
   }
   const changeWrong = (next: number) => {
-    const w = clamp(next, 0, 25 - correct)
+    const w = clamp(next, 0, questionCount - correct)
     setWrong(w)
   }
   const applyPreset = (preset: (typeof presets)[number]) => {
@@ -33,7 +39,7 @@ export function ScoreSimulator() {
       <div className="sim-topline">
         <span className="micro-label">Score simulator</span>
         <span className={`sim-status ${cleared ? 'is-cleared' : ''}`}>
-          {cleared ? 'Target cleared' : `${60 - score} short`}
+          {cleared ? 'Target cleared' : `${targetMarks - score} short`}
         </span>
       </div>
 
@@ -108,7 +114,7 @@ export function ScoreSimulator() {
           </div>
           <div className="sim-note">
             <Target size={14} />
-            15 clean = 60. 16 correct with 3 wrong = 61.
+            {clean} clean = {clean * 4}. {clean + 1} correct with 3 wrong = {(clean + 1) * 4 - 3}.
           </div>
         </div>
       </div>

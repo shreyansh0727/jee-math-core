@@ -18,22 +18,13 @@ import { Ring } from '../components/Ring'
 import { StageTrack } from '../components/StageTrack'
 import { Tex } from '../components/Tex'
 import { useStore } from '../store'
-import type { Pattern } from '../types'
-import { chapterMap } from '../data/chapters'
-import { formulaMap } from '../data/formulas'
-import { lessonMap } from '../data/lessons'
-import { corePatterns } from '../data/patterns'
-import {
-  composeTestRound,
-  makeGuidedQuestion,
-  templatesForPattern,
-  type Question,
-} from '../data/questions'
+import type { FormulaCard, Lesson, Pattern, Question, SubjectId } from '../types'
+import { composeTestRound, getSubjectContent, makeGuidedQuestion, templatesForPattern } from '../data/content'
+import { getSubjectMeta } from '../data/subjects'
 import {
   getGuidedCounts,
   getNextAction,
   getPathQueue,
-  getPatternById,
   getPatternProgress,
   getPatternStage,
   getPatternSteps,
@@ -45,7 +36,7 @@ import {
   TEST_PASS_ACCURACY,
   type PipelineStage,
 } from '../pipeline'
-import { getReadiness } from '../selectors'
+import { getProjection } from '../projection'
 import { pct, todayISO } from '../utils'
 
 type Mode = 'auto' | 'learn' | 'guided' | 'test' | 'summary'
@@ -61,18 +52,20 @@ type TestSummaryData = {
   before: number
 }
 
-export function Path({ params }: { params: URLSearchParams }) {
+export function Path({ subject, params }: { subject: SubjectId; params: URLSearchParams }) {
   const { state, markLessonSeen, completeGuided, recordTestRound } = useStore()
   const today = todayISO()
+  const content = getSubjectContent(subject)
+  const meta = getSubjectMeta(subject)
 
   const [resolvedId] = useState(() => {
     const requested = params.get('pattern')
-    if (requested && getPatternById(requested)) return requested
-    return getNextAction(state, today)?.item?.pattern.id ?? corePatterns[0].id
+    if (requested && content.patternMap[requested]) return requested
+    return getNextAction(state, subject, today)?.item?.pattern.id ?? content.corePatterns[0].id
   })
-  const pattern = getPatternById(resolvedId) ?? corePatterns[0]
-  const chapter = chapterMap[pattern.chapterId]
-  const lesson = lessonMap[pattern.id]
+  const pattern = content.patternMap[resolvedId] ?? content.corePatterns[0]
+  const chapter = content.chapterMap[pattern.chapterId]
+  const lesson = content.lessonMap[pattern.id]
 
   const [mode, setMode] = useState<Mode>('auto')
   const [summary, setSummary] = useState<TestSummaryData | null>(null)
@@ -83,12 +76,11 @@ export function Path({ params }: { params: URLSearchParams }) {
   const stage = getPatternStage(state, pattern.id)
   const steps = getPatternSteps(state, pattern.id)
   const progress = getPatternProgress(state, pattern.id)
-  const readiness = getReadiness(state)
-  const projected = Math.round(readiness.score * 60)
-  const overview = getPipelineOverview(state, today)
-  const queue = getPathQueue(state, today, 6)
-  const nextAction = getNextAction(state, today)
-  const week = getPlanWeekForState(state, today)
+  const projected = Math.round(getProjection(state, subject).projected)
+  const overview = getPipelineOverview(state, subject, today)
+  const queue = getPathQueue(state, subject, today, 6)
+  const nextAction = getNextAction(state, subject, today)
+  const week = getPlanWeekForState(state, subject, today)
   const guidedCounts = getGuidedCounts(pattern.id, pipeline)
 
   useEffect(() => {
@@ -163,7 +155,7 @@ export function Path({ params }: { params: URLSearchParams }) {
             <span className="path-tag">~{chapter.expectedQ.toFixed(1)} Q per paper</span>
             <span className="path-tag">{stageLabel(stage)}</span>
             <span className="path-tag">
-              {pattern.frequency ? `Seen ${pattern.frequency}× in 2024–26` : 'Core 60-route model'}
+              {pattern.frequency ? `Seen ${pattern.frequency}× in 2024–26` : `Core ${meta.targetMarks}-route model`}
             </span>
           </div>
           <h2>{pattern.title}</h2>
@@ -178,9 +170,9 @@ export function Path({ params }: { params: URLSearchParams }) {
             </div>
           </Ring>
           <div className="path-head-score">
-            <span className="micro-label">Projected Maths</span>
-            <strong className="mono-num">{projected}<small>/100</small></strong>
-            <span>Target 60 · updates live</span>
+            <span className="micro-label">Projected {meta.shortName}</span>
+            <strong className="mono-num">{projected}<small>/{meta.maxMarks}</small></strong>
+            <span>Target {meta.targetMarks} · updates live</span>
           </div>
         </div>
       </section>
@@ -190,6 +182,7 @@ export function Path({ params }: { params: URLSearchParams }) {
           {view === 'learn' && lesson && (
             <LessonView
               lesson={lesson}
+              formulaMap={content.formulaMap}
               stage={stage}
               guidedDone={guidedCounts.done}
               guidedTotal={guidedCounts.total}
@@ -246,20 +239,23 @@ export function Path({ params }: { params: URLSearchParams }) {
                 <span className="micro-label">Projected score</span>
                 <h3>
                   <span className="mono-num">{projected}</span>
-                  <span className="path-score-denom">/100</span>
+                  <span className="path-score-denom">/{meta.maxMarks}</span>
                 </h3>
-                <p className="muted">Readiness × 60. Every lesson, guided answer and test moves it.</p>
+                <p className="muted">
+                  Blended from prep coverage, practice, PYQ tests and your latest paper. Every lesson,
+                  guided answer and test moves it.
+                </p>
               </div>
               <Target size={18} />
             </div>
             <div className="path-goal-track">
-              <span style={{ width: pct(projected / 100) }} />
-              <i style={{ left: '60%' }} />
+              <span style={{ width: pct(projected / meta.maxMarks) }} />
+              <i style={{ left: pct(meta.targetMarks / meta.maxMarks) }} />
             </div>
             <div className="path-goal-labels">
               <span>0</span>
-              <span>60 target</span>
-              <span>100</span>
+              <span>{meta.targetMarks} target</span>
+              <span>{meta.maxMarks}</span>
             </div>
             <div className="path-mini-facts">
               <div>
@@ -271,8 +267,8 @@ export function Path({ params }: { params: URLSearchParams }) {
                 <span>path progress</span>
               </div>
             </div>
-            <a className="text-link" href="#/progress">
-              Full readiness breakdown <ArrowUpRight size={14} />
+            <a className="text-link" href="#/goal">
+              Open the goal page <ArrowUpRight size={14} />
             </a>
           </section>
 
@@ -282,7 +278,7 @@ export function Path({ params }: { params: URLSearchParams }) {
                 <span className="micro-label">Algo queue</span>
                 <h3>What to do next</h3>
                 <p className="muted">
-                  Week {week.id}: {week.title.toLowerCase()}.
+                  {week ? `Week ${week.id}: ${week.title.toLowerCase()}.` : 'Plan your weeks on the dashboard.'}
                 </p>
               </div>
               <Compass size={18} />
@@ -290,7 +286,7 @@ export function Path({ params }: { params: URLSearchParams }) {
             {queue.length === 0 ? (
               <div className="path-queue-empty">
                 <CheckCircle2 size={22} />
-                <strong>All 15 core patterns are ready.</strong>
+                <strong>All {overview.total} core patterns are ready.</strong>
                 <span>Use the dashboard next move for remaining formula recall or mocks.</span>
                 <a className="text-link" href="#/practice?mode=mock">
                   Log a full mock <ArrowUpRight size={14} />
@@ -346,7 +342,8 @@ export function Path({ params }: { params: URLSearchParams }) {
               </li>
             </ul>
             <p className="path-algo-note">
-              The order updates after every answer, so the queue is always the current best move toward 60.
+              The order updates after every answer, so the queue is always the current best move toward{' '}
+              {meta.targetMarks}.
             </p>
           </section>
         </aside>
@@ -357,12 +354,14 @@ export function Path({ params }: { params: URLSearchParams }) {
 
 function LessonView({
   lesson,
+  formulaMap,
   stage,
   guidedDone,
   guidedTotal,
   onContinue,
 }: {
-  lesson: NonNullable<(typeof lessonMap)[string]>
+  lesson: Lesson
+  formulaMap: Record<string, FormulaCard>
   stage: PipelineStage
   guidedDone: number
   guidedTotal: number
@@ -848,6 +847,8 @@ function TestSummaryView({
   onRetake: () => void
   onReviewLesson: () => void
 }) {
+  const meta = getSubjectMeta(pattern.subject)
+  const content = getSubjectContent(pattern.subject)
   const weakTypes = [
     ...new Set(
       summary.questions
@@ -888,12 +889,12 @@ function TestSummaryView({
 
         <div className="summary-projection">
           <div>
-            <span className="micro-label">Projected Maths score</span>
+            <span className="micro-label">Projected {meta.shortName} score</span>
             <div className="summary-projection-values">
               <span className="mono-num">{summary.before}</span>
               <ArrowRight size={15} />
               <strong className="mono-num">{projectedNow}</strong>
-              <small>/100 · target 60</small>
+              <small>/{meta.maxMarks} · target {meta.targetMarks}</small>
             </div>
           </div>
           <div className="summary-summary-note">
@@ -907,7 +908,7 @@ function TestSummaryView({
                   : 'Practice logged. Mastery waits on the 75% retest pass.'}
             </span>
             <div className="mini-track">
-              <span style={{ width: pct(projectedNow / 100) }} />
+              <span style={{ width: pct(projectedNow / meta.maxMarks) }} />
             </div>
           </div>
         </div>
@@ -963,7 +964,7 @@ function TestSummaryView({
       <div className="card review-card">
         <div className="card-head">
           <div>
-            <span className="micro-label">Autopsy · {chapterMap[pattern.chapterId]?.shortName ?? 'Chapter'}</span>
+            <span className="micro-label">Autopsy · {content.chapterMap[pattern.chapterId]?.shortName ?? 'Chapter'}</span>
             <h3>Every question, every step</h3>
             <p className="muted">Fix the exact step that broke before the retest.</p>
           </div>

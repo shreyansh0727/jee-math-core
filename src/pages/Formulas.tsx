@@ -10,9 +10,8 @@ import {
 } from 'lucide-react'
 import { Tex } from '../components/Tex'
 import { useStore } from '../store'
-import type { FormulaStatus } from '../types'
-import { chapterMap, chapters } from '../data/chapters'
-import { coreFormulas, formulas } from '../data/formulas'
+import type { FormulaStatus, SubjectId } from '../types'
+import { getSubjectContent } from '../data/content'
 import { pct } from '../utils'
 
 const statusMeta: { value: FormulaStatus; label: string; long: string }[] = [
@@ -21,10 +20,13 @@ const statusMeta: { value: FormulaStatus; label: string; long: string }[] = [
   { value: 'known', label: 'I know it', long: 'Can say it without looking' },
 ]
 
-const formulaChapters = chapters.filter((chapter) => formulas.some((card) => card.chapterId === chapter.id))
-
-export function Formulas({ params }: { params: URLSearchParams }) {
+export function Formulas({ subject, params }: { subject: SubjectId; params: URLSearchParams }) {
   const { state, setFormulaStatus, notify } = useStore()
+  const content = getSubjectContent(subject)
+  const { chapterMap, formulas, coreFormulas } = content
+  const formulaChapters = content.chapters.filter((chapter) =>
+    formulas.some((card) => card.chapterId === chapter.id),
+  )
   const paramChapter = params.get('chapter') ?? ''
   const initialChapter = paramChapter && chapterMap[paramChapter] ? paramChapter : 'all'
   const [chapterId, setChapterId] = useState(initialChapter)
@@ -41,7 +43,7 @@ export function Formulas({ params }: { params: URLSearchParams }) {
         if (query.trim() && !card.front.toLowerCase().includes(query.trim().toLowerCase())) return false
         return true
       }),
-    [tier, chapterId, query],
+    [formulas, tier, chapterId, query],
   )
 
   useEffect(() => {

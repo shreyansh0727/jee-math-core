@@ -1,0 +1,478 @@
+import type { Lesson } from '../../types'
+
+export const lessons: Lesson[] = [
+  {
+    patternId: 'phy-optics-lens',
+    hook: 'A lens question is a sign-convention question wearing a disguise.',
+    bigIdea: 'One relation, $1/v - 1/u = 1/f$, plus $m = v/u$ decides image position, size and nature.',
+    concept: [
+      'Sign convention: distances against the incident light are negative; a convex lens has $f > 0$, a concave lens $f < 0$.',
+      'For mirrors the same idea uses $1/v + 1/u = 1/f$; a concave mirror has $f < 0$ in this convention.',
+      'Magnification $m = v/u$: negative $m$ means an inverted (real) image; positive $m$ means an erect (virtual) image.',
+    ],
+    moves: [
+      'Write every given distance with its sign before touching the formula.',
+      'Solve for $v$, then read off $m$ and the nature of the image.',
+      'For two lenses, treat the image of the first as the object of the second.',
+    ],
+    worked: {
+      prompt: 'An object is placed 30 cm from a convex lens of focal length 20 cm. Find the image distance and the magnification.',
+      steps: [
+        'Take $u = -30$ cm (against the incident light) and $f = +20$ cm (convex lens).',
+        '$\\frac{1}{v} = \\frac{1}{u} + \\frac{1}{f} = -\\frac{1}{30} + \\frac{1}{20} = \\frac{1}{60}$, so $v = +60$ cm.',
+        '$m = \\frac{v}{u} = \\frac{60}{-30} = -2$.',
+        'The image is real, 60 cm on the far side and inverted, twice the size of the object.',
+      ],
+      answer: '$v = 60$ cm on the opposite side; $m = -2$ (real, inverted, magnified).',
+    },
+    formulaIds: ['phy-f-lens-mirror', 'phy-f-magnification'],
+    minutes: 7,
+  },
+  {
+    patternId: 'phy-optics-wave',
+    hook: 'Young’s double slit is a fringe-width calculator, not an optics derivation.',
+    bigIdea: 'Once the path difference is $yd/D$, every bright/dark condition and fringe width follows.',
+    concept: [
+      'Path difference at a point $y$ on the screen: $\\Delta x = yd/D$ for $d \\ll D$.',
+      'Bright fringes: $\\Delta x = n\\lambda$; dark fringes: $\\Delta x = (n - \\tfrac12)\\lambda$; fringe width $\\beta = \\lambda D/d$.',
+      'In a medium of refractive index $\\mu$, $\\lambda$ becomes $\\lambda/\\mu$, so the fringe width shrinks by $\\mu$.',
+    ],
+    moves: [
+      'Compute $\\beta$ first; express any fringe position as a multiple of $\\beta$.',
+      'Thin film in reflected light: bright when $2\\mu t = (2n-1)\\lambda/2$, dark when $2\\mu t = n\\lambda$.',
+      'Single slit: minima at $a\\sin\\theta = n\\lambda$; the central maximum is the brightest.',
+    ],
+    worked: {
+      prompt: 'In a YDSE, the slits are 0.5 mm apart and the screen is 1 m away. With light of wavelength 600 nm, find the fringe width and the position of the 3rd bright fringe from the centre.',
+      steps: [
+        '$\\beta = \\frac{\\lambda D}{d} = \\frac{600\\times10^{-9}\\times1}{0.5\\times10^{-3}} = 1.2\\times10^{-3}\\,\\text{m} = 1.2$ mm.',
+        'The central bright fringe is at $y = 0$; the 3rd bright fringe is at $y = 3\\beta$.',
+        '$y = 3 \\times 1.2 = 3.6$ mm.',
+      ],
+      answer: '$\\beta = 1.2$ mm; the third bright fringe is 3.6 mm from the centre.',
+    },
+    formulaIds: ['phy-f-ydse'],
+    minutes: 6,
+  },
+  {
+    patternId: 'phy-es-field',
+    hook: 'Electric field adds like arrows; potential adds like money — signs included.',
+    bigIdea: 'Sketch the charges, compute $kq/r^2$ or $kq/r$ per charge, then add vectors for $E$ and scalars for $V$.',
+    concept: [
+      'A point charge produces $E = kq/r^2$ pointing away from a positive charge, and potential $V = kq/r$.',
+      'A dipole has axial field $2kp/r^3$ and equatorial field $kp/r^3$.',
+      'Work done by an external agent is $W = q(V_f - V_i)$; the field does the negative of that.',
+    ],
+    moves: [
+      'Mark each charge’s contribution at the point before adding anything.',
+      'Use components for $E$; add plain signed numbers for $V$.',
+      'Check the direction with a positive test charge.',
+    ],
+    worked: {
+      prompt: 'Charges $+2\\,\\mu$C and $-2\\,\\mu$C sit 10 cm apart in air. Find the electric field at the midpoint.',
+      steps: [
+        'The midpoint is $r = 0.05$ m from each charge.',
+        'Both charges make the field point from the positive toward the negative charge.',
+        '$|E_1| = |E_2| = \\frac{kq}{r^2} = \\frac{9\\times10^9\\times2\\times10^{-6}}{(0.05)^2} = 7.2\\times10^6$ N/C.',
+        'The two fields add: $E = 2\\times7.2\\times10^6 = 1.44\\times10^7$ N/C, directed from + to −.',
+      ],
+      answer: '$1.44\\times10^7$ N/C directed from the positive charge toward the negative charge.',
+    },
+    formulaIds: ['phy-f-coulomb', 'phy-f-dipole'],
+    minutes: 7,
+  },
+  {
+    patternId: 'phy-es-capacitor',
+    hook: 'Capacitors follow resistor rules upside down.',
+    bigIdea: 'Reduce the network to one $C_{eq}$, then carry charge $Q = CV$ and energy $U = \\tfrac12 CV^2$.',
+    concept: [
+      'Series capacitors share the same charge: $1/C_s = \\sum 1/C_i$. Parallel capacitors share the same voltage: $C_p = \\sum C_i$.',
+      'Energy stored: $U = \\tfrac12 CV^2 = Q^2/(2C) = \\tfrac12 QV$.',
+      'Battery stays connected with dielectric $K$: $V$ fixed, $C \\to KC$, $Q \\to KQ$, $U \\to KU$.',
+      'Battery removed with dielectric $K$: $Q$ fixed, $C \\to KC$, $V \\to V/K$, $U \\to U/K$.',
+    ],
+    moves: [
+      'Label nodes and reduce parallel groups first, then series groups.',
+      'Check whether the battery is connected before inserting the dielectric.',
+      'When two charged capacitors are connected, the energy lost appears as heat.',
+    ],
+    worked: {
+      prompt: 'A 2 μF and a 4 μF capacitor are connected in parallel across a 10 V battery. Find the total charge and the total energy stored.',
+      steps: [
+        'Parallel: $C_{eq} = 2 + 4 = 6\\,\\mu$F.',
+        '$Q = C_{eq}V = 6\\times10^{-6}\\times10 = 60\\,\\mu$C.',
+        '$U = \\tfrac12 C_{eq}V^2 = 0.5\\times6\\times10^{-6}\\times100 = 3\\times10^{-4}$ J.',
+      ],
+      answer: '$Q = 60\\,\\mu$C; $U = 3\\times10^{-4}$ J.',
+    },
+    formulaIds: ['phy-f-capacitance', 'phy-f-dielectric'],
+    minutes: 7,
+  },
+  {
+    patternId: 'phy-properties-fluids',
+    hook: 'One conservation law for the pipe and one for the pressure solve most fluid questions.',
+    bigIdea: 'In a pipe $A_1v_1 = A_2v_2$; along a streamline $P + \\tfrac12\\rho v^2 + \\rho gh$ is constant.',
+    concept: [
+      'Continuity: $A_1v_1 = A_2v_2$ — a narrower section makes the liquid faster.',
+      'Bernoulli: on the same streamline, pressure falls where speed rises (at the same height).',
+      'Torricelli efflux $v = \\sqrt{2gh}$; excess pressure is $2T/R$ for a drop and $4T/R$ for a soap bubble.',
+    ],
+    moves: [
+      'Write continuity and Bernoulli between two labelled points.',
+      'Include height terms only when the two points differ in elevation.',
+      'Convert cm² to m² and litres to m³ before substituting.',
+    ],
+    worked: {
+      prompt: 'Water flows through a horizontal pipe that narrows from 8 cm² to 2 cm². If the speed in the wide section is 1 m/s, find the speed in the narrow section and the pressure drop between them ($\\rho = 1000\\,\\text{kg/m}^3$).',
+      steps: [
+        'Continuity: $A_1v_1 = A_2v_2 \\Rightarrow 8\\times1 = 2\\times v_2 \\Rightarrow v_2 = 4$ m/s.',
+        'At the same height, $P_1 + \\tfrac12\\rho v_1^2 = P_2 + \\tfrac12\\rho v_2^2$.',
+        '$P_1 - P_2 = \\tfrac12\\rho(v_2^2 - v_1^2) = 0.5\\times1000\\times(16 - 1) = 7500$ Pa.',
+      ],
+      answer: '$v_2 = 4$ m/s; the pressure falls by 7.5 kPa.',
+    },
+    formulaIds: ['phy-f-continuity-bernoulli', 'phy-f-excess-pressure'],
+    minutes: 6,
+  },
+  {
+    patternId: 'phy-properties-thermal',
+    hook: 'Heat questions are bookkeeping: what leaves one body enters another.',
+    bigIdea: 'For mixing use $\\sum mc\\Delta T = 0$; for conduction use $Q/t = kA\\Delta T/L$.',
+    concept: [
+      'Specific heat: $Q = mc\\Delta T$; latent heat: $Q = mL$ at constant temperature.',
+      'Principle of mixtures: heat lost by hot bodies = heat gained by cold bodies (no loss to surroundings).',
+      'Composite rod in series: the same heat current flows through each part, so $\\Delta T$ divides in proportion to $L/k$.',
+    ],
+    moves: [
+      'Write the balance with one consistent sign convention for $\\Delta T$.',
+      'Check for a phase change before applying $mc\\Delta T$ over a whole temperature range.',
+      'For layered rods, compute the equivalent conductivity as $(L_1+L_2)/(L_1/k_1 + L_2/k_2)$ when the area is the same.',
+    ],
+    worked: {
+      prompt: 'A 100 g copper block at 100 °C is dropped into 200 g of water at 20 °C. Taking $c_{Cu} = 0.4$ and $c_w = 4.2\\,\\text{J g}^{-1}\\,^\\circ\\text{C}^{-1}$, find the final temperature (no heat loss).',
+      steps: [
+        'Heat lost by copper = heat gained by water: $100\\times0.4\\times(100 - T) = 200\\times4.2\\times(T - 20)$.',
+        '$40(100 - T) = 840(T - 20) \\Rightarrow 4000 - 40T = 840T - 16800$.',
+        '$880T = 20800 \\Rightarrow T \\approx 23.6\\,^\\circ$C.',
+      ],
+      answer: '$T \\approx 23.6\\,^\\circ$C.',
+    },
+    formulaIds: ['phy-f-calorimetry', 'phy-f-conduction'],
+    minutes: 6,
+  },
+  {
+    patternId: 'phy-modern-photoelectric',
+    hook: 'Photoelectric questions are photon accounting: one photon, one electron.',
+    bigIdea: 'Photon energy = work function + maximum kinetic energy; intensity changes only the number of electrons.',
+    concept: [
+      'Photon energy $E = hc/\\lambda$; the exam form is $E(\\text{eV}) \\approx 1240/\\lambda(\\text{nm})$.',
+      'Einstein: $K_{max} = h\\nu - \\phi$; stopping potential satisfies $eV_0 = K_{max}$.',
+      'Threshold wavelength $\\lambda_0 = hc/\\phi$; below threshold there is no emission whatever the intensity.',
+    ],
+    moves: [
+      'Convert the wavelength to eV first, then subtract the work function.',
+      '$K_{max} = eV_0$ gives the stopping potential in volts directly.',
+      'For de Broglie, use $\\lambda = h/\\sqrt{2mK}$ when kinetic energy is given.',
+    ],
+    worked: {
+      prompt: 'Light of wavelength 400 nm falls on a metal of work function 2.0 eV. Find the maximum kinetic energy of photoelectrons and the stopping potential.',
+      steps: [
+        'Photon energy $E = 1240/400 = 3.1$ eV.',
+        '$K_{max} = E - \\phi = 3.1 - 2.0 = 1.1$ eV.',
+        'Stopping potential: $eV_0 = K_{max} \\Rightarrow V_0 = 1.1$ V.',
+      ],
+      answer: '$K_{max} = 1.1$ eV; $V_0 = 1.1$ V.',
+    },
+    formulaIds: ['phy-f-photon', 'phy-f-debroglie'],
+    minutes: 7,
+  },
+  {
+    patternId: 'phy-modern-atoms',
+    hook: 'Hydrogen is a Bohr-formula question; nuclei are a half-life question.',
+    bigIdea: 'Use $E_n = -13.6Z^2/n^2$ eV for atoms and $N = N_0(\\tfrac12)^{t/T}$ for decay.',
+    concept: [
+      'Bohr energy $E_n = -13.6Z^2/n^2$ eV for a one-electron species; negative energy means a bound electron.',
+      'A transition emits $h\\nu = E_{hi} - E_{lo}$; the number of possible lines from level $n$ is $n(n-1)/2$.',
+      'Radioactive decay: after $n$ half-lives, the fraction left is $1/2^n$.',
+    ],
+    moves: [
+      'Compute $\\Delta E$ in eV, then convert to wavelength with $\\lambda(\\text{nm}) = 1240/\\Delta E(\\text{eV})$.',
+      'Count spectral lines from the top level $n$, not from the transition distance.',
+      'For nuclear energy use $E = \\Delta m\\,c^2$ with $1\\,\\text{u} \\equiv 931.5$ MeV.',
+    ],
+    worked: {
+      prompt: 'A hydrogen atom makes a transition from $n = 3$ to $n = 2$. Find the energy and wavelength of the emitted photon.',
+      steps: [
+        '$E_3 = -13.6/9 = -1.51$ eV and $E_2 = -13.6/4 = -3.40$ eV.',
+        '$\\Delta E = E_3 - E_2 = 1.89$ eV.',
+        '$\\lambda = 1240/1.89 \\approx 656$ nm (the Balmer H-α line).',
+      ],
+      answer: '$\\Delta E = 1.89$ eV; $\\lambda \\approx 656$ nm.',
+    },
+    formulaIds: ['phy-f-bohr', 'phy-f-decay'],
+    minutes: 7,
+  },
+  {
+    patternId: 'phy-thermo-first',
+    hook: 'Name the process first — the formula is decided by the process, not by the numbers.',
+    bigIdea: '$\\Delta U = Q - W$ with the process-specific shortcut for $W$ and $Q$.',
+    concept: [
+      'For an ideal gas $\\Delta U$ depends only on the end states: $\\Delta U = nC_v\\Delta T = (f/2)nR\\Delta T$.',
+      'Isothermal: $\\Delta U = 0$, $Q = W = nRT\\ln(V_2/V_1)$.',
+      'Adiabatic: $Q = 0$, $PV^\\gamma = \\text{const}$, $W = nR(T_1 - T_2)/(\\gamma - 1)$ done by the gas.',
+      'Isobaric: $W = P\\Delta V = nR\\Delta T$ and $Q = nC_p\\Delta T$; isochoric: $W = 0$, $Q = \\Delta U$.',
+    ],
+    moves: [
+      'Write down which of $P$, $V$, $T$ stay fixed.',
+      'Use $PV = nRT$ to find the missing state variable.',
+      'Keep signs straight: work done by the gas is positive in $\\Delta U = Q - W$.',
+    ],
+    worked: {
+      prompt: '2 mol of an ideal monatomic gas expands isothermally at 300 K from 10 L to 20 L. Find the work done by the gas and the heat absorbed. ($R = 8.3\\,\\text{J mol}^{-1}\\text{K}^{-1}$)',
+      steps: [
+        'Isothermal: $T$ is constant, so $\\Delta U = 0$ and $Q = W$.',
+        '$W = nRT\\ln(V_2/V_1) = 2\\times8.3\\times300\\times\\ln 2$.',
+        '$W = 4980\\times0.6931 \\approx 3452$ J.',
+      ],
+      answer: '$W \\approx 3.45$ kJ and $Q \\approx 3.45$ kJ.',
+    },
+    formulaIds: ['phy-f-first-law', 'phy-f-adiabatic'],
+    minutes: 7,
+  },
+  {
+    patternId: 'phy-thermo-ktg',
+    hook: 'Kinetic theory turns temperature into molecular speed and energy.',
+    bigIdea: 'Equipartition gives $U = (f/2)nRT$; the rms speed is $\\sqrt{3RT/M}$.',
+    concept: [
+      'Temperature measures average translational kinetic energy per molecule: $\\tfrac32 kT$, the same for every gas at a given $T$.',
+      'Degrees of freedom $f$: monatomic 3, diatomic 5, non-linear polyatomic 6.',
+      '$C_v = (f/2)R$, $C_p = C_v + R$ and $\\gamma = 1 + 2/f$.',
+    ],
+    moves: [
+      'Count $f$ from the molecule’s shape (and temperature, if vibrational modes are mentioned).',
+      'Use molar mass $M$ in kg/mol with $R = 8.314\\,\\text{J mol}^{-1}\\text{K}^{-1}$.',
+      'For speed ratios remember $v_{rms} \\propto \\sqrt{T/M}$.',
+    ],
+    worked: {
+      prompt: 'Find the rms speed of oxygen molecules at 300 K. ($M = 32\\,\\text{g mol}^{-1}$, $R = 8.314\\,\\text{J mol}^{-1}\\text{K}^{-1}$)',
+      steps: [
+        'Convert the molar mass: $M = 32\\,\\text{g/mol} = 0.032$ kg/mol.',
+        '$v_{rms} = \\sqrt{3RT/M} = \\sqrt{3\\times8.314\\times300/0.032}$.',
+        '$v_{rms} = \\sqrt{233831} \\approx 484$ m/s.',
+      ],
+      answer: '$v_{rms} \\approx 484$ m/s.',
+    },
+    formulaIds: ['phy-f-ktg-speeds', 'phy-f-equipartition'],
+    minutes: 6,
+  },
+  {
+    patternId: 'phy-mechanics-newton',
+    hook: 'Every blocks-and-pulleys question is the same free-body diagram done twice.',
+    bigIdea: 'Resolve along the motion, apply $F_{net} = ma$ per body, and link accelerations by the constraint.',
+    concept: [
+      'Static friction adjusts up to $\\mu_sN$; kinetic friction is fixed at $\\mu_kN$.',
+      'Two masses on a light pulley: $a = (m_1 - m_2)g/(m_1 + m_2)$ and $T$ is the same on both sides.',
+      'On a rough incline sliding down: $a = g(\\sin\\theta - \\mu\\cos\\theta)$.',
+      'A block sliding to rest under friction: $\\mu mg\\,d = \\tfrac12 mu^2$, so $\\mu = u^2/(2gd)$.',
+    ],
+    moves: [
+      'Draw each body separately; tension pulls away from each block along the string.',
+      'Choose one positive direction for the whole system.',
+      'If static friction can hold the system, check the $a = 0$ branch first.',
+    ],
+    worked: {
+      prompt: 'Masses 5 kg and 3 kg hang from a light string over a frictionless pulley. Find the acceleration and the tension. ($g = 10\\,\\text{m/s}^2$)',
+      steps: [
+        '$a = \\frac{(m_1 - m_2)g}{m_1 + m_2} = \\frac{(5 - 3)\\times10}{8} = 2.5\\,\\text{m/s}^2$.',
+        'For the 3 kg mass: $T - m_2g = m_2a \\Rightarrow T = 3(10 + 2.5) = 37.5$ N.',
+        'Check on the 5 kg mass: $50 - 37.5 = 12.5 = 5\\times2.5$.',
+      ],
+      answer: '$a = 2.5\\,\\text{m/s}^2$; $T = 37.5$ N.',
+    },
+    formulaIds: ['phy-f-newton-friction', 'phy-f-incline'],
+    minutes: 7,
+  },
+  {
+    patternId: 'phy-mechanics-energy',
+    hook: 'Speed after a distance points to work–energy; collisions point to momentum.',
+    bigIdea: '$W_{net} = \\Delta K$; in every collision momentum is conserved, and $e$ says how elastic it is.',
+    concept: [
+      'Work–energy theorem: the change in kinetic energy equals the work by all forces, friction included.',
+      'Constant power gives $W = Pt$; instantaneous power $P = Fv\\cos\\theta$.',
+      'Equal-mass elastic collisions swap velocities; perfectly inelastic collisions keep momentum and lose kinetic energy.',
+    ],
+    moves: [
+      'List every force doing work; normal force and tension perpendicular to motion do none.',
+      'For collisions write momentum before = after, then use $e$ if the collision type is given.',
+      'Never conserve kinetic energy in a perfectly inelastic collision.',
+    ],
+    worked: {
+      prompt: 'A 2 kg block sliding at 10 m/s comes to rest over 20 m due to friction. Find the friction force and the time taken.',
+      steps: [
+        'Work–energy: $W_f = \\Delta K = 0 - \\tfrac12\\times2\\times10^2 = -100$ J.',
+        '$W = -f\\,d \\Rightarrow f = 100/20 = 5$ N.',
+        '$a = f/m = 2.5\\,\\text{m/s}^2$; $t = u/a = 10/2.5 = 4$ s.',
+      ],
+      answer: '$f = 5$ N; $t = 4$ s.',
+    },
+    formulaIds: ['phy-f-work-energy', 'phy-f-momentum'],
+    minutes: 7,
+  },
+  {
+    patternId: 'phy-magnetism-force',
+    hook: 'A magnetic field bends motion — it never speeds a charge up.',
+    bigIdea: 'Use $F = qvB\\sin\\theta$ or $BIL\\sin\\theta$; the circular radius is $r = mv/(qB)$.',
+    concept: [
+      'The magnetic force is perpendicular to $v$, so it does no work and the speed stays constant.',
+      'A charge moving perpendicular to $B$ moves in a circle of radius $r = mv/(qB)$ and period $T = 2\\pi m/(qB)$, independent of speed.',
+      'Parallel wires: same current direction attracts, opposite repels, with $F/L = \\mu_0I_1I_2/(2\\pi d)$.',
+    ],
+    moves: [
+      'Use only the component of $v$ perpendicular to $B$ in $F = qvB$.',
+      'For helical motion, the perpendicular component sets the circle radius.',
+      'Get the direction from the right-hand rule for $q(\\vec v \\times \\vec B)$; reverse it for a negative charge.',
+    ],
+    worked: {
+      prompt: 'An electron ($m = 9.1\\times10^{-31}$ kg, $q = 1.6\\times10^{-19}$ C) moves at $2\\times10^6$ m/s perpendicular to a 0.5 T field. Find the radius of its circular path.',
+      steps: [
+        '$r = \\frac{mv}{qB}$.',
+        '$r = \\frac{9.1\\times10^{-31}\\times2\\times10^6}{1.6\\times10^{-19}\\times0.5}$.',
+        'Numerator $1.82\\times10^{-24}$, denominator $8\\times10^{-20}$, so $r = 2.275\\times10^{-5}$ m.',
+      ],
+      answer: '$r \\approx 2.3\\times10^{-5}$ m.',
+    },
+    formulaIds: ['phy-f-lorentz', 'phy-f-wire-force'],
+    minutes: 7,
+  },
+  {
+    patternId: 'phy-magnetism-field',
+    hook: 'Three field formulas cover almost every source question: wire, loop, solenoid.',
+    bigIdea: 'Pick the geometry, use $\\mu_0I/(2\\pi r)$ or $\\mu_0I/(2R)$ or $\\mu_0nI$, and add fields as vectors.',
+    concept: [
+      'Infinite straight wire: $B = \\mu_0I/(2\\pi r) = 2\\times10^{-7}I/r$, circling the wire.',
+      'Centre of a circular loop: $B = \\mu_0I/(2R)$; on the axis $B = \\mu_0IR^2/[2(R^2 + x^2)^{3/2}]$.',
+      'Long solenoid: $B = \\mu_0nI$ inside with $n$ turns per metre, zero outside; toroid: $B = \\mu_0NI/(2\\pi r)$.',
+    ],
+    moves: [
+      'Write the direction of each source’s field before combining.',
+      'Use Ampere’s law for symmetric sources: solenoid, toroid, thick wire.',
+      'Remember $\\mu_0 = 4\\pi\\times10^{-7}\\,\\text{T m A}^{-1}$.',
+    ],
+    worked: {
+      prompt: 'Find the magnetic field at the centre of a circular loop of radius 10 cm carrying 2 A. ($\\mu_0 = 4\\pi\\times10^{-7}\\,\\text{T m A}^{-1}$)',
+      steps: [
+        '$B = \\frac{\\mu_0I}{2R}$.',
+        '$B = \\frac{4\\pi\\times10^{-7}\\times2}{2\\times0.1}$.',
+        '$B = 4\\pi\\times10^{-6}\\,\\text{T} \\approx 1.26\\times10^{-5}$ T.',
+      ],
+      answer: '$B \\approx 1.26\\times10^{-5}$ T.',
+    },
+    formulaIds: ['phy-f-wire-field', 'phy-f-ampere'],
+    minutes: 6,
+  },
+  {
+    patternId: 'phy-rce-combination',
+    hook: 'Networks are puzzles: simplify parallel blocks first, then series.',
+    bigIdea: '$1/R_p = \\sum 1/R_i$, $R_s = \\sum R_i$, then Ohm’s law and $V = \\varepsilon - Ir$.',
+    concept: [
+      'Branches between the same two nodes are in parallel; components carrying the same current are in series.',
+      'A cell with internal resistance $r$: current $\\varepsilon/(R + r)$ and terminal voltage $V = \\varepsilon - Ir$ = $IR$.',
+      'Ideal ammeter = short circuit; ideal voltmeter = open circuit.',
+    ],
+    moves: [
+      'Redraw the circuit, labelling nodes until series and parallel blocks are obvious.',
+      'Reduce step by step from the terminals inward.',
+      'For a ladder, simplify from the far end toward the battery.',
+    ],
+    worked: {
+      prompt: 'A 6 Ω resistor is in parallel with a 3 Ω resistor, and the combination is in series with a 4 Ω resistor across a 12 V ideal battery. Find the total current.',
+      steps: [
+        'Parallel: $1/R_p = 1/6 + 1/3 = 1/2$, so $R_p = 2\\,\\Omega$.',
+        'Total resistance: $R = 2 + 4 = 6\\,\\Omega$.',
+        '$I = V/R = 12/6 = 2$ A.',
+      ],
+      answer: '$I = 2$ A total; the 4 Ω resistor carries the full 2 A.',
+    },
+    formulaIds: ['phy-f-ohms', 'phy-f-series-parallel', 'phy-f-emf-internal'],
+    minutes: 7,
+  },
+  {
+    patternId: 'phy-rce-power',
+    hook: 'Find the resistance from the rating, then power is just $I^2R$ or $V^2/R$.',
+    bigIdea: 'A bulb rated $V, P$ fixes $R = V^2/P$; re-evaluate power in the actual circuit.',
+    concept: [
+      '$P = VI = I^2R = V^2/R$.',
+      'In series the larger resistance dissipates more power (same $I$); in parallel the smaller resistance dissipates more (same $V$).',
+      'A bulb rated $V, P$ has filament resistance $R = V^2/P$ at operating temperature.',
+    ],
+    moves: [
+      'Write the rated voltage and power, then get $R = V^2/P$.',
+      'Find the actual current or voltage in the circuit.',
+      'Compute actual power with $I^2R$ or $V^2/R$ — a rated bulb rarely runs at its rating in series.',
+    ],
+    worked: {
+      prompt: 'Two bulbs rated 100 W and 60 W at 220 V are connected in series across 220 V. Find the power consumed by the 60 W bulb.',
+      steps: [
+        '$R_{100} = 220^2/100 = 484\\,\\Omega$; $R_{60} = 220^2/60 \\approx 806.7\\,\\Omega$.',
+        'Series current $I = 220/(484 + 806.7) = 220/1290.7 \\approx 0.1704$ A.',
+        '$P_{60} = I^2R_{60} \\approx (0.1704)^2\\times806.7 \\approx 23.4$ W.',
+      ],
+      answer: '$P_{60} \\approx 23.4$ W.',
+    },
+    formulaIds: ['phy-f-power', 'phy-f-ohms'],
+    minutes: 6,
+  },
+  {
+    patternId: 'phy-emi-induction',
+    hook: 'Flux changing is the whole chapter: emf is $-N$ times the rate of change of flux.',
+    bigIdea: '$\\varepsilon = -N\\,d\\Phi/dt$ with $\\Phi = BA\\cos\\theta$; a rod on rails gives $\\varepsilon = Bvl$.',
+    concept: [
+      'Flux $\\Phi = BA\\cos\\theta$: changing $B$, $A$ or the orientation each produces an emf.',
+      'Lenz’s law: the induced current opposes the change in flux — check direction with the right-hand rule.',
+      'Self-inductance $L$ opposes $dI/dt$ and stores energy $\\tfrac12 LI^2$.',
+    ],
+    moves: [
+      'Write $\\Phi$ at the start and at the end, or differentiate a formula.',
+      'For a rotating coil the peak emf is $NBA\\omega$.',
+      'For a rod on rails: emf $= Bvl$, induced current $= Bvl/R$.',
+    ],
+    worked: {
+      prompt: 'The magnetic flux through a 100-turn coil changes steadily from 0.02 Wb to 0.08 Wb in 0.1 s. Find the magnitude of the induced emf.',
+      steps: [
+        'Change in flux per turn: $\\Delta\\Phi = 0.08 - 0.02 = 0.06$ Wb.',
+        '$|\\varepsilon| = N\\frac{\\Delta\\Phi}{\\Delta t} = 100\\times\\frac{0.06}{0.1} = 60$ V.',
+        'The minus sign in Faraday’s law gives the direction (Lenz’s law).',
+      ],
+      answer: '$60$ V.',
+    },
+    formulaIds: ['phy-f-faraday', 'phy-f-motional', 'phy-f-inductance'],
+    minutes: 7,
+  },
+  {
+    patternId: 'phy-emi-ac',
+    hook: 'AC circuits are DC circuits with three kinds of resistance: $R$, $X_L$ and $X_C$.',
+    bigIdea: 'Compute reactances at the given frequency, combine them into $Z$, then everything is Ohm’s law.',
+    concept: [
+      '$X_L = \\omega L$ grows with frequency; $X_C = 1/(\\omega C)$ falls with frequency, with $\\omega = 2\\pi f$.',
+      'Series LCR: $Z = \\sqrt{R^2 + (X_L - X_C)^2}$ and $I_{rms} = V_{rms}/Z$.',
+      'Resonance: $X_L = X_C$, so $\\omega_0 = 1/\\sqrt{LC}$, $Z$ is minimum and equals $R$.',
+    ],
+    moves: [
+      'Compute $\\omega$ and both reactances before anything else.',
+      'Keep the signed difference $(X_L - X_C)$ inside $Z$.',
+      'Average power uses only $R$: $P = I_{rms}^2R = V_{rms}I_{rms}\\cos\\phi$.',
+    ],
+    worked: {
+      prompt: 'A series LCR circuit has $R = 30\\,\\Omega$, $X_L = 50\\,\\Omega$ and $X_C = 10\\,\\Omega$ across a 100 V (rms) source. Find the impedance, current and power factor.',
+      steps: [
+        '$X_L - X_C = 50 - 10 = 40\\,\\Omega$.',
+        '$Z = \\sqrt{30^2 + 40^2} = 50\\,\\Omega$.',
+        '$I_{rms} = V/Z = 100/50 = 2$ A.',
+        '$\\cos\\phi = R/Z = 30/50 = 0.6$.',
+      ],
+      answer: '$Z = 50\\,\\Omega$; $I_{rms} = 2$ A; $\\cos\\phi = 0.6$.',
+    },
+    formulaIds: ['phy-f-lcr', 'phy-f-inductance'],
+    minutes: 7,
+  },
+]

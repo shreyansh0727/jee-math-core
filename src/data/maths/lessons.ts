@@ -1,17 +1,4 @@
-export type Lesson = {
-  patternId: string
-  hook: string
-  bigIdea: string
-  concept: string[]
-  moves: string[]
-  worked: {
-    prompt: string
-    steps: string[]
-    answer: string
-  }
-  formulaIds: string[]
-  minutes: number
-}
+import type { Lesson } from '../../types'
 
 export const lessons: Lesson[] = [
   {
@@ -409,5 +396,3 @@ export const lessons: Lesson[] = [
     minutes: 8,
   },
 ]
-
-export const lessonMap = Object.fromEntries(lessons.map((lesson) => [lesson.patternId, lesson]))

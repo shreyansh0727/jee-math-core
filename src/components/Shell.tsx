@@ -3,13 +3,16 @@ import {
   ChartNoAxesCombined,
   Compass,
   ClipboardList,
+  FileCheck2,
   Layers3,
   LayoutDashboard,
   Settings,
   Sigma,
+  Target,
 } from 'lucide-react'
-import type { ComponentType } from 'react'
-import type { PageKey } from '../types'
+import type { ComponentType, CSSProperties } from 'react'
+import type { PageKey, SubjectId } from '../types'
+import { SUBJECTS, TOTAL_MAX, TOTAL_TARGET, getSubjectMeta } from '../data/subjects'
 import { longDate, prettyDate, todayISO } from '../utils'
 
 type NavItem = {
@@ -21,7 +24,9 @@ type NavItem = {
 
 export const navItems: NavItem[] = [
   { page: 'dashboard', label: 'Dashboard', shortLabel: 'Home', icon: LayoutDashboard },
+  { page: 'goal', label: 'Goal', shortLabel: 'Goal', icon: Target },
   { page: 'path', label: 'Guided Path', shortLabel: 'Path', icon: Compass },
+  { page: 'test', label: 'PYQ Tests', shortLabel: 'Test', icon: FileCheck2 },
   { page: 'atlas', label: 'Pattern Atlas', shortLabel: 'Atlas', icon: Layers3 },
   { page: 'formulas', label: 'Formula Deck', shortLabel: 'Formulas', icon: Sigma },
   { page: 'practice', label: 'Practice Log', shortLabel: 'Log', icon: ClipboardList },
@@ -34,10 +39,20 @@ export const pageMeta: Record<PageKey, { label: string; title: string; subtitle:
     title: 'Your next best move',
     subtitle: 'The algorithm picks the concept, teaches it, then tests it.',
   },
+  goal: {
+    label: 'Goal',
+    title: '200 across three papers',
+    subtitle: 'Projected marks for Maths, Physics and Chemistry — and the next move that moves them most.',
+  },
   path: {
     label: 'Guided Path',
     title: 'Teach → guide → test → prove',
     subtitle: 'Learn the concept, walk every question type, then pass 4 fresh ones.',
+  },
+  test: {
+    label: 'PYQ Tests',
+    title: 'Real PYQs, exam rules',
+    subtitle: 'Chapter sets, mixed papers and a mistakes notebook that re-tests what broke.',
   },
   atlas: {
     label: 'Pattern Atlas',
@@ -64,22 +79,67 @@ export const pageMeta: Record<PageKey, { label: string; title: string; subtitle:
 function Brand() {
   return (
     <a className="brand" href="#/dashboard" aria-label="SIXTY home">
-      <span className="brand-mark">60</span>
+      <span className="brand-mark">200</span>
       <span className="brand-copy">
         <strong>SIXTY</strong>
-        <small>JEE MAIN · MATHS</small>
+        <small>JEE MAIN · 200</small>
       </span>
     </a>
   )
 }
 
+export function SubjectSwitcher({
+  subject,
+  onSubject,
+  variant = 'sidebar',
+}: {
+  subject: SubjectId
+  onSubject: (subject: SubjectId) => void
+  variant?: 'sidebar' | 'compact'
+}) {
+  return (
+    <div
+      className={`subject-switch ${variant === 'compact' ? 'is-compact' : ''}`}
+      role="group"
+      aria-label="Switch subject"
+    >
+      {SUBJECTS.map((item) => {
+        const active = item.id === subject
+        return (
+          <button
+            key={item.id}
+            type="button"
+            className={`subject-btn ${active ? 'is-active' : ''}`}
+            aria-pressed={active}
+            title={`${item.name} · target ${item.targetMarks}/${item.maxMarks}`}
+            onClick={() => onSubject(item.id)}
+            style={{ '--subject-color': item.color } as CSSProperties}
+          >
+            <span className="subject-btn-dot">{item.initial}</span>
+            <span className="subject-btn-copy">
+              <strong>{variant === 'compact' ? item.shortName : item.name}</strong>
+              <small>
+                {item.targetMarks} / {item.maxMarks}
+              </small>
+            </span>
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
 export function Sidebar({
   page,
+  subject,
+  onSubject,
   daysToExam,
   examDate,
   onSettings,
 }: {
   page: PageKey
+  subject: SubjectId
+  onSubject: (subject: SubjectId) => void
   daysToExam: number
   examDate: string
   onSettings: () => void
@@ -87,6 +147,16 @@ export function Sidebar({
   return (
     <aside className="sidebar">
       <Brand />
+      <div className="sidebar-rule" />
+      <div className="sidebar-label">Subject</div>
+      <SubjectSwitcher subject={subject} onSubject={onSubject} />
+      <a className={`subject-goal ${page === 'goal' ? 'is-active' : ''}`} href="#/goal">
+        Combined goal{' '}
+        <strong className="mono-num">
+          {TOTAL_TARGET}
+          <small> / {TOTAL_MAX}</small>
+        </strong>
+      </a>
       <div className="sidebar-rule" />
       <div className="sidebar-label">Workspace</div>
       <nav className="side-nav" aria-label="Primary">
@@ -132,25 +202,37 @@ export function Sidebar({
 
 export function Topbar({
   page,
+  subject,
+  onSubject,
   daysToExam,
   onSettings,
 }: {
   page: PageKey
+  subject: SubjectId
+  onSubject: (subject: SubjectId) => void
   daysToExam: number
   onSettings: () => void
 }) {
   const meta = pageMeta[page]
+  const subjectMeta = getSubjectMeta(subject)
   const today = todayISO()
   return (
     <header className="topbar">
       <div className="topbar-left">
         <a className="mobile-brand" href="#/dashboard" aria-label="SIXTY home">
-          <span>60</span>
+          <span>200</span>
         </a>
         <div>
-          <div className="topbar-eyebrow">JEE Main Maths · {meta.label}</div>
+          <div className="topbar-eyebrow">
+            {page === 'goal' ? 'All subjects' : subjectMeta.paperLabel} · {meta.label}
+          </div>
           <h1>{meta.title}</h1>
           <p>{meta.subtitle}</p>
+          {page !== 'goal' && (
+            <div className="topbar-subject-mobile">
+              <SubjectSwitcher subject={subject} onSubject={onSubject} variant="compact" />
+            </div>
+          )}
         </div>
       </div>
       <div className="topbar-actions">

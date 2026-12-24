@@ -1,6 +1,6 @@
-import type { FormulaCard } from '../types'
+import type { FormulaCard } from '../../types'
 
-export const formulas: FormulaCard[] = [
+const rawFormulas: Omit<FormulaCard, 'subject'>[] = [
   // Coordinate Geometry — 7
   {
     id: 'cg-distance-line',
@@ -442,6 +442,4 @@ export const formulas: FormulaCard[] = [
   },
 ]
 
-export const formulaMap = Object.fromEntries(formulas.map((f) => [f.id, f]))
-export const coreFormulas = formulas.filter((f) => f.priority === 'core')
-export const benchFormulas = formulas.filter((f) => f.priority === 'bench')
+export const formulas: FormulaCard[] = rawFormulas.map((formula) => ({ ...formula, subject: 'maths' }))

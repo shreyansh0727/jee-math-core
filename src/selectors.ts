@@ -1,8 +1,6 @@
-import type { AppState, Chapter, Mastery, Session } from './types'
-import { chapters, chapterMap, coreChapters, coreExpectedQ } from './data/chapters'
-import { coreFormulas, formulas } from './data/formulas'
-import { corePatterns, patterns } from './data/patterns'
-import { getDailyMissions, getPlanDay, getWeekForDay, PLAN_DAYS, planWeeks, type MissionTask } from './data/plan'
+import type { AppState, Chapter, DayFocus, MissionTask, PlanWeek, Session, SubjectId } from './types'
+import { getSubjectContent } from './data/content'
+import { getSubjectMeta } from './data/subjects'
 import { addDays, clamp, daysBetween, todayISO } from './utils'
 
 export function sessionScore(s: Pick<Session, 'correct' | 'wrong'>): number {
@@ -14,24 +12,28 @@ export function sessionAccuracy(s: Pick<Session, 'correct' | 'wrong'>): number {
   return attempted > 0 ? s.correct / attempted : 0
 }
 
-export function sortedSessions(state: AppState): Session[] {
-  return [...state.sessions].sort((a, b) => {
+export function sortedSessions(state: AppState, subject?: SubjectId): Session[] {
+  const sessions = subject ? state.sessions.filter((s) => s.subject === subject) : state.sessions
+  return [...sessions].sort((a, b) => {
     if (a.date === b.date) return a.createdAt - b.createdAt
     return a.date < b.date ? -1 : 1
   })
 }
 
-export function getMocks(state: AppState): Session[] {
-  return sortedSessions(state).filter((s) => s.mode === 'mock')
+export function getMocks(state: AppState, subject?: SubjectId): Session[] {
+  return sortedSessions(state, subject).filter((s) => s.mode === 'mock')
 }
 
-export function getPracticeStats(state: AppState) {
-  const sessions = state.sessions
+export function getPracticeStats(state: AppState, subject: SubjectId) {
+  const content = getSubjectContent(subject)
+  const sessions = state.sessions.filter((s) => s.subject === subject)
   const manualAttempted = sessions.reduce((sum, s) => sum + s.attempted, 0)
   const manualCorrect = sessions.reduce((sum, s) => sum + s.correct, 0)
   const manualWrong = sessions.reduce((sum, s) => sum + s.wrong, 0)
   const minutes = sessions.reduce((sum, s) => sum + s.minutes, 0)
-  const pipelineEntries = Object.values(state.pipeline ?? {})
+  const pipelineEntries = Object.entries(state.pipeline ?? {})
+    .filter(([patternId]) => Boolean(content.patternMap[patternId]))
+    .map(([, entry]) => entry)
   const pipelineAttempted = pipelineEntries.reduce((sum, p) => sum + p.guidedAttempts + p.testAttempts, 0)
   const pipelineCorrect = pipelineEntries.reduce((sum, p) => sum + p.guidedCorrect + p.testCorrect, 0)
   const pipelineEvents = pipelineEntries.reduce(
@@ -57,37 +59,47 @@ export function getPracticeStats(state: AppState) {
   }
 }
 
-export function getCoreFormulaStats(state: AppState) {
-  const known = coreFormulas.filter((f) => state.formulaStatus[f.id] === 'known').length
-  const learning = coreFormulas.filter((f) => state.formulaStatus[f.id] === 'learning').length
-  return { known, learning, total: coreFormulas.length, ratio: known / coreFormulas.length }
+export function getCoreFormulaStats(state: AppState, subject: SubjectId) {
+  const content = getSubjectContent(subject)
+  const core = content.coreFormulas
+  const known = core.filter((f) => state.formulaStatus[f.id] === 'known').length
+  const learning = core.filter((f) => state.formulaStatus[f.id] === 'learning').length
+  return { known, learning, total: core.length, ratio: core.length ? known / core.length : 0 }
 }
 
-export function getCorePatternStats(state: AppState) {
-  const points = corePatterns.reduce((sum, p) => sum + (state.patternLevel[p.id] ?? 0), 0)
-  const max = corePatterns.length * 3
-  const drilled = corePatterns.filter((p) => (state.patternLevel[p.id] ?? 0) >= 2).length
-  const ready = corePatterns.filter((p) => (state.patternLevel[p.id] ?? 0) === 3).length
-  return { points, max, ratio: points / max, drilled, ready, total: corePatterns.length }
+export function getCorePatternStats(state: AppState, subject: SubjectId) {
+  const content = getSubjectContent(subject)
+  const core = content.corePatterns
+  const points = core.reduce((sum, p) => sum + (state.patternLevel[p.id] ?? 0), 0)
+  const max = core.length * 3
+  const drilled = core.filter((p) => (state.patternLevel[p.id] ?? 0) >= 2).length
+  const ready = core.filter((p) => (state.patternLevel[p.id] ?? 0) === 3).length
+  return { points, max, ratio: max ? points / max : 0, drilled, ready, total: core.length }
 }
 
-export function getReadiness(state: AppState) {
-  const formulas = getCoreFormulaStats(state)
-  const patternStats = getCorePatternStats(state)
-  const practice = getPracticeStats(state)
-  const mocks = getMocks(state)
+export function getReadiness(state: AppState, subject: SubjectId) {
+  const content = getSubjectContent(subject)
+  const meta = getSubjectMeta(subject)
+  const formulas = getCoreFormulaStats(state, subject)
+  const patternStats = getCorePatternStats(state, subject)
+  const practice = getPracticeStats(state, subject)
+  const mocks = getMocks(state, subject)
   const lastMock = mocks.length ? mocks[mocks.length - 1] : null
   const bestMock = mocks.length ? Math.max(...mocks.map(sessionScore)) : null
 
   const formulaScore = formulas.ratio
   const patternScore = patternStats.ratio
   const practiceScore = Math.min(1, practice.attempted / 75) * clamp(practice.accuracy / 0.75, 0, 1)
-  const mockScore = lastMock ? clamp(sessionScore(lastMock) / 60, 0, 1) : 0
+  const mockScore = lastMock ? clamp(sessionScore(lastMock) / meta.targetMarks, 0, 1) : 0
 
-  const score = 0.3 * formulaScore + 0.35 * patternScore + 0.2 * practiceScore + 0.15 * mockScore
+  const score = content.isEmpty
+    ? 0
+    : 0.3 * formulaScore + 0.35 * patternScore + 0.2 * practiceScore + 0.15 * mockScore
 
   return {
     score,
+    projected: score * meta.targetMarks,
+    target: meta.targetMarks,
     formulaScore,
     patternScore,
     practiceScore,
@@ -116,11 +128,12 @@ export type ChapterProgress = {
   accuracy: number
 }
 
-export function getChapterProgress(state: AppState, chapterId: string): ChapterProgress {
-  const chapter = chapterMap[chapterId]
-  const chapterFormulas = formulas.filter((f) => f.chapterId === chapterId)
-  const chapterPatterns = patterns.filter((p) => p.chapterId === chapterId)
-  const chapterSessions = sortedSessions(state)
+export function getChapterProgress(state: AppState, subject: SubjectId, chapterId: string): ChapterProgress {
+  const content = getSubjectContent(subject)
+  const chapter = content.chapterMap[chapterId] ?? content.chapters[0]
+  const chapterFormulas = content.formulas.filter((f) => f.chapterId === chapterId)
+  const chapterPatterns = content.patterns.filter((p) => p.chapterId === chapterId)
+  const chapterSessions = sortedSessions(state, subject)
     .filter((s) => s.chapterId === chapterId && s.mode !== 'mock')
     .slice(-4)
 
@@ -159,32 +172,47 @@ export function getChapterProgress(state: AppState, chapterId: string): ChapterP
   }
 }
 
-export function getCoreProgress(state: AppState): ChapterProgress[] {
-  return coreChapters.map((chapter) => getChapterProgress(state, chapter.id))
+export function getCoreProgress(state: AppState, subject: SubjectId): ChapterProgress[] {
+  const content = getSubjectContent(subject)
+  return content.coreChapters.map((chapter) => getChapterProgress(state, subject, chapter.id))
 }
 
-export function getCoreRouteProgress(state: AppState): number {
-  const items = coreChapters.map((chapter) => getChapterProgress(state, chapter.id))
-  const totalQ = items.reduce((sum, item) => sum + item.chapter.expectedQ, 0)
-  return items.reduce((sum, item) => sum + item.chapter.expectedQ * item.progress, 0) / totalQ
-}
-
-export function getWeekProgress(state: AppState, weekId: number): number {
-  const week = planWeeks.find((w) => w.id === weekId)
-  if (!week) return 0
-  const ids = [...week.chapterIds, ...week.cushionIds]
-  const items = ids.map((id) => getChapterProgress(state, id))
+export function getCoreRouteProgress(state: AppState, subject: SubjectId): number {
+  const content = getSubjectContent(subject)
+  const items = content.coreChapters.map((chapter) => getChapterProgress(state, subject, chapter.id))
   const totalQ = items.reduce((sum, item) => sum + item.chapter.expectedQ, 0)
   if (!totalQ) return 0
   return items.reduce((sum, item) => sum + item.chapter.expectedQ * item.progress, 0) / totalQ
+}
+
+export function getWeekProgress(state: AppState, subject: SubjectId, weekId: number): number {
+  const content = getSubjectContent(subject)
+  const week = content.plan.weeks.find((w) => w.id === weekId)
+  if (!week) return 0
+  const ids = [...week.chapterIds, ...week.cushionIds]
+  const items = ids.map((id) => getChapterProgress(state, subject, id))
+  const totalQ = items.reduce((sum, item) => sum + item.chapter.expectedQ, 0)
+  if (!totalQ) return 0
+  return items.reduce((sum, item) => sum + item.chapter.expectedQ * item.progress, 0) / totalQ
+}
+
+const FALLBACK_WEEK: PlanWeek = {
+  id: 0,
+  days: '',
+  title: 'Plan coming soon',
+  chapterIds: [],
+  cushionIds: [],
+  target: '',
+  detail: '',
 }
 
 export type PlanState = {
   today: string
   dayNumber: number
   planDay: number
-  week: (typeof planWeeks)[number]
-  focus: ReturnType<typeof getPlanDay>
+  planDays: number
+  week: PlanWeek
+  focus: DayFocus
   missions: MissionTask[]
   missionsDone: string[]
   missionsProgress: number
@@ -192,25 +220,32 @@ export type PlanState = {
   isFinalLap: boolean
 }
 
-export function getPlanState(state: AppState, today = todayISO()): PlanState {
+export function getPlanState(state: AppState, subject: SubjectId, today = todayISO()): PlanState {
+  const content = getSubjectContent(subject)
   const dayNumber = Math.max(1, daysBetween(state.planStartDate, today) + 1)
-  const planDay = Math.min(dayNumber, PLAN_DAYS)
-  const week = getWeekForDay(planDay)
-  const focus = getPlanDay(dayNumber)
-  const missions = getDailyMissions(dayNumber)
-  const missionsDone = state.missions[today] ?? []
-  const missionsProgress = missions.filter((m) => missionsDone.includes(m.id)).length / missions.length
+  const planDay = Math.min(dayNumber, content.plan.days)
+  const week = content.plan.getWeekForDay(planDay) ?? FALLBACK_WEEK
+  const focus = content.plan.getPlanDay(dayNumber)
+  const missions = content.plan.getDailyMissions(dayNumber)
+  const rawDone = state.missions[today] ?? []
+  const missionsDone = missions
+    .filter((mission) => rawDone.includes(`${subject}:${mission.id}`))
+    .map((mission) => mission.id)
+  const missionsProgress = missions.length
+    ? missions.filter((m) => missionsDone.includes(m.id)).length / missions.length
+    : 0
   return {
     today,
     dayNumber,
     planDay,
+    planDays: content.plan.days,
     week,
     focus,
     missions,
     missionsDone,
     missionsProgress,
     daysToExam: daysBetween(today, state.examDate),
-    isFinalLap: dayNumber > PLAN_DAYS,
+    isFinalLap: dayNumber > content.plan.days,
   }
 }
 
@@ -245,9 +280,10 @@ export function getActivitySeries(state: AppState, today = todayISO(), days = 14
   })
 }
 
-export function getErrorCounts(state: AppState) {
+export function getErrorCounts(state: AppState, subject: SubjectId) {
   const counts = new Map<string, number>()
   for (const session of state.sessions) {
+    if (session.subject !== subject) continue
     for (const tag of session.errorTags) {
       counts.set(tag, (counts.get(tag) ?? 0) + 1)
     }
@@ -266,15 +302,16 @@ export type Milestone = {
   target: number
 }
 
-export function getMilestones(state: AppState, today = todayISO()): Milestone[] {
-  const practice = getPracticeStats(state)
-  const formulas = getCoreFormulaStats(state)
-  const patternStats = getCorePatternStats(state)
-  const mocks = getMocks(state)
+export function getMilestones(state: AppState, subject: SubjectId, today = todayISO()): Milestone[] {
+  const meta = getSubjectMeta(subject)
+  const practice = getPracticeStats(state, subject)
+  const formulas = getCoreFormulaStats(state, subject)
+  const patternStats = getCorePatternStats(state, subject)
+  const mocks = getMocks(state, subject)
   const bestMock = mocks.length ? Math.max(...mocks.map(sessionScore)) : 0
   const streak = getStreak(state, today)
   const all = formulas.known
-  const allFormulasKnown = formulas.total
+  const allFormulasKnown = Math.max(1, formulas.total)
 
   return [
     {
@@ -289,23 +326,23 @@ export function getMilestones(state: AppState, today = todayISO()): Milestone[] 
       id: 'ten-formulas',
       label: '10 core formulas recalled',
       detail: 'Say them before you reveal them.',
-      done: formulas.known >= 10,
+      done: formulas.known >= 10 && formulas.total > 0,
       value: Math.min(10, formulas.known),
       target: 10,
     },
     {
       id: 'twentyfive-formulas',
       label: '25 core formulas recalled',
-      detail: 'The Core 8 formula wall is more than half down.',
-      done: formulas.known >= 25,
+      detail: 'The core formula wall is more than half down.',
+      done: formulas.known >= 25 && formulas.total > 0,
       value: Math.min(25, formulas.known),
       target: 25,
     },
     {
       id: 'all-formulas',
-      label: 'Core 8 formula deck cleared',
+      label: 'Core formula deck cleared',
       detail: `${allFormulasKnown} formulas you can say without looking.`,
-      done: all >= allFormulasKnown,
+      done: formulas.total > 0 && all >= formulas.total,
       value: all,
       target: allFormulasKnown,
     },
@@ -319,7 +356,7 @@ export function getMilestones(state: AppState, today = todayISO()): Milestone[] 
     },
     {
       id: 'fifty-questions',
-      label: '50 Maths questions attempted',
+      label: `50 ${meta.shortName} questions attempted`,
       detail: 'Volume turns a formula into a reflex.',
       done: practice.attempted >= 50,
       value: Math.min(50, practice.attempted),
@@ -334,12 +371,12 @@ export function getMilestones(state: AppState, today = todayISO()): Milestone[] 
       target: 1,
     },
     {
-      id: 'mock-60',
-      label: 'Mock score 60+',
-      detail: 'The target crossed on a real 25-question set.',
-      done: bestMock >= 60,
-      value: Math.max(0, Math.min(60, bestMock)),
-      target: 60,
+      id: 'mock-target',
+      label: `Mock score ${meta.targetMarks}+`,
+      detail: `The target crossed on a real ${meta.questionCount}-question set.`,
+      done: bestMock >= meta.targetMarks,
+      value: Math.max(0, Math.min(meta.targetMarks, bestMock)),
+      target: meta.targetMarks,
     },
     {
       id: 'streak-five',
@@ -352,8 +389,7 @@ export function getMilestones(state: AppState, today = todayISO()): Milestone[] 
   ]
 }
 
-export function getCoreBankedEstimate(state: AppState): number {
-  return coreExpectedQ * getCoreRouteProgress(state)
+export function getCoreBankedEstimate(state: AppState, subject: SubjectId): number {
+  const content = getSubjectContent(subject)
+  return content.coreExpectedQ * getCoreRouteProgress(state, subject)
 }
-
-export const allChapters = chapters

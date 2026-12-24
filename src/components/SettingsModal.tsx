@@ -120,8 +120,9 @@ export function SettingsModal({ onClose }: { onClose: () => void }) {
           <div className="modal-section modal-danger">
             <span className="field-label">Danger zone</span>
             <p className="field-hint">
-              Reset clears formula marks, pattern mastery, sessions and activity. Your exam date and
-              daily minutes are kept.
+              Reset clears formula marks, pattern mastery, pipeline progress, missions, sessions, PYQ
+              tests, mistakes and activity. Your exam date, daily minutes and current subject are
+              kept.
             </p>
             <button type="button" className={`btn ${confirmReset ? 'btn-danger' : 'btn-ghost'}`} onClick={handleReset}>
               <RotateCcw size={15} />

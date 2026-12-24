@@ -1,9 +1,9 @@
-import { chapterMap, coreExpectedQ } from './chapters'
+import type { DayFocus, MissionTask, PlanWeek, SubjectPlan } from '../../types'
+import { chapterMap } from './chapters'
 
 export const PLAN_DAYS = 28
-export const DEFAULT_EXAM_DATE = '2027-01-22'
 
-export const planWeeks = [
+export const planWeeks: PlanWeek[] = [
   {
     id: 1,
     days: 'Days 1–7',
@@ -41,13 +41,6 @@ export const planWeeks = [
     detail: '+ 2.7 Q cushion, mixed sets and mocks',
   },
 ]
-
-export type DayFocus = {
-  type: 'chapter' | 'mixed' | 'mock' | 'review'
-  chapterId?: string
-  label: string
-  detail: string
-}
 
 const focusByDay: Record<number, DayFocus> = {
   1: { type: 'chapter', chapterId: 'coordinate', label: 'Coordinate Geometry', detail: 'Distance, line–circle, conic properties' },
@@ -89,17 +82,9 @@ export function getPlanDay(dayIndex: number): DayFocus {
   return { type: 'review', label: 'Final review', detail: 'Only familiar models. No new chapters.' }
 }
 
-export function getWeekForDay(dayIndex: number): (typeof planWeeks)[number] {
+export function getWeekForDay(dayIndex: number): PlanWeek {
   const idx = Math.min(planWeeks.length - 1, Math.max(0, Math.floor((dayIndex - 1) / 7)))
   return planWeeks[idx]
-}
-
-export type MissionTask = {
-  id: string
-  title: string
-  detail: string
-  meta: string
-  href: string
 }
 
 export function getDailyMissions(dayIndex: number): MissionTask[] {
@@ -209,4 +194,10 @@ export function getDailyMissions(dayIndex: number): MissionTask[] {
   ]
 }
 
-export const corePlanExpectedLabel = `${coreExpectedQ.toFixed(1)} Q`
+export const mathsPlan: SubjectPlan = {
+  days: PLAN_DAYS,
+  weeks: planWeeks,
+  getPlanDay,
+  getWeekForDay,
+  getDailyMissions,
+}

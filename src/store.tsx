@@ -1,9 +1,23 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
-import type { ActivityDay, AppState, FormulaStatus, Mastery, PatternPipelineState, Session, SessionMode } from './types'
-import { DEFAULT_EXAM_DATE } from './data/plan'
-import { todayISO, uid } from './utils'
+import type {
+  ActivityDay,
+  AppState,
+  FormulaStatus,
+  Mastery,
+  PatternPipelineState,
+  PyqDraft,
+  PyqMistake,
+  PyqTestMode,
+  PyqTestSession,
+  Session,
+  SessionMode,
+  SubjectId,
+} from './types'
+import { DEFAULT_EXAM_DATE, SUBJECT_IDS } from './data/subjects'
+import { templatesForPattern } from './data/content'
+import { pyqMap } from './data/pyqs'
 import { emptyPipelineState, TEST_PASS_ACCURACY } from './pipeline'
-import { templatesForPattern } from './data/questions'
+import { todayISO, uid } from './utils'
 
 const STORAGE_KEY = 'sixty-jee-math-v1'
 
@@ -13,7 +27,8 @@ function emptyDay(): ActivityDay {
 
 export function createInitialState(): AppState {
   return {
-    version: 1,
+    version: 3,
+    activeSubject: 'maths',
     examDate: DEFAULT_EXAM_DATE,
     planStartDate: todayISO(),
     dailyMinutes: 90,
@@ -24,6 +39,48 @@ export function createInitialState(): AppState {
     missions: {},
     activity: {},
     selectedPatternOfDay: null,
+    pyqTests: [],
+    pyqMistakes: {},
+    pyqDraft: null,
+  }
+}
+
+function migrateState(input: unknown): AppState | null {
+  if (!input || typeof input !== 'object') return null
+  const raw = input as Partial<Omit<AppState, 'version'>> & { version?: number }
+  if (raw.version !== 1 && raw.version !== 2 && raw.version !== 3) return null
+  if (raw.sessions !== undefined && !Array.isArray(raw.sessions)) return null
+  if (raw.pyqTests !== undefined && !Array.isArray(raw.pyqTests)) return null
+  if (raw.pyqMistakes !== undefined && (typeof raw.pyqMistakes !== 'object' || raw.pyqMistakes === null || Array.isArray(raw.pyqMistakes))) {
+    return null
+  }
+  if (raw.pyqDraft !== undefined && raw.pyqDraft !== null && (typeof raw.pyqDraft !== 'object' || Array.isArray(raw.pyqDraft))) {
+    return null
+  }
+
+  const base = createInitialState()
+  const sessions: Session[] = (raw.sessions ?? []).map((session) => ({
+    ...session,
+    subject: session.subject ?? 'maths',
+  }))
+  const activeSubject: SubjectId = SUBJECT_IDS.includes(raw.activeSubject as SubjectId)
+    ? (raw.activeSubject as SubjectId)
+    : 'maths'
+
+  return {
+    ...base,
+    ...raw,
+    version: 3,
+    activeSubject,
+    formulaStatus: raw.formulaStatus ?? {},
+    patternLevel: raw.patternLevel ?? {},
+    pipeline: raw.pipeline ?? {},
+    sessions,
+    missions: raw.missions ?? {},
+    activity: raw.activity ?? {},
+    pyqTests: raw.pyqTests ?? [],
+    pyqMistakes: raw.pyqMistakes ?? {},
+    pyqDraft: raw.pyqDraft ?? null,
   }
 }
 
@@ -32,18 +89,7 @@ function loadState(): AppState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (!raw) return base
-    const parsed = JSON.parse(raw) as Partial<AppState>
-    if (!parsed || parsed.version !== 1) return base
-    return {
-      ...base,
-      ...parsed,
-      formulaStatus: parsed.formulaStatus ?? {},
-      patternLevel: parsed.patternLevel ?? {},
-      pipeline: parsed.pipeline ?? {},
-      sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
-      missions: parsed.missions ?? {},
-      activity: parsed.activity ?? {},
-    }
+    return migrateState(JSON.parse(raw)) ?? base
   } catch {
     return base
   }
@@ -60,6 +106,7 @@ function bumpDay(day: ActivityDay | undefined, patch: Partial<ActivityDay>): Act
 }
 
 export type NewSession = {
+  subject: SubjectId
   date: string
   mode: SessionMode
   chapterId?: string
@@ -86,6 +133,15 @@ export type TestRecord = {
   minutes?: number
 }
 
+export type NewPyqTest = {
+  subject: SubjectId
+  mode: PyqTestMode
+  chapterId?: string
+  patternId?: string
+  questionIds: string[]
+  limitSeconds: number | null
+}
+
 function pipelineEntry(state: AppState, patternId: string): PatternPipelineState {
   return state.pipeline[patternId] ?? emptyPipelineState()
 }
@@ -94,6 +150,7 @@ type StoreValue = {
   state: AppState
   toast: string | null
   notify: (message: string) => void
+  setActiveSubject: (subject: SubjectId) => void
   setExamDate: (date: string) => void
   setDailyMinutes: (minutes: number) => void
   setFormulaStatus: (id: string, status: FormulaStatus) => void
@@ -104,7 +161,16 @@ type StoreValue = {
   recordTestRound: (input: TestRecord) => void
   addSession: (session: NewSession) => void
   deleteSession: (id: string) => void
-  toggleMission: (date: string, taskId: string) => void
+  startPyqTest: (input: NewPyqTest) => void
+  setPyqDraftAnswer: (pyqId: string, value: number | string | null) => void
+  setPyqDraftIndex: (index: number) => void
+  discardPyqDraft: () => void
+  finishPyqTest: (session: PyqTestSession) => void
+  deletePyqTest: (id: string) => void
+  setMistakeTag: (pyqId: string, tag: string) => void
+  setMistakeResolved: (pyqId: string, resolved: boolean) => void
+  removeMistake: (pyqId: string) => void
+  toggleMission: (date: string, subject: SubjectId, taskId: string) => void
   resetProgress: () => void
   importData: (raw: string) => { ok: boolean; error?: string }
   exportData: () => string
@@ -137,6 +203,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       state,
       toast,
       notify,
+      setActiveSubject: (subject) =>
+        setState((s) => (s.activeSubject === subject ? s : { ...s, activeSubject: subject })),
       setExamDate: (date) => setState((s) => ({ ...s, examDate: date })),
       setDailyMinutes: (minutes) => setState((s) => ({ ...s, dailyMinutes: Math.max(30, Math.min(240, minutes)) })),
       setFormulaStatus: (id, status) =>
@@ -289,11 +357,141 @@ export function StoreProvider({ children }: { children: ReactNode }) {
             },
           }
         }),
-      toggleMission: (date, taskId) =>
+      startPyqTest: (input) =>
         setState((s) => {
+          if (input.questionIds.length === 0) return s
+          const draft: PyqDraft = {
+            id: uid('pyqtest'),
+            subject: input.subject,
+            mode: input.mode,
+            chapterId: input.chapterId,
+            patternId: input.patternId,
+            questionIds: input.questionIds,
+            answers: {},
+            index: 0,
+            startedAt: Date.now(),
+            limitSeconds: input.limitSeconds,
+          }
+          return { ...s, pyqDraft: draft }
+        }),
+      setPyqDraftAnswer: (pyqId, value) =>
+        setState((s) => {
+          if (!s.pyqDraft || !s.pyqDraft.questionIds.includes(pyqId)) return s
+          return {
+            ...s,
+            pyqDraft: { ...s.pyqDraft, answers: { ...s.pyqDraft.answers, [pyqId]: value } },
+          }
+        }),
+      setPyqDraftIndex: (index) =>
+        setState((s) => {
+          if (!s.pyqDraft) return s
+          const clamped = Math.max(0, Math.min(s.pyqDraft.questionIds.length - 1, index))
+          if (s.pyqDraft.index === clamped) return s
+          return { ...s, pyqDraft: { ...s.pyqDraft, index: clamped } }
+        }),
+      discardPyqDraft: () => setState((s) => (s.pyqDraft ? { ...s, pyqDraft: null } : s)),
+      finishPyqTest: (session) =>
+        setState((s) => {
+          const mistakes: Record<string, PyqMistake> = { ...s.pyqMistakes }
+          for (const answer of session.answers) {
+            const question = pyqMap[answer.pyqId]
+            if (!question) continue
+            const existing = mistakes[answer.pyqId]
+            if (answer.status === 'correct') {
+              if (existing && existing.resolvedAt === null) {
+                mistakes[answer.pyqId] = {
+                  ...existing,
+                  retestCorrect: existing.retestCorrect + 1,
+                  resolvedAt: session.finishedAt,
+                }
+              }
+              continue
+            }
+            mistakes[answer.pyqId] = existing
+              ? {
+                  ...existing,
+                  lastWrongAt: session.finishedAt,
+                  wrongCount: existing.wrongCount + 1,
+                  resolvedAt: null,
+                }
+              : {
+                  pyqId: answer.pyqId,
+                  subject: question.subject,
+                  firstWrongAt: session.finishedAt,
+                  lastWrongAt: session.finishedAt,
+                  wrongCount: 1,
+                  retestCorrect: 0,
+                  resolvedAt: null,
+                  errorTags: [],
+                }
+          }
+          return {
+            ...s,
+            pyqTests: [...s.pyqTests, session],
+            pyqMistakes: mistakes,
+            pyqDraft: null,
+            activity: {
+              ...s.activity,
+              [session.date]: bumpDay(s.activity[session.date], {
+                questions: session.correct + session.wrong,
+                minutes: session.minutes,
+                tasks: 1,
+              }),
+            },
+          }
+        }),
+      deletePyqTest: (id) =>
+        setState((s) => {
+          const target = s.pyqTests.find((item) => item.id === id)
+          if (!target) return s
+          return {
+            ...s,
+            pyqTests: s.pyqTests.filter((item) => item.id !== id),
+            activity: {
+              ...s.activity,
+              [target.date]: bumpDay(s.activity[target.date], {
+                questions: -(target.correct + target.wrong),
+                minutes: -target.minutes,
+                tasks: -1,
+              }),
+            },
+          }
+        }),
+      setMistakeTag: (pyqId, tag) =>
+        setState((s) => {
+          const entry = s.pyqMistakes[pyqId]
+          if (!entry) return s
+          const errorTags = entry.errorTags.includes(tag)
+            ? entry.errorTags.filter((item) => item !== tag)
+            : [...entry.errorTags, tag]
+          return { ...s, pyqMistakes: { ...s.pyqMistakes, [pyqId]: { ...entry, errorTags } } }
+        }),
+      setMistakeResolved: (pyqId, resolved) =>
+        setState((s) => {
+          const entry = s.pyqMistakes[pyqId]
+          if (!entry) return s
+          if (resolved === (entry.resolvedAt !== null)) return s
+          return {
+            ...s,
+            pyqMistakes: {
+              ...s.pyqMistakes,
+              [pyqId]: { ...entry, resolvedAt: resolved ? Date.now() : null },
+            },
+          }
+        }),
+      removeMistake: (pyqId) =>
+        setState((s) => {
+          if (!s.pyqMistakes[pyqId]) return s
+          const next = { ...s.pyqMistakes }
+          delete next[pyqId]
+          return { ...s, pyqMistakes: next }
+        }),
+      toggleMission: (date, subject, taskId) =>
+        setState((s) => {
+          const key = `${subject}:${taskId}`
           const current = s.missions[date] ?? []
-          const done = current.includes(taskId)
-          const next = done ? current.filter((id) => id !== taskId) : [...current, taskId]
+          const done = current.includes(key)
+          const next = done ? current.filter((id) => id !== key) : [...current, key]
           return {
             ...s,
             missions: { ...s.missions, [date]: next },
@@ -308,24 +506,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           ...createInitialState(),
           examDate: s.examDate,
           dailyMinutes: s.dailyMinutes,
+          activeSubject: s.activeSubject,
         })),
       importData: (raw) => {
         try {
-          const parsed = JSON.parse(raw) as Partial<AppState>
-          if (!parsed || parsed.version !== 1 || !Array.isArray(parsed.sessions)) {
+          const next = migrateState(JSON.parse(raw))
+          if (!next) {
             return { ok: false, error: 'That file is not a SIXTY progress export.' }
-          }
-          const base = createInitialState()
-          const next: AppState = {
-            ...base,
-            ...parsed,
-            version: 1,
-            formulaStatus: parsed.formulaStatus ?? {},
-            patternLevel: parsed.patternLevel ?? {},
-            pipeline: parsed.pipeline ?? {},
-            sessions: parsed.sessions,
-            missions: parsed.missions ?? {},
-            activity: parsed.activity ?? {},
           }
           setState(next)
           return { ok: true }

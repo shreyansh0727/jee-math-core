@@ -1,10 +1,10 @@
-import type { Chapter, Trend } from '../types'
+import type { Chapter, Trend } from '../../types'
 
 export const TOTAL_MATH_QUESTIONS = 1550
 export const YEAR_TOTALS = { y2024: 600, y2025: 475, y2026: 475 }
 export const PAPER_QUESTIONS = 25
 
-type RawChapter = Omit<Chapter, 'total' | 'expectedQ' | 'rates' | 'trend' | 'trendLabel'>
+type RawChapter = Omit<Chapter, 'subject' | 'total' | 'expectedQ' | 'rates' | 'trend' | 'trendLabel'>
 
 const raw: RawChapter[] = [
   {
@@ -307,6 +307,7 @@ export const chapters: Chapter[] = raw.map((c) => {
   const trend = getTrend(rates)
   return {
     ...c,
+    subject: 'maths',
     total,
     expectedQ: (total / TOTAL_MATH_QUESTIONS) * PAPER_QUESTIONS,
     rates,
@@ -316,21 +317,3 @@ export const chapters: Chapter[] = raw.map((c) => {
 })
 
 export const chapterMap = Object.fromEntries(chapters.map((c) => [c.id, c]))
-
-export const coreChapters = chapters
-  .filter((c) => c.tier === 'core')
-  .sort((a, b) => b.expectedQ - a.expectedQ)
-
-export const benchChapters = chapters.filter((c) => c.tier === 'bench')
-export const laterChapters = chapters.filter((c) => c.tier === 'later')
-
-export const CORE_CHAPTER_IDS = ['coordinate', 'integrals', 'limits', 'complex', 'sets', 'sequence', 'matrices', 'stats'] as const
-
-export const coreExpectedQ = coreChapters.reduce((sum, c) => sum + c.expectedQ, 0)
-export const cushionExpectedQ = [...benchChapters].slice(0, 2).reduce((sum, c) => sum + c.expectedQ, 0)
-
-export const tierLabel: Record<Chapter['tier'], string> = {
-  core: 'Core 8',
-  bench: 'Cushion',
-  later: 'After 60',
-}

@@ -11,9 +11,9 @@ import {
   TrendingUp,
 } from 'lucide-react'
 import { useStore } from '../store'
-import type { Session, SessionMode } from '../types'
-import { chapterMap, chapters } from '../data/chapters'
-import { errorTags } from '../data/research'
+import type { Session, SessionMode, SubjectId } from '../types'
+import { errorTags, getSubjectContent } from '../data/content'
+import { getSubjectMeta } from '../data/subjects'
 import {
   getErrorCounts,
   getMocks,
@@ -27,7 +27,7 @@ import { clamp, fmt, pct, prettyDate, todayISO } from '../utils'
 const modeMeta: Record<SessionMode, { label: string; hint: string }> = {
   drill: { label: 'Chapter drill', hint: 'One chapter, a short set' },
   mixed: { label: 'Mixed set', hint: 'Several chapters, no chapter tag' },
-  mock: { label: 'Full mock', hint: '25 questions, exam conditions' },
+  mock: { label: 'Full mock', hint: 'Full paper, exam conditions' },
 }
 
 const modeLabels: Record<SessionMode, string> = {
@@ -36,14 +36,19 @@ const modeLabels: Record<SessionMode, string> = {
   mock: 'Mock',
 }
 
-export function Practice({ params }: { params: URLSearchParams }) {
+export function Practice({ subject, params }: { subject: SubjectId; params: URLSearchParams }) {
   const { state, addSession, deleteSession, notify } = useStore()
+  const content = getSubjectContent(subject)
+  const meta = getSubjectMeta(subject)
+  const { chapterMap, chapters } = content
   const initialMode = params.get('mode')
   const initialChapter = params.get('chapter')
 
   const [date, setDate] = useState(todayISO())
   const [mode, setMode] = useState<SessionMode>(initialMode === 'mock' || initialMode === 'mixed' ? initialMode : 'drill')
-  const [chapterId, setChapterId] = useState(initialChapter && chapterMap[initialChapter] ? initialChapter : 'coordinate')
+  const [chapterId, setChapterId] = useState(
+    initialChapter && chapterMap[initialChapter] ? initialChapter : chapters[0]?.id ?? '',
+  )
   const [correct, setCorrect] = useState(0)
   const [wrong, setWrong] = useState(0)
   const [minutes, setMinutes] = useState(20)
@@ -51,7 +56,7 @@ export function Practice({ params }: { params: URLSearchParams }) {
   const [note, setNote] = useState('')
 
   const attempted = correct + wrong
-  const left = mode === 'mock' ? Math.max(0, 25 - attempted) : 0
+  const left = mode === 'mock' ? Math.max(0, meta.questionCount - attempted) : 0
   const net = 4 * correct - wrong
   const canSubmit = date !== '' && attempted > 0 && minValid(minutes)
 
@@ -59,16 +64,16 @@ export function Practice({ params }: { params: URLSearchParams }) {
     return Number.isFinite(value) && value >= 1 && value <= 300
   }
 
-  const stats = getPracticeStats(state)
-  const errors = getErrorCounts(state)
-  const mocks = getMocks(state)
+  const stats = getPracticeStats(state, subject)
+  const errors = getErrorCounts(state, subject)
+  const mocks = getMocks(state, subject)
   const lastMock = mocks.length ? mocks[mocks.length - 1] : null
   const bestMock = mocks.length ? Math.max(...mocks.map(sessionScore)) : null
   const maxError = Math.max(1, ...errors.map((item) => item.count))
-  const sessions = useMemo(() => [...sortedSessions(state)].reverse(), [state])
+  const sessions = useMemo(() => [...sortedSessions(state, subject)].reverse(), [state, subject])
 
-  const changeCorrect = (next: number) => setCorrect(clamp(next, 0, 25 - wrong))
-  const changeWrong = (next: number) => setWrong(clamp(next, 0, 25 - correct))
+  const changeCorrect = (next: number) => setCorrect(clamp(next, 0, meta.questionCount - wrong))
+  const changeWrong = (next: number) => setWrong(clamp(next, 0, meta.questionCount - correct))
 
   const toggleTag = (tag: string) => {
     setTags((current) => (current.includes(tag) ? current.filter((item) => item !== tag) : [...current, tag]))
@@ -77,8 +82,8 @@ export function Practice({ params }: { params: URLSearchParams }) {
   const switchMode = (next: SessionMode) => {
     setMode(next)
     if (next === 'mock') {
-      setCorrect((c) => Math.min(c, 25))
-      setWrong((w) => Math.min(w, 25))
+      setCorrect((c) => Math.min(c, meta.questionCount))
+      setWrong((w) => Math.min(w, meta.questionCount))
       setTags([])
     }
   }
@@ -86,6 +91,7 @@ export function Practice({ params }: { params: URLSearchParams }) {
   const submit = () => {
     if (!canSubmit) return
     addSession({
+      subject,
       date,
       mode,
       chapterId: mode === 'drill' ? chapterId : undefined,
@@ -97,7 +103,12 @@ export function Practice({ params }: { params: URLSearchParams }) {
       errorTags: tags,
       note: note.trim(),
     })
-    const mockLine = mode === 'mock' ? (net >= 60 ? ' — 60 crossed!' : ` — ${60 - net} short of 60`) : ''
+    const mockLine =
+      mode === 'mock'
+        ? net >= meta.targetMarks
+          ? ` — ${meta.targetMarks} crossed!`
+          : ` — ${meta.targetMarks - net} short of ${meta.targetMarks}`
+        : ''
     notify(`Session logged: net ${net}${mockLine}`)
     setCorrect(0)
     setWrong(0)
@@ -145,7 +156,7 @@ export function Practice({ params }: { params: URLSearchParams }) {
                   type="button"
                   className={mode === item ? 'is-active' : ''}
                   aria-pressed={mode === item}
-                  title={modeMeta[item].hint}
+                  title={item === 'mock' ? `${meta.questionCount} questions, exam conditions` : modeMeta[item].hint}
                   onClick={() => switchMode(item)}
                 >
                   {modeMeta[item].label}
@@ -181,7 +192,7 @@ export function Practice({ params }: { params: URLSearchParams }) {
               <div className="field field-static">
                 <span className="field-label">{mode === 'mock' ? 'Scope' : 'Tag'}</span>
                 <span className="static-value">
-                  {mode === 'mock' ? 'All chapters · 25 questions' : 'Mixed · untagged'}
+                  {mode === 'mock' ? `All chapters · ${meta.questionCount} questions` : 'Mixed · untagged'}
                 </span>
               </div>
             )}
@@ -251,18 +262,20 @@ export function Practice({ params }: { params: URLSearchParams }) {
           <div className="log-net">
             <div className="log-net-score">
               <span className="micro-label">Session net</span>
-              <strong className={`mono-num ${net >= 60 ? 'is-cleared' : ''}`}>
+              <strong className={`mono-num ${net >= meta.targetMarks ? 'is-cleared' : ''}`}>
                 {net}
-                <small>/100</small>
+                <small>/{meta.maxMarks}</small>
               </strong>
             </div>
             <span className="log-net-eq mono-num">
               {correct} × 4 − {wrong} = {net}
             </span>
-            <span className={`sim-status ${net >= 60 ? 'is-cleared' : ''}`}>
-              {net >= 60 ? '60 crossed' : `${60 - net} short`}
+            <span className={`sim-status ${net >= meta.targetMarks ? 'is-cleared' : ''}`}>
+              {net >= meta.targetMarks ? `${meta.targetMarks} crossed` : `${meta.targetMarks - net} short`}
             </span>
-            {mode === 'mock' && attempted > 25 && <span className="field-error">More than 25 questions — trim it.</span>}
+            {mode === 'mock' && attempted > meta.questionCount && (
+              <span className="field-error">More than {meta.questionCount} questions — trim it.</span>
+            )}
           </div>
 
           <div className="log-tags">
@@ -312,8 +325,10 @@ export function Practice({ params }: { params: URLSearchParams }) {
           <div className="card mock-card">
             <div className="card-head">
               <div>
-                <span className="micro-label">Mock vs sixty</span>
-                <h3>{lastMock ? `${sessionScore(lastMock)} / 100` : 'No mock yet'}</h3>
+                <span className="micro-label">
+                  {subject === 'maths' ? 'Mock vs sixty' : `Mock vs ${meta.targetMarks}`}
+                </span>
+                <h3>{lastMock ? `${sessionScore(lastMock)} / ${meta.maxMarks}` : 'No mock yet'}</h3>
               </div>
               {bestMock !== null && (
                 <span className="best-pill">
@@ -327,29 +342,29 @@ export function Practice({ params }: { params: URLSearchParams }) {
                 <div className="mock-gauge">
                   <div className="mock-gauge-track">
                     <span
-                      className={sessionScore(lastMock) >= 60 ? 'is-cleared' : ''}
-                      style={{ width: pct(Math.max(0, sessionScore(lastMock)) / 100) }}
+                      className={sessionScore(lastMock) >= meta.targetMarks ? 'is-cleared' : ''}
+                      style={{ width: pct(Math.max(0, sessionScore(lastMock)) / meta.maxMarks) }}
                     />
-                    <i style={{ left: '60%' }} />
+                    <i style={{ left: `${pct(meta.targetMarks / meta.maxMarks)}` }} />
                   </div>
                   <div className="mock-gauge-labels">
                     <span>0</span>
-                    <span>60 target</span>
-                    <span>100</span>
+                    <span>{meta.targetMarks} target</span>
+                    <span>{meta.maxMarks}</span>
                   </div>
                 </div>
                 <p className="muted">
                   Last mock on {prettyDate(lastMock.date, { day: 'numeric', month: 'short' })}:{' '}
                   {lastMock.correct} correct, {lastMock.wrong} wrong, {lastMock.left} left.
-                  {sessionScore(lastMock) >= 60
+                  {sessionScore(lastMock) >= meta.targetMarks
                     ? ' The target is already crossed once — repeat it.'
-                    : ` ${60 - sessionScore(lastMock)} marks short. Fix the biggest error tag first.`}
+                    : ` ${meta.targetMarks - sessionScore(lastMock)} marks short. Fix the biggest error tag first.`}
                 </p>
               </>
             ) : (
               <p className="muted">
-                Sit one 25-question Maths set in 60–65 minutes and log it. A baseline is a fact, not a
-                judgement.
+                Sit one {meta.questionCount}-question {meta.shortName} set in 60–65 minutes and log it. A
+                baseline is a fact, not a judgement.
               </p>
             )}
 
@@ -408,8 +423,8 @@ export function Practice({ params }: { params: URLSearchParams }) {
           <div className="empty-state">
             <ClipboardList size={26} />
             <p>No sessions yet. Your first drill is the first data point.</p>
-            <a className="btn btn-primary" href="#/practice?mode=drill&chapter=coordinate">
-              Start Coordinate Geometry <ArrowUpRight size={15} />
+            <a className="btn btn-primary" href={`#/practice?mode=drill&chapter=${chapters[0]?.id ?? ''}`}>
+              Start {chapters[0]?.name ?? 'a chapter'} <ArrowUpRight size={15} />
             </a>
           </div>
         ) : (
@@ -433,10 +448,12 @@ export function Practice({ params }: { params: URLSearchParams }) {
 
 function SessionRow({ session, onDelete }: { session: Session; onDelete: () => void }) {
   const score = sessionScore(session)
-  const chapter = session.chapterId ? chapterMap[session.chapterId] : undefined
+  const meta = getSubjectMeta(session.subject)
+  const content = getSubjectContent(session.subject)
+  const chapter = session.chapterId ? content.chapterMap[session.chapterId] : undefined
   return (
     <li className="session-row">
-      <div className={`session-score mono-num ${score >= 60 ? 'is-cleared' : score < 0 ? 'is-negative' : ''}`}>
+      <div className={`session-score mono-num ${score >= meta.targetMarks ? 'is-cleared' : score < 0 ? 'is-negative' : ''}`}>
         {score}
         <small>marks</small>
       </div>

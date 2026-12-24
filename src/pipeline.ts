@@ -1,9 +1,6 @@
-import type { AppState, Chapter, Pattern, PatternPipelineState } from './types'
-import { chapterMap } from './data/chapters'
-import { corePatterns } from './data/patterns'
-import { lessonMap } from './data/lessons'
-import { templatesForPattern } from './data/questions'
-import { getWeekForDay, PLAN_DAYS, planWeeks } from './data/plan'
+import type { AppState, Chapter, Pattern, PatternPipelineState, PlanWeek, SubjectId } from './types'
+import { getSubjectContent, patternMapAll, templatesForPattern } from './data/content'
+import { getSubjectMeta } from './data/subjects'
 import { getReadiness } from './selectors'
 import { daysBetween, pct, todayISO } from './utils'
 
@@ -62,8 +59,9 @@ export function stageLabel(stage: PipelineStage): string {
 }
 
 export function getGuidedCounts(patternId: string, pipeline: PatternPipelineState) {
-  const total = templatesForPattern(patternId).length
-  const done = templatesForPattern(patternId).filter((template) => pipeline.guidedDone.includes(template.id)).length
+  const templates = templatesForPattern(patternId)
+  const total = templates.length
+  const done = templates.filter((template) => pipeline.guidedDone.includes(template.id)).length
   return { done, total, ratio: total ? done / total : 0 }
 }
 
@@ -86,37 +84,41 @@ export function getPatternProgress(state: AppState, patternId: string): number {
 }
 
 export function getPatternReason(state: AppState, pattern: Pattern, stage: PipelineStage, today = todayISO()): string {
-  const chapter = chapterMap[pattern.chapterId]
+  const content = getSubjectContent(pattern.subject)
+  const chapter = content.chapterMap[pattern.chapterId]
   const dayNumber = Math.max(1, daysBetween(state.planStartDate, today) + 1)
-  const planDay = Math.min(dayNumber, PLAN_DAYS)
-  const week = getWeekForDay(planDay)
-  const inWeek = week.chapterIds.includes(pattern.chapterId)
-  const inCushion = week.cushionIds.includes(pattern.chapterId)
+  const planDay = Math.min(dayNumber, content.plan.days)
+  const week = content.plan.getWeekForDay(planDay)
   if (stage === 'retest') return 'Retest unlocked · weak question types first'
   if (stage === 'guided') return 'Continue · guided question types are open'
   if (stage === 'test') return 'Guided done · pass the 4-question check'
-  if (inWeek) return `Week ${week.id} focus · ~${chapter.expectedQ.toFixed(1)} Q per paper`
-  if (inCushion) return `Cushion chapter · ~${chapter.expectedQ.toFixed(1)} Q per paper`
+  if (week && week.chapterIds.includes(pattern.chapterId)) {
+    return `Week ${week.id} focus · ~${chapter.expectedQ.toFixed(1)} Q per paper`
+  }
+  if (week && week.cushionIds.includes(pattern.chapterId)) {
+    return `Cushion chapter · ~${chapter.expectedQ.toFixed(1)} Q per paper`
+  }
   return `Next biggest block left · ~${chapter.expectedQ.toFixed(1)} Q per paper`
 }
 
-function patternBaseWeight(pattern: Pattern): number {
-  const chapter = chapterMap[pattern.chapterId]
-  const patternsInChapter = corePatterns.filter((p) => p.chapterId === pattern.chapterId).length
+function patternBaseWeight(pattern: Pattern, content: ReturnType<typeof getSubjectContent>): number {
+  const chapter = content.chapterMap[pattern.chapterId]
+  const patternsInChapter = content.corePatterns.filter((p) => p.chapterId === pattern.chapterId).length
   return chapter.expectedQ * 2 + chapter.expectedQ / Math.max(1, patternsInChapter)
 }
 
 function patternPriorityScore(state: AppState, pattern: Pattern, today = todayISO()): number {
   const stage = getPatternStage(state, pattern.id)
   if (stage === 'ready') return -1000
-  const chapter = chapterMap[pattern.chapterId]
+  const content = getSubjectContent(pattern.subject)
+  const chapter = content.chapterMap[pattern.chapterId]
   const pipeline = getPipeline(state, pattern.id)
   const dayNumber = Math.max(1, daysBetween(state.planStartDate, today) + 1)
-  const planDay = Math.min(dayNumber, PLAN_DAYS)
-  const week = getWeekForDay(planDay)
-  let score = patternBaseWeight(pattern)
-  if (week.chapterIds.includes(pattern.chapterId)) score += 3
-  if (week.cushionIds.includes(pattern.chapterId)) score += 1.2
+  const planDay = Math.min(dayNumber, content.plan.days)
+  const week = content.plan.getWeekForDay(planDay)
+  let score = patternBaseWeight(pattern, content)
+  if (week?.chapterIds.includes(pattern.chapterId)) score += 3
+  if (week?.cushionIds.includes(pattern.chapterId)) score += 1.2
   if (pipeline.lessonSeen) score += 4
   if (pipeline.guidedDone.length > 0) score += 2
   if (stage === 'guided' && !pipeline.guidedCompletedAt) score += 1.5
@@ -161,11 +163,12 @@ export type PipelineItem = {
 }
 
 function buildItem(state: AppState, pattern: Pattern, today = todayISO()): PipelineItem {
+  const content = getSubjectContent(pattern.subject)
   const pipeline = getPipeline(state, pattern.id)
   const stage = getPatternStage(state, pattern.id)
   const guided = getGuidedCounts(pattern.id, pipeline)
-  const chapter = chapterMap[pattern.chapterId]
-  const lessonMinutes = lessonMap[pattern.id]?.minutes ?? 6
+  const chapter = content.chapterMap[pattern.chapterId]
+  const lessonMinutes = content.lessonMap[pattern.id]?.minutes ?? 6
   const reason = getPatternReason(state, pattern, stage, today)
   let statusLine = `Concept lesson · ~${lessonMinutes} min`
   if (stage === 'guided') statusLine = `${guided.done}/${guided.total} question types completed${pipeline.guidedHints ? ` · ${pipeline.guidedHints} hint${pipeline.guidedHints === 1 ? '' : 's'} used` : ''}`
@@ -191,23 +194,25 @@ function buildItem(state: AppState, pattern: Pattern, today = todayISO()): Pipel
   }
 }
 
-export function getPathQueue(state: AppState, today = todayISO(), limit = 6): PipelineItem[] {
-  return corePatterns
+export function getPathQueue(state: AppState, subject: SubjectId, today = todayISO(), limit = 6): PipelineItem[] {
+  const content = getSubjectContent(subject)
+  return content.corePatterns
     .map((pattern) => buildItem(state, pattern, today))
     .filter((item) => item.stage !== 'ready')
     .sort((a, b) => b.score - a.score)
     .slice(0, limit)
 }
 
-export function getPipelineOverview(state: AppState, today = todayISO()) {
-  const items = corePatterns.map((pattern) => buildItem(state, pattern, today))
+export function getPipelineOverview(state: AppState, subject: SubjectId, today = todayISO()) {
+  const content = getSubjectContent(subject)
+  const items = content.corePatterns.map((pattern) => buildItem(state, pattern, today))
   const ready = items.filter((item) => item.stage === 'ready')
   const active = items.filter((item) => item.stage !== 'ready')
   const guided = items.filter((item) => item.stage === 'guided')
   const testStage = items.filter((item) => item.stage === 'test' || item.stage === 'retest')
   const weights = new Map<string, number>()
   for (const item of items) {
-    const count = corePatterns.filter((p) => p.chapterId === item.chapter.id).length
+    const count = content.corePatterns.filter((p) => p.chapterId === item.chapter.id).length
     weights.set(item.pattern.id, item.chapter.expectedQ / Math.max(1, count))
   }
   const totalWeight = [...weights.values()].reduce((sum, value) => sum + value, 0)
@@ -230,11 +235,13 @@ export function getPipelineOverview(state: AppState, today = todayISO()) {
   }
 }
 
-export function getNextAction(state: AppState, today = todayISO()) {
-  const overview = getPipelineOverview(state, today)
+export function getNextAction(state: AppState, subject: SubjectId, today = todayISO()) {
+  const content = getSubjectContent(subject)
+  const meta = getSubjectMeta(subject)
+  const overview = getPipelineOverview(state, subject, today)
   const next = overview.next
   if (!next) {
-    const readiness = getReadiness(state)
+    const readiness = getReadiness(state, subject)
     const formulas = readiness.formulas
     if (formulas.known < formulas.total) {
       const remaining = formulas.total - formulas.known
@@ -245,7 +252,7 @@ export function getNextAction(state: AppState, today = todayISO()) {
         title: remaining === 1 ? 'Recall the last core formula' : `Recall the ${remaining} core formulas still open`,
         cta: 'Open the formula deck',
         detail: `Formula recall is ${ratio} of the core deck.`,
-        explain: `All 15 core patterns are ready, but formula recall is at ${ratio} (${formulas.known}/${formulas.total}) and carries 30% of exam readiness. Closing that gap is the largest remaining block toward 60.`,
+        explain: `All ${overview.total} core patterns are ready, but formula recall is at ${ratio} (${formulas.known}/${formulas.total}) and carries 30% of exam readiness. Closing that gap is the largest remaining block toward ${meta.targetMarks}.`,
         statusLine: `${formulas.known}/${formulas.total} core formulas known · ${formulas.learning} still learning`,
         minutes: Math.max(4, Math.ceil(remaining * 0.9)),
         href: '#/formulas',
@@ -257,32 +264,32 @@ export function getNextAction(state: AppState, today = todayISO()) {
       }
     }
     const lastMockScore = readiness.lastMockScore
-    if (lastMockScore === null || lastMockScore < 60) {
+    if (lastMockScore === null || lastMockScore < meta.targetMarks) {
       const bestMockScore = readiness.bestMock
-      const lastText = lastMockScore === null ? 'No mock logged yet' : `Latest mock ${lastMockScore}/100`
+      const lastText = lastMockScore === null ? 'No mock logged yet' : `Latest mock ${lastMockScore}/${meta.maxMarks}`
       return {
         kind: 'mock' as const,
         item: null,
-        title: lastMockScore === null ? 'Log your first full mock' : 'Push the latest mock past 60',
+        title: lastMockScore === null ? 'Log your first full mock' : `Push the latest mock past ${meta.targetMarks}`,
         cta: 'Open a timed mock',
-        detail: 'A timed 25-question paper fills the mock slice.',
+        detail: `A timed ${meta.questionCount}-question paper fills the mock slice.`,
         explain:
           lastMockScore === null
-            ? 'All 15 core patterns are ready and formula recall is complete. A timed 25-question mock fills the last 15% of the projection and checks whether 60 holds under pressure.'
-            : `${lastText}. Mock performance is the last 15% of the projection; a 60+ paper closes the gap.`,
-        statusLine: `${lastText}${bestMockScore !== null ? ` · best ${bestMockScore}/100` : ''} · 60 is the line`,
+            ? `All ${overview.total} core patterns are ready and formula recall is complete. A timed ${meta.questionCount}-question mock fills the last 15% of the projection and checks whether ${meta.targetMarks} holds under pressure.`
+            : `${lastText}. Mock performance is the last 15% of the projection; a ${meta.targetMarks}+ paper closes the gap.`,
+        statusLine: `${lastText}${bestMockScore !== null ? ` · best ${bestMockScore}/${meta.maxMarks}` : ''} · ${meta.targetMarks} is the line`,
         minutes: 75,
         href: '#/practice?mode=mock',
         chipLabel: 'Practice log',
         chipColor: '#c99a20',
         badge: 'Mock',
         stageKey: 'mock',
-        metric: '25 Q · +4 / −1',
+        metric: `${meta.questionCount} Q · +4 / −1`,
       }
     }
     return null
   }
-  const lesson = lessonMap[next.pattern.id]
+  const lesson = content.lessonMap[next.pattern.id]
   const stage = next.stage
   let cta = 'Open guided path'
   let detail = next.reason
@@ -330,11 +337,12 @@ export function getPatternSteps(state: AppState, patternId: string): { key: 'lea
 }
 
 export function getPatternById(id: string) {
-  return corePatterns.find((pattern) => pattern.id === id) ?? null
+  return patternMapAll[id] ?? null
 }
 
-export function getPlanWeekForState(state: AppState, today = todayISO()) {
+export function getPlanWeekForState(state: AppState, subject: SubjectId, today = todayISO()): PlanWeek | null {
+  const content = getSubjectContent(subject)
   const dayNumber = Math.max(1, daysBetween(state.planStartDate, today) + 1)
-  const planDay = Math.min(dayNumber, PLAN_DAYS)
-  return getWeekForDay(planDay) ?? planWeeks[0]
+  const planDay = Math.min(dayNumber, content.plan.days)
+  return content.plan.getWeekForDay(planDay) ?? content.plan.weeks[0] ?? null
 }

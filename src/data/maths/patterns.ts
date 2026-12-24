@@ -1,6 +1,6 @@
-import type { Pattern } from '../types'
+import type { Pattern } from '../../types'
 
-export const patterns: Pattern[] = [
+const rawPatterns: Omit<Pattern, 'subject'>[] = [
   {
     id: 'integral-area',
     chapterId: 'integrals',
@@ -225,6 +225,4 @@ export const patterns: Pattern[] = [
   },
 ]
 
-export const patternMap = Object.fromEntries(patterns.map((p) => [p.id, p]))
-export const corePatterns = patterns.filter((p) => p.priority === 'core')
-export const benchPatterns = patterns.filter((p) => p.priority === 'bench')
+export const patterns: Pattern[] = rawPatterns.map((pattern) => ({ ...pattern, subject: 'maths' }))

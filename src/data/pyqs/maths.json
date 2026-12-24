@@ -1,0 +1,201 @@
+[
+  {
+    "id": "pyq-maths-2024-jan27s1-01",
+    "subject": "maths",
+    "chapterId": "sequence",
+    "patternId": "sequence-apgp",
+    "year": 2024,
+    "session": "27 Jan 2024, Shift 1",
+    "sourceLabel": "JEE Main 2024 (27 Jan Shift 1) Mathematics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2024/1/29/17950-Maths-JEE-Mains-2024-Question-Papers-With-Answer-Key-Pdf.pdf",
+    "type": "mcq",
+    "prompt": "The number of common terms in the arithmetic progressions $4, 9, 14, 19, \\ldots$ (25 terms) and $3, 9, 15, 21, \\ldots$ (37 terms) is",
+    "options": ["$4$", "$7$", "$5$", "$3$"],
+    "answer": 0,
+    "hint": "Find the last term of each AP, then list the terms that satisfy both $4+5m$ and $3+6n$.",
+    "solution": [
+      "First AP: $a=4$, $d=5$, so $T_{25}=4+24\\times5=124$. Second AP: $a=3$, $d=6$, so $T_{37}=3+36\\times6=219$.",
+      "Common terms form an AP with first term $9$ and common difference $\\operatorname{lcm}(5,6)=30$: $9, 39, 69, 99$.",
+      "The next common term $129$ exceeds $124$, so there are $4$ common terms."
+    ]
+  },
+  {
+    "id": "pyq-maths-2024-jan27s1-02",
+    "subject": "maths",
+    "chapterId": "limits",
+    "patternId": "limits-continuity",
+    "year": 2024,
+    "session": "27 Jan 2024, Shift 1",
+    "sourceLabel": "JEE Main 2024 (27 Jan Shift 1) Mathematics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2024/1/29/17950-Maths-JEE-Mains-2024-Question-Papers-With-Answer-Key-Pdf.pdf",
+    "type": "numerical",
+    "prompt": "If $f(x)=x^3+x^2f'(1)+xf''(2)+f'''(3)$, then $f'(10)=$ ______.",
+    "answer": 202,
+    "hint": "Differentiate and treat $f'(1)$ and $f''(2)$ as constants; also $f'''(x)=6$.",
+    "solution": [
+      "$f'(x)=3x^2+2xf'(1)+f''(2)$ and $f''(x)=6x+2f'(1)$, so $f'''(x)=6$ and $f'''(3)=6$.",
+      "$f''(2)=12+2f'(1)$. Putting $x=1$ in $f'(x)$: $f'(1)=3+2f'(1)+12+2f'(1)$, so $f'(1)=-5$.",
+      "Then $f''(2)=12-10=2$ and $f'(10)=300+20(-5)+2=202$."
+    ]
+  },
+  {
+    "id": "pyq-maths-2024-jan27s1-03",
+    "subject": "maths",
+    "chapterId": "integrals",
+    "patternId": "integral-properties",
+    "year": 2024,
+    "session": "27 Jan 2024, Shift 1",
+    "sourceLabel": "JEE Main 2024 (27 Jan Shift 1) Mathematics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2024/1/29/17950-Maths-JEE-Mains-2024-Question-Papers-With-Answer-Key-Pdf.pdf",
+    "type": "mcq",
+    "prompt": "If $\\displaystyle\\int_0^1 \\frac{dx}{\\sqrt{x+3}+\\sqrt{x+1}}=A+B\\sqrt2+C\\sqrt3$, then $2A+3B+C=$",
+    "options": ["$3$", "$4$", "$5$", "$6$"],
+    "answer": 0,
+    "hint": "Rationalise the denominator by multiplying by $\\sqrt{x+3}-\\sqrt{x+1}$.",
+    "solution": [
+      "$\\frac{1}{\\sqrt{x+3}+\\sqrt{x+1}}=\\frac{\\sqrt{x+3}-\\sqrt{x+1}}{2}$.",
+      "So the integral is $\\frac{1}{3}\\left[(x+3)^{3/2}-(x+1)^{3/2}\\right]_0^1=\\frac{1}{3}\\left[(8-3\\sqrt3)-(2\\sqrt2-1)\\right]$.",
+      "This equals $3-\\frac{2}{3}\\sqrt2-\\sqrt3$, so $A=3$, $B=-\\frac{2}{3}$, $C=-1$ and $2A+3B+C=6-2-1=3$."
+    ]
+  },
+  {
+    "id": "pyq-maths-2024-jan27s1-04",
+    "subject": "maths",
+    "chapterId": "complex",
+    "patternId": "complex-modulus",
+    "year": 2024,
+    "session": "27 Jan 2024, Shift 1",
+    "sourceLabel": "JEE Main 2024 (27 Jan Shift 1) Mathematics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2024/1/29/17950-Maths-JEE-Mains-2024-Question-Papers-With-Answer-Key-Pdf.pdf",
+    "type": "mcq",
+    "prompt": "The number of complex numbers $z$ satisfying $|z-i|=|z-1|=|z+i|$ is",
+    "options": ["$0$", "$1$", "$2$", "$4$"],
+    "answer": 1,
+    "hint": "$|z-i|=|z+i|$ forces $z$ onto the real axis.",
+    "solution": [
+      "$|z-i|=|z+i|$ puts $z$ on the perpendicular bisector of the segment joining $i$ and $-i$, which is the real axis. Write $z=x\\in\\mathbb R$.",
+      "$|z-1|=|z-i|$ gives $(x-1)^2=x^2+1$, so $x=0$.",
+      "Only $z=0$ works, so exactly $1$ complex number satisfies the equations."
+    ]
+  },
+  {
+    "id": "pyq-maths-2024-jan27s1-05",
+    "subject": "maths",
+    "chapterId": "stats",
+    "patternId": "stats-variance-binomial",
+    "year": 2024,
+    "session": "27 Jan 2024, Shift 1",
+    "sourceLabel": "JEE Main 2024 (27 Jan Shift 1) Mathematics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2024/1/29/17950-Maths-JEE-Mains-2024-Question-Papers-With-Answer-Key-Pdf.pdf",
+    "type": "mcq",
+    "prompt": "For $10$ observations $a_1,a_2,\\ldots,a_{10}$, if $\\sum a_i=50$ and $\\sum_{i<j} a_i a_j=1100$, then their standard deviation is",
+    "options": ["$\\sqrt5$", "$30$", "$15$", "$10$"],
+    "answer": 0,
+    "hint": "Square the sum: $(\\sum a_i)^2=\\sum a_i^2+2\\sum_{i<j}a_i a_j$.",
+    "solution": [
+      "$2500=\\sum a_i^2+2(1100)$, so $\\sum a_i^2=300$.",
+      "Variance $=\\frac{\\sum a_i^2}{10}-\\left(\\frac{\\sum a_i}{10}\\right)^2=30-25=5$.",
+      "Standard deviation $=\\sqrt5$."
+    ]
+  },
+  {
+    "id": "pyq-maths-2024-jan27s1-06",
+    "subject": "maths",
+    "chapterId": "coordinate",
+    "patternId": "coordinate-conic",
+    "year": 2024,
+    "session": "27 Jan 2024, Shift 1",
+    "sourceLabel": "JEE Main 2024 (27 Jan Shift 1) Mathematics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2024/1/29/17950-Maths-JEE-Mains-2024-Question-Papers-With-Answer-Key-Pdf.pdf",
+    "type": "numerical",
+    "prompt": "If the minimum distance of the centre of the circle $x^2+y^2-4x-16y+64=0$ from any point on the parabola $y^2=4x$ is $d$, then $d^2=$ ______.",
+    "answer": 20,
+    "hint": "Use the normal to the parabola at $(t^2,2t)$ and pass it through the centre of the circle.",
+    "solution": [
+      "The centre of the circle is $(2,8)$.",
+      "The normal to $y^2=4x$ at $(t^2,2t)$ is $y=-tx+t^3+2t$. Passing through $(2,8)$: $8=t^3$, so $t=2$ and the nearest point is $(4,4)$.",
+      "$d^2=(4-2)^2+(4-8)^2=4+16=20$."
+    ]
+  },
+  {
+    "id": "pyq-maths-2024-jan27s1-07",
+    "subject": "maths",
+    "chapterId": "sets",
+    "patternId": "sets-relations",
+    "year": 2024,
+    "session": "27 Jan 2024, Shift 1",
+    "sourceLabel": "JEE Main 2024 (27 Jan Shift 1) Mathematics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2024/1/29/17950-Maths-JEE-Mains-2024-Question-Papers-With-Answer-Key-Pdf.pdf",
+    "type": "mcq",
+    "prompt": "Let $f:\\mathbb N-\\{1\\}\\to\\mathbb N$ be defined by $f(n)=$ the highest prime factor of $n$. Then $f$ is",
+    "options": ["one-one and onto", "many-one and onto", "many-one and into", "one-one and into"],
+    "answer": 2,
+    "hint": "Test whether a non-prime can be an output, and compare $f(10)$ with $f(15)$.",
+    "solution": [
+      "$f(10)=5=f(15)$, so $f$ is not one-one: it is many-one.",
+      "Every value of $f$ is a prime, so $4$ has no preimage; hence $f$ is into.",
+      "Therefore $f$ is many-one and into."
+    ]
+  },
+  {
+    "id": "pyq-maths-2024-jan27s1-08",
+    "subject": "maths",
+    "chapterId": "coordinate",
+    "patternId": "coordinate-circle",
+    "year": 2024,
+    "session": "27 Jan 2024, Shift 1",
+    "sourceLabel": "JEE Main 2024 (27 Jan Shift 1) Mathematics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2024/1/29/17950-Maths-JEE-Mains-2024-Question-Papers-With-Answer-Key-Pdf.pdf",
+    "type": "mcq",
+    "prompt": "If the four points $(0,0)$, $(1,0)$, $(0,1)$ and $(2k,3k)$ are concyclic, then $k$ is",
+    "options": ["$\\frac{4}{13}$", "$\\frac{5}{13}$", "$\\frac{7}{13}$", "$\\frac{9}{13}$"],
+    "answer": 1,
+    "hint": "The circle through $(0,0),(1,0),(0,1)$ is $x^2+y^2-x-y=0$.",
+    "solution": [
+      "The circle through $(0,0)$, $(1,0)$ and $(0,1)$ is $x^2+y^2-x-y=0$.",
+      "Substitute $(2k,3k)$: $4k^2+9k^2-2k-3k=0$, so $13k^2=5k$.",
+      "Since $k\\ne0$, $k=\\frac{5}{13}$."
+    ]
+  },
+  {
+    "id": "pyq-maths-2024-jan27s1-09",
+    "subject": "maths",
+    "chapterId": "diffeq",
+    "patternId": "diffeq-separable",
+    "year": 2024,
+    "session": "27 Jan 2024, Shift 1",
+    "sourceLabel": "JEE Main 2024 (27 Jan Shift 1) Mathematics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2024/1/29/17950-Maths-JEE-Mains-2024-Question-Papers-With-Answer-Key-Pdf.pdf",
+    "type": "mcq",
+    "prompt": "If $\\frac{dx}{dt}+ax=0$ and $\\frac{dy}{dt}+by=0$ with $x(0)=2$, $y(0)=1$, and $x(t)=y(t)$, then $t$ is",
+    "options": ["$\\frac{\\ln 3}{a-b}$", "$\\frac{\\ln 2}{b-a}$", "$\\frac{\\ln 2}{a-b}$", "$\\frac{\\ln 3}{b-a}$"],
+    "answer": 2,
+    "hint": "Solve each separable equation to get $x=2e^{-at}$ and $y=e^{-bt}$.",
+    "solution": [
+      "Separating variables gives $x(t)=2e^{-at}$ and $y(t)=e^{-bt}$.",
+      "$x(t)=y(t)$ gives $2e^{-at}=e^{-bt}$, so $2=e^{(a-b)t}$.",
+      "Taking logarithms: $t=\\frac{\\ln 2}{a-b}$."
+    ]
+  },
+  {
+    "id": "pyq-maths-2024-jan27s1-10",
+    "subject": "maths",
+    "chapterId": "trigonometry",
+    "patternId": "trig-identities",
+    "year": 2024,
+    "session": "27 Jan 2024, Shift 1",
+    "sourceLabel": "JEE Main 2024 (27 Jan Shift 1) Mathematics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2024/1/29/17950-Maths-JEE-Mains-2024-Question-Papers-With-Answer-Key-Pdf.pdf",
+    "type": "mcq",
+    "prompt": "If $\\cos 2x-a\\sin x=2a-7$ has a solution for $a\\in[p,q]$ and $r=\\tan 9^\\circ+\\tan 63^\\circ+\\tan 81^\\circ+\\tan 27^\\circ$, then $pqr$ is",
+    "options": ["$40\\sqrt5$", "$32\\sqrt5$", "$30\\sqrt5$", "$48\\sqrt5$"],
+    "answer": 3,
+    "hint": "Write $\\cos 2x=1-2\\sin^2x$ and factor the resulting quadratic in $\\sin x$.",
+    "solution": [
+      "Using $\\cos 2x=1-2\\sin^2x$: $2\\sin^2x+a\\sin x+2a-8=0$, which factors as $(\\sin x+2)(2\\sin x+a-4)=0$.",
+      "$\\sin x=-2$ is impossible, so $\\sin x=\\frac{4-a}{2}$. A solution exists iff $\\left|\\frac{4-a}{2}\\right|\\le1$, i.e. $a\\in[2,6]$. Hence $p=2$, $q=6$.",
+      "$r=(\\tan9^\\circ+\\tan81^\\circ)+(\\tan27^\\circ+\\tan63^\\circ)=\\frac{2}{\\sin18^\\circ}+\\frac{2}{\\sin54^\\circ}=2(\\sqrt5+1)+2(\\sqrt5-1)=4\\sqrt5$.",
+      "$pqr=2\\times6\\times4\\sqrt5=48\\sqrt5$."
+    ]
+  }
+]

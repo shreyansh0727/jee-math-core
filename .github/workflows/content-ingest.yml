@@ -1,0 +1,64 @@
+name: Ingest content staging
+
+on:
+  push:
+    branches: [content-staging]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: content-ingest
+  cancel-in-progress: false
+
+jobs:
+  validate-and-merge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout content-staging
+        uses: actions/checkout@v7
+        with:
+          ref: content-staging
+          fetch-depth: 0
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: Only PYQ bank files may change
+        run: |
+          git fetch origin main
+          changed="$(git diff --name-only origin/main...HEAD)"
+          echo "Changed files against main:"
+          printf '%s\n' "$changed"
+          bad="$(printf '%s\n' "$changed" | grep -vE '^src/data/pyqs/(maths|physics|chemistry)\.json$' | sed '/^$/d' || true)"
+          if [ -n "$bad" ]; then
+            echo "::error::content-staging may only change src/data/pyqs/{maths,physics,chemistry}.json"
+            printf 'Unexpected files:\n%s\n' "$bad"
+            exit 1
+          fi
+          if [ -z "$changed" ]; then
+            echo "::error::content-staging has no changes against main"
+            exit 1
+          fi
+      - name: Install dependencies
+        run: npm ci
+      - name: Validate content
+        run: npm run validate
+      - name: Merge into main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B main origin/main
+          git merge --no-ff -m "content: merge content-staging ($(git rev-parse --short content-staging))" content-staging
+          git push origin main
+          git push origin --delete content-staging || true
+
+  deploy:
+    needs: validate-and-merge
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy.yml

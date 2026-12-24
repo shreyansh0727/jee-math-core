@@ -1,0 +1,218 @@
+[
+  {
+    "id": "pyq-physics-2024-jan27s1-01",
+    "subject": "physics",
+    "chapterId": "phy-gravitation",
+    "patternId": "phy-gravitation",
+    "year": 2024,
+    "session": "27 Jan 2024, Shift 1",
+    "sourceLabel": "JEE Main 2024 (27 Jan Shift 1) Physics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2024/1/29/171134-PHYSICS-JEE-Mains-2024-Question-Papers-With-Answer-Key-Pdf.pdf",
+    "type": "mcq",
+    "prompt": "The acceleration due to gravity on the surface of the earth is $g_0$. If the mass of the earth remains the same but its radius becomes half, the acceleration due to gravity on the new surface is",
+    "options": ["$\\frac{g_0}{2}$", "$g_0$", "$2g_0$", "$4g_0$"],
+    "answer": 3,
+    "hint": "$g=\\frac{GM}{R^2}$, so for fixed mass $g\\propto \\frac{1}{R^2}$.",
+    "solution": [
+      "On the surface, $g_0=\\frac{GM}{R^2}$.",
+      "With the radius halved, $g=\\frac{GM}{(R/2)^2}=4\\frac{GM}{R^2}=4g_0$."
+    ]
+  },
+  {
+    "id": "pyq-physics-2024-jan27s1-02",
+    "subject": "physics",
+    "chapterId": "phy-mechanics",
+    "patternId": "phy-mechanics-energy",
+    "year": 2024,
+    "session": "27 Jan 2024, Shift 1",
+    "sourceLabel": "JEE Main 2024 (27 Jan Shift 1) Physics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2024/1/29/171134-PHYSICS-JEE-Mains-2024-Question-Papers-With-Answer-Key-Pdf.pdf",
+    "type": "mcq",
+    "prompt": "Two particles of masses $4\\,\\text{g}$ and $25\\,\\text{g}$ have the same kinetic energy. The ratio of their momenta is",
+    "options": ["$\\frac{2}{5}$", "$\\frac{2}{3}$", "$\\frac{4}{5}$", "$\\frac{3}{4}$"],
+    "answer": 0,
+    "hint": "For equal kinetic energy, $p=\\sqrt{2mK}$, so $p\\propto\\sqrt m$.",
+    "solution": [
+      "$K=\\frac{p^2}{2m}$, so equal $K$ means $p\\propto\\sqrt m$.",
+      "$p_1:p_2=\\sqrt4:\\sqrt{25}=2:5$, i.e. the ratio is $\\frac{2}{5}$."
+    ]
+  },
+  {
+    "id": "pyq-physics-2024-jan27s1-03",
+    "subject": "physics",
+    "chapterId": "phy-mechanics",
+    "patternId": "phy-mechanics-energy",
+    "year": 2024,
+    "session": "27 Jan 2024, Shift 1",
+    "sourceLabel": "JEE Main 2024 (27 Jan Shift 1) Physics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2024/1/29/171134-PHYSICS-JEE-Mains-2024-Question-Papers-With-Answer-Key-Pdf.pdf",
+    "type": "mcq",
+    "prompt": "An object of mass $1000\\,\\text{kg}$ is moving with a speed of $6\\,\\text{m/s}$. When an object of mass $200\\,\\text{kg}$ is added to it, the speed of the combined object is",
+    "options": ["$4\\,\\text{m/s}$", "$5\\,\\text{m/s}$", "$8\\,\\text{m/s}$", "$6\\,\\text{m/s}$"],
+    "answer": 1,
+    "hint": "Linear momentum is conserved when the added mass sticks to the object.",
+    "solution": [
+      "Conserve linear momentum: $1000\\times6=(1000+200)v$.",
+      "$v=\\frac{6000}{1200}=5\\,\\text{m/s}$."
+    ]
+  },
+  {
+    "id": "pyq-physics-2024-jan27s1-04",
+    "subject": "physics",
+    "chapterId": "phy-modern",
+    "patternId": "phy-modern-atoms",
+    "year": 2024,
+    "session": "27 Jan 2024, Shift 1",
+    "sourceLabel": "JEE Main 2024 (27 Jan Shift 1) Physics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2024/1/29/171134-PHYSICS-JEE-Mains-2024-Question-Papers-With-Answer-Key-Pdf.pdf",
+    "type": "mcq",
+    "prompt": "If the electron revolving in the third Bohr orbit of a hydrogen-like species has radius $R$, then the radius of the fourth orbit in terms of $R$ is",
+    "options": ["$\\frac{25R}{9}$", "$\\frac{16R}{9}$", "$\\frac{36R}{9}$", "$\\frac{9R}{16}$"],
+    "answer": 1,
+    "hint": "Bohr radius $r_n\\propto \\frac{n^2}{Z}$ for the same species.",
+    "solution": [
+      "For the same species, $r_n\\propto n^2$.",
+      "$\\frac{r_4}{r_3}=\\frac{4^2}{3^2}=\\frac{16}{9}$, so $r_4=\\frac{16R}{9}$."
+    ]
+  },
+  {
+    "id": "pyq-physics-2024-jan27s1-05",
+    "subject": "physics",
+    "chapterId": "phy-emi",
+    "patternId": "phy-emi-induction",
+    "year": 2024,
+    "session": "27 Jan 2024, Shift 1",
+    "sourceLabel": "JEE Main 2024 (27 Jan Shift 1) Physics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2024/1/29/171134-PHYSICS-JEE-Mains-2024-Question-Papers-With-Answer-Key-Pdf.pdf",
+    "type": "numerical",
+    "prompt": "A rectangular loop of sides $2.5\\,\\text{m}$ and $2\\,\\text{m}$ lies in a magnetic field of magnitude $4\\,\\text{T}$ directed at $60^\\circ$ to the normal of the loop. The loop is removed from the field region in $10\\,\\text{s}$. The magnitude of the average induced emf (in volts) is ______.",
+    "answer": 1,
+    "hint": "Use $|\\varepsilon_{\\text{avg}}|=\\frac{\\Delta(BA\\cos\\theta)}{\\Delta t}$ with $A=2.5\\times2$.",
+    "solution": [
+      "$A=2.5\\times2=5\\,\\text{m}^2$, so the initial flux is $\\Phi=BA\\cos60^\\circ=4\\times5\\times\\frac12=10\\,\\text{Wb}$.",
+      "The final flux is zero, hence $|\\varepsilon_{\\text{avg}}|=\\frac{10}{10}=1\\,\\text{V}$."
+    ]
+  },
+  {
+    "id": "pyq-physics-2024-jan27s1-06",
+    "subject": "physics",
+    "chapterId": "phy-shm-waves",
+    "patternId": "phy-shm",
+    "year": 2024,
+    "session": "27 Jan 2024, Shift 1",
+    "sourceLabel": "JEE Main 2024 (27 Jan Shift 1) Physics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2024/1/29/171134-PHYSICS-JEE-Mains-2024-Question-Papers-With-Answer-Key-Pdf.pdf",
+    "type": "mcq",
+    "prompt": "A particle performs SHM with amplitude $4\\,\\text{cm}$. Its speed at the mean position is $10\\,\\text{cm/s}$. The distance from the mean position at which its speed is $5\\,\\text{cm/s}$ is",
+    "options": ["$2\\,\\text{cm}$", "$2\\sqrt3\\,\\text{cm}$", "$0.5\\,\\text{cm}$", "$\\sqrt3\\,\\text{cm}$"],
+    "answer": 1,
+    "hint": "$v_{\\max}=A\\omega$ and $v=\\omega\\sqrt{A^2-x^2}$.",
+    "solution": [
+      "$A\\omega=10$, so with $A=4$: $\\omega=2.5\\,\\text{rad/s}$.",
+      "$5=\\omega\\sqrt{16-x^2}\\Rightarrow \\sqrt{16-x^2}=2\\Rightarrow x^2=12$.",
+      "$x=2\\sqrt3\\,\\text{cm}$."
+    ]
+  },
+  {
+    "id": "pyq-physics-2024-jan27s1-07",
+    "subject": "physics",
+    "chapterId": "phy-thermo",
+    "patternId": "phy-thermo-first",
+    "year": 2024,
+    "session": "27 Jan 2024, Shift 1",
+    "sourceLabel": "JEE Main 2024 (27 Jan Shift 1) Physics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2024/1/29/171134-PHYSICS-JEE-Mains-2024-Question-Papers-With-Answer-Key-Pdf.pdf",
+    "type": "numerical",
+    "prompt": "A gas of mass $0.08\\,\\text{kg}$ has specific heat capacity $s_v=0.17\\,\\text{kcal kg}^{-1}\\,{}^\\circ\\text{C}^{-1}$. If its temperature changes by $5\\,{}^\\circ\\text{C}$, the change in internal energy of the gas is about ______ J. (Take $1\\,\\text{cal}=4.18\\,\\text{J}$.)",
+    "answer": 284,
+    "tolerance": 1,
+    "hint": "$\\Delta U=ms_v\\Delta T$; convert kcal to calories, then to joules.",
+    "solution": [
+      "$\\Delta U=ms_v\\Delta T=0.08\\times0.17\\times5=0.068\\,\\text{kcal}=68\\,\\text{cal}$.",
+      "$68\\times4.18=284.24\\,\\text{J}\\approx284\\,\\text{J}$."
+    ]
+  },
+  {
+    "id": "pyq-physics-2024-jan27s1-08",
+    "subject": "physics",
+    "chapterId": "phy-thermo",
+    "patternId": "phy-thermo-first",
+    "year": 2024,
+    "session": "27 Jan 2024, Shift 1",
+    "sourceLabel": "JEE Main 2024 (27 Jan Shift 1) Physics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2024/1/29/171134-PHYSICS-JEE-Mains-2024-Question-Papers-With-Answer-Key-Pdf.pdf",
+    "type": "mcq",
+    "prompt": "A gas undergoes isothermal expansion from $30\\,\\text{dm}^3$ to $45\\,\\text{dm}^3$. If the initial pressure is $10\\,\\text{kPa}$, the heat absorbed by the gas is",
+    "options": ["$100\\,\\text{J}$", "$150\\,\\text{J}$", "$120\\,\\text{J}$", "$200\\,\\text{J}$"],
+    "answer": 2,
+    "hint": "For an isothermal process $\\Delta U=0$, so $Q=W=P_1V_1\\ln\\frac{V_2}{V_1}$.",
+    "solution": [
+      "$P_1V_1=10\\times10^3\\times30\\times10^{-3}=300\\,\\text{J}$.",
+      "$Q=W=P_1V_1\\ln\\frac{V_2}{V_1}=300\\ln\\frac{45}{30}=300\\ln\\frac32\\approx300\\times0.405=121.6\\,\\text{J}\\approx120\\,\\text{J}$."
+    ]
+  },
+  {
+    "id": "pyq-physics-2024-jan27s1-09",
+    "subject": "physics",
+    "chapterId": "phy-mechanics",
+    "patternId": "phy-mechanics-newton",
+    "year": 2024,
+    "session": "27 Jan 2024, Shift 1",
+    "sourceLabel": "JEE Main 2024 (27 Jan Shift 1) Physics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2024/1/29/171134-PHYSICS-JEE-Mains-2024-Question-Papers-With-Answer-Key-Pdf.pdf",
+    "type": "mcq",
+    "prompt": "A banked road has radius $400\\,\\text{m}$ and the separation between the rails is $1.5\\,\\text{m}$. If the speed for safe turning is $12\\,\\text{m/s}$, the height of one rail above the other is",
+    "options": ["$0.054\\,\\text{m}$", "$0.1\\,\\text{m}$", "$0.001\\,\\text{m}$", "$0.2\\,\\text{m}$"],
+    "answer": 0,
+    "hint": "$\\tan\\theta=\\frac{v^2}{rg}$ and for a small angle $\\tan\\theta\\approx\\sin\\theta=\\frac{h}{d}$.",
+    "solution": [
+      "$\\tan\\theta=\\frac{v^2}{rg}=\\frac{12^2}{400\\times10}=0.036$.",
+      "$h=d\\tan\\theta=1.5\\times0.036=0.054\\,\\text{m}$."
+    ]
+  },
+  {
+    "id": "pyq-physics-2024-jan27s1-10",
+    "subject": "physics",
+    "chapterId": "phy-magnetism",
+    "patternId": "phy-magnetism-force",
+    "year": 2024,
+    "session": "27 Jan 2024, Shift 1",
+    "sourceLabel": "JEE Main 2024 (27 Jan Shift 1) Physics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2024/1/29/171134-PHYSICS-JEE-Mains-2024-Question-Papers-With-Answer-Key-Pdf.pdf",
+    "type": "mcq",
+    "prompt": "A proton moves in gravity-free space with constant velocity and goes undeviated. Which of the following field conditions are possible? (A) $E=0$, $B=0$ (B) $E=0$, $B\\ne0$ (C) $E\\ne0$, $B=0$ (D) $E\\ne0$, $B\\ne0$",
+    "options": ["A, B, D only", "A, B, C only", "A, B, C, D", "B, C, D only"],
+    "answer": 0,
+    "hint": "An undeviated proton needs zero net force; magnetic force vanishes when $\\vec v\\parallel\\vec B$, and $E$ can cancel $v\\times B$.",
+    "solution": [
+      "(A) No fields: no force, so the proton is undeviated.",
+      "(B) $E=0$, $B\\ne0$: the magnetic force $q\\vec v\\times\\vec B$ is zero if $\\vec v$ is parallel or antiparallel to $\\vec B$.",
+      "(D) $E\\ne0$, $B\\ne0$: the proton is undeviated if $q\\vec E=q\\vec v\\times\\vec B$.",
+      "(C) $E\\ne0$, $B=0$: the electric force $qE$ cannot vanish for a moving proton, so it deflects. Hence only A, B and D are possible."
+    ]
+  },
+  {
+    "id": "pyq-physics-2024-jan27s1-11",
+    "subject": "physics",
+    "chapterId": "phy-properties",
+    "patternId": "phy-properties-fluids",
+    "year": 2024,
+    "session": "27 Jan 2024, Shift 1",
+    "sourceLabel": "JEE Main 2024 (27 Jan Shift 1) Physics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2024/1/29/171134-PHYSICS-JEE-Mains-2024-Question-Papers-With-Answer-Key-Pdf.pdf",
+    "type": "mcq",
+    "prompt": "Statement I: The coefficient of viscosity of a gas is less than that of a liquid. Statement II: Surface tension decreases when insoluble impurities are added to a liquid.",
+    "options": [
+      "Statement I is true, Statement II is true",
+      "Statement I is false, Statement II is false",
+      "Statement I is true, Statement II is false",
+      "Statement I is false, Statement II is true"
+    ],
+    "answer": 0,
+    "hint": "Compare intermolecular forces in gases and liquids, and recall the effect of insoluble impurities on surface tension.",
+    "solution": [
+      "Gases have much weaker intermolecular forces than liquids, so gas viscosity is lower: Statement I is true.",
+      "Insoluble impurities such as oil or dust reduce surface tension: Statement II is true."
+    ]
+  }
+]

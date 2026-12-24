@@ -27,12 +27,11 @@ export const sources = [
 ]
 
 export const researchStats = {
-  mathQuestions: 3868,
+  pyqsClassified: 3868,
   uniquePatterns: 1579,
   repeats: 2289,
   repeatShare: 59,
   mappedQuestions: 1550,
-  patternFiles: 21,
 } as const
 
 export const methodNotes = [
@@ -40,12 +39,4 @@ export const methodNotes = [
   'Expected questions per paper are normalised to 25 from the 2024–26 Maths counts in Shiksha’s analysis: chapter total ÷ 1,550 × 25.',
   'Pattern frequencies (58, 44, 74 …) are as reported in Careers360’s 2024–26 analysis. They count appearances across shifts, not per-paper repeats.',
   'Repeats are repeat models, not the exact same question. The numbers change; the solution skeleton stays familiar.',
-] as const
-
-export const errorTags = [
-  'Forgot formula',
-  'Concept gap',
-  'Calculation slip',
-  'Ran out of time',
-  'Misread the question',
 ] as const

@@ -2,10 +2,9 @@ import { useMemo, useState, type CSSProperties } from 'react'
 import { ArrowUpRight, ChevronDown, Crosshair, Layers3, Repeat2, Search } from 'lucide-react'
 import { Tex } from '../components/Tex'
 import { useStore } from '../store'
-import type { Mastery } from '../types'
-import { chapters, coreExpectedQ, tierLabel } from '../data/chapters'
-import { patterns } from '../data/patterns'
-import { methodNotes, researchStats, sources } from '../data/research'
+import type { Mastery, SubjectId } from '../types'
+import { getSubjectContent, tierLabelFor } from '../data/content'
+import { getSubjectMeta } from '../data/subjects'
 import { getCorePatternStats } from '../selectors'
 import { pct } from '../utils'
 
@@ -16,15 +15,26 @@ const masteryLevels: { value: Mastery; label: string; full: string }[] = [
   { value: 3, label: 'Ready', full: 'Exam-ready' },
 ]
 
-const ranking = [...chapters].sort((a, b) => b.total - a.total)
-const maxExpected = ranking[0].expectedQ
+function joinNames(names: string[]): string {
+  if (names.length <= 1) return names.join('')
+  return `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`
+}
 
-export function Atlas() {
+export function Atlas({ subject }: { subject: SubjectId }) {
   const { state, setPatternLevel, notify } = useStore()
   const [tier, setTier] = useState<'core' | 'bench' | 'all'>('core')
   const [chapterFilter, setChapterFilter] = useState<string>('all')
   const [openId, setOpenId] = useState<string | null>(null)
-  const patternStats = getCorePatternStats(state)
+  const content = getSubjectContent(subject)
+  const meta = getSubjectMeta(subject)
+  const { chapters, patterns } = content
+  const methodNotes = content.research.methodNotes
+  const sources = content.research.sources
+  const researchStats = content.research.stats
+  const patternStats = getCorePatternStats(state, subject)
+  const ranking = useMemo(() => [...chapters].sort((a, b) => b.total - a.total), [chapters])
+  const maxExpected = ranking[0]?.expectedQ ?? 1
+  const cleanAnswers = Math.ceil(meta.targetMarks / 4)
 
   const filtered = useMemo(
     () =>
@@ -33,7 +43,7 @@ export function Atlas() {
         if (chapterFilter !== 'all' && pattern.chapterId !== chapterFilter) return false
         return true
       }),
-    [tier, chapterFilter],
+    [patterns, tier, chapterFilter],
   )
 
   const selectChapter = (id: string) => {
@@ -60,14 +70,16 @@ export function Atlas() {
         <div className="research-tile">
           <span className="research-icon"><Layers3 size={16} /></span>
           <div>
-            <strong className="mono-num">{researchStats.mathQuestions.toLocaleString('en-IN')}</strong>
-            <span>Maths PYQs classified · 2019–26</span>
+            <strong className="mono-num">{researchStats.pyqsClassified.toLocaleString('en-IN')}</strong>
+            <span>{meta.shortName} PYQs classified · 2019–26</span>
           </div>
         </div>
         <div className="research-tile">
           <span className="research-icon"><Repeat2 size={16} /></span>
           <div>
-            <strong className="mono-num">{researchStats.repeatShare}%</strong>
+            <strong className="mono-num">
+              {researchStats.repeatShare !== null ? `${researchStats.repeatShare}%` : '—'}
+            </strong>
             <span>repeat models · {researchStats.repeats.toLocaleString('en-IN')} of {researchStats.uniquePatterns.toLocaleString('en-IN')} patterns recur</span>
           </div>
         </div>
@@ -81,8 +93,8 @@ export function Atlas() {
         <div className="research-tile">
           <span className="research-icon"><ArrowUpRight size={16} /></span>
           <div>
-            <strong className="mono-num">{coreExpectedQ.toFixed(1)} Q</strong>
-            <span>expected from the Core 8 each paper</span>
+            <strong className="mono-num">{content.coreExpectedQ.toFixed(1)} Q</strong>
+            <span>expected from the core {content.coreChapters.length} each paper</span>
           </div>
         </div>
       </section>
@@ -92,9 +104,9 @@ export function Atlas() {
           <div className="card-head">
             <div>
               <span className="micro-label">Most repeated chapters</span>
-              <h3>Where the 25 questions live</h3>
+              <h3>Where the {meta.questionCount} questions live</h3>
               <p className="muted">
-                Ranked by 2024–26 Maths question count. Click a chapter to filter its pattern files
+                Ranked by 2024–26 {meta.shortName} question count. Click a chapter to filter its pattern files
                 below.
               </p>
             </div>
@@ -115,7 +127,7 @@ export function Atlas() {
                 <span className="heat-name">
                   <strong>{chapter.name}</strong>
                   <small>
-                    {tierLabel[chapter.tier]} · Class {chapter.classLevel}
+                    {tierLabelFor(subject, chapter.tier)} · Class {chapter.classLevel}
                   </small>
                 </span>
                 <span className="heat-bar">
@@ -131,7 +143,8 @@ export function Atlas() {
           </div>
 
           <p className="method-foot">
-            Expected questions = chapter count ÷ 1,550 × 25. <strong>Trend estimate, not official
+            Expected questions = chapter count ÷ {researchStats.mappedQuestions.toLocaleString('en-IN')} ×{' '}
+            {meta.questionCount}. <strong>Trend estimate, not official
             weightage</strong> — NTA does not publish chapter-wise marks.
           </p>
         </div>
@@ -166,11 +179,13 @@ export function Atlas() {
           </div>
 
           <div className="card how-card">
-            <span className="micro-label">The 60 route</span>
-            <h3>8 chapters, ~18 questions</h3>
+            <span className="micro-label">The {meta.targetMarks} route</span>
+            <h3>{content.coreChapters.length} chapters, ~{Math.round(content.coreExpectedQ)} questions</h3>
             <p>
-              Coordinate, Integrals, Limits, Complex, Sets, Sequences, Matrices and Stats. Even at
-              85% accuracy, 18 questions with 15 correct clears 60. Vectors and 3D stay as cushion.
+              {joinNames(content.coreChapters.map((chapter) => chapter.shortName))}. Even at 85%
+              accuracy, {Math.round(content.coreExpectedQ)} questions with {cleanAnswers} correct clears{' '}
+              {meta.targetMarks}. {joinNames(content.benchChapters.map((chapter) => chapter.shortName))} stay
+              as cushion.
             </p>
             <div className="how-route">
               {ranking

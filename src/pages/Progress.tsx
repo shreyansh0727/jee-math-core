@@ -1,7 +1,9 @@
 import { ArrowUpRight, Check, Flag, Flame, Target, TrendingUp, Trophy } from 'lucide-react'
 import { Ring } from '../components/Ring'
 import { useStore } from '../store'
-import type { Session } from '../types'
+import type { Session, SubjectId } from '../types'
+import { getSubjectContent } from '../data/content'
+import { getSubjectMeta } from '../data/subjects'
 import {
   getActivitySeries,
   getCoreBankedEstimate,
@@ -14,49 +16,49 @@ import {
   getStreak,
   sessionScore,
 } from '../selectors'
-import { coreExpectedQ } from '../data/chapters'
-import { coreFormulas } from '../data/formulas'
-import { corePatterns } from '../data/patterns'
+import { getProjection } from '../projection'
 import { clamp, pct, prettyDate } from '../utils'
 
-const breakdown = [
-  {
-    key: 'formulaScore',
-    label: 'Formula recall',
-    weight: '30%',
-    hint: `Core ${coreFormulas.length} cards marked “I know it” ÷ ${coreFormulas.length}.`,
-  },
-  {
-    key: 'patternScore',
-    label: 'Pattern mastery',
-    weight: '35%',
-    hint: `Core ${corePatterns.length} patterns scored 0–3, summed and divided by ${corePatterns.length * 3}.`,
-  },
-  {
-    key: 'practiceScore',
-    label: 'Practice reps',
-    weight: '20%',
-    hint: 'Manual drills plus guided/test questions, up to 75, gated by accuracy.',
-  },
-  {
-    key: 'mockScore',
-    label: 'Latest mock',
-    weight: '15%',
-    hint: 'Your most recent full mock net ÷ 60, capped at 1.',
-  },
-] as const
-
-export function Progress() {
+export function Progress({ subject }: { subject: SubjectId }) {
   const { state } = useStore()
-  const readiness = getReadiness(state)
-  const mocks = getMocks(state)
+  const content = getSubjectContent(subject)
+  const meta = getSubjectMeta(subject)
+  const breakdown = [
+    {
+      key: 'formulaScore',
+      label: 'Formula recall',
+      weight: '30%',
+      hint: `Core ${content.coreFormulas.length} cards marked “I know it” ÷ ${content.coreFormulas.length}.`,
+    },
+    {
+      key: 'patternScore',
+      label: 'Pattern mastery',
+      weight: '35%',
+      hint: `Core ${content.corePatterns.length} patterns scored 0–3, summed and divided by ${content.corePatterns.length * 3}.`,
+    },
+    {
+      key: 'practiceScore',
+      label: 'Practice reps',
+      weight: '20%',
+      hint: 'Manual drills plus guided/test questions, up to 75, gated by accuracy.',
+    },
+    {
+      key: 'mockScore',
+      label: 'Latest mock',
+      weight: '15%',
+      hint: `Your most recent full mock net ÷ ${meta.targetMarks}, capped at 1.`,
+    },
+  ] as const satisfies readonly { key: 'formulaScore' | 'patternScore' | 'practiceScore' | 'mockScore'; label: string; weight: string; hint: string }[]
+  const readiness = getReadiness(state, subject)
+  const projection = getProjection(state, subject)
+  const mocks = getMocks(state, subject)
   const series = getActivitySeries(state, undefined, 14)
   const streak = getStreak(state)
-  const milestones = getMilestones(state)
-  const errors = getErrorCounts(state)
-  const core = getCoreProgress(state)
-  const routeProgress = getCoreRouteProgress(state)
-  const banked = getCoreBankedEstimate(state)
+  const milestones = getMilestones(state, subject)
+  const errors = getErrorCounts(state, subject)
+  const core = getCoreProgress(state, subject)
+  const routeProgress = getCoreRouteProgress(state, subject)
+  const banked = getCoreBankedEstimate(state, subject)
   const maxError = Math.max(1, ...errors.map((item) => item.count))
   const bestMock = readiness.bestMock
   const lastMockScore = readiness.lastMockScore
@@ -72,7 +74,7 @@ export function Progress() {
               size={168}
               stroke={11}
               value={readiness.score}
-              color="#1D6B52"
+              color={meta.color}
               ariaLabel={`Readiness ${pct(readiness.score)}`}
             >
               <div className="ring-inner">
@@ -86,12 +88,13 @@ export function Progress() {
             <div className="readiness-big-copy">
               <span className="micro-label">Readiness score</span>
               <h3>
-                Projected {Math.round(readiness.score * 60)}
-                <span>/100</span>
+                Projected {projection.projected}
+                <span>/{meta.maxMarks}</span>
               </h3>
               <p className="muted">
-                A weighted blend of formula recall, pattern mastery, practice volume and your latest
-                mock. It moves only when you log real work.
+                Blended from prep coverage, practice accuracy, graded PYQ tests and your latest paper.
+                The readiness breakdown below tracks formula recall, pattern mastery, practice volume
+                and your latest mock.
               </p>
             </div>
           </div>
@@ -124,25 +127,25 @@ export function Progress() {
               <span className="micro-label">Goal tracker</span>
               <h3>
                 {bestMock !== null ? `${bestMock}` : '—'}
-                <span className="goal-denom">/100 best mock</span>
+                <span className="goal-denom">/{meta.maxMarks} best mock</span>
               </h3>
             </div>
             <span className="goal-badge">
-              <Trophy size={14} /> Target 60
+              <Trophy size={14} /> Target {meta.targetMarks}
             </span>
           </div>
 
           <div className="goal-track">
             <span
-              className={bestMock !== null && bestMock >= 60 ? 'is-cleared' : ''}
-              style={{ width: pct(Math.max(0, bestMock ?? 0) / 100) }}
+              className={bestMock !== null && bestMock >= meta.targetMarks ? 'is-cleared' : ''}
+              style={{ width: pct(Math.max(0, bestMock ?? 0) / meta.maxMarks) }}
             />
-            <i style={{ left: '60%' }} />
+            <i style={{ left: pct(meta.targetMarks / meta.maxMarks) }} />
           </div>
           <div className="goal-labels">
             <span>0</span>
-            <span>60</span>
-            <span>100</span>
+            <span>{meta.targetMarks}</span>
+            <span>{meta.maxMarks}</span>
           </div>
 
           <div className="goal-facts">
@@ -156,7 +159,7 @@ export function Progress() {
             </div>
             <div>
               <strong className="mono-num">{banked.toFixed(1)}</strong>
-              <span>of {coreExpectedQ.toFixed(1)} Q banked</span>
+              <span>of {content.coreExpectedQ.toFixed(1)} Q banked</span>
             </div>
           </div>
 
@@ -169,10 +172,10 @@ export function Progress() {
 
           <p className="muted">
             {bestMock === null
-              ? 'No mock yet. A full 25-question set turns the projection into a measured score.'
-              : bestMock >= 60
-                ? 'The 60 line has been crossed on a full mock. Now make it boring: repeat it and protect accuracy.'
-                : `Best mock is ${60 - bestMock} marks short. Bank formulas and patterns first — the mock follows.`}
+              ? `No mock yet. A full ${meta.questionCount}-question set turns the projection into a measured score.`
+              : bestMock >= meta.targetMarks
+                ? `The ${meta.targetMarks} line has been crossed on a full mock. Now make it boring: repeat it and protect accuracy.`
+                : `Best mock is ${meta.targetMarks - bestMock} marks short. Bank formulas and patterns first — the mock follows.`}
           </p>
 
           <a className="btn btn-primary btn-block" href="#/practice?mode=mock">
@@ -187,21 +190,21 @@ export function Progress() {
             <div>
               <span className="micro-label">Mock trajectory</span>
               <h3>Net marks across mocks</h3>
-              <p className="muted">Every dot is a full mock. The dashed line is 60.</p>
+              <p className="muted">Every dot is a full mock. The dashed line is {meta.targetMarks}.</p>
             </div>
             <span className="best-pill">
               <TrendingUp size={13} /> {mocks.length} mock{mocks.length === 1 ? '' : 's'}
             </span>
           </div>
-          <TrajectoryChart mocks={mocks} />
+          <TrajectoryChart mocks={mocks} target={meta.targetMarks} maxMarks={meta.maxMarks} color={meta.color} />
           <div className="chart-legend">
             <span>
               <i className="legend-dot is-score" /> Your mock net
             </span>
             <span>
-              <i className="legend-dot is-target" /> 60-mark target
+              <i className="legend-dot is-target" /> {meta.targetMarks}-mark target
             </span>
-            <span className="chart-note">Scale 0–100 net marks</span>
+            <span className="chart-note">Scale 0–{meta.maxMarks} net marks</span>
           </div>
         </div>
 
@@ -255,7 +258,7 @@ export function Progress() {
         <div className="card core-progress-card">
           <div className="card-head">
             <div>
-              <span className="micro-label">Core 8 progress</span>
+              <span className="micro-label">Core {content.coreChapters.length} progress</span>
               <h3>Chapter by chapter</h3>
               <p className="muted">
                 Each chapter mixes formula recall (38%), pattern mastery (42%) and recent practice
@@ -369,15 +372,25 @@ export function Progress() {
   )
 }
 
-function TrajectoryChart({ mocks }: { mocks: Session[] }) {
+function TrajectoryChart({
+  mocks,
+  target,
+  maxMarks,
+  color,
+}: {
+  mocks: Session[]
+  target: number
+  maxMarks: number
+  color: string
+}) {
   const W = 680
   const H = 250
   const left = 38
   const right = 20
   const top = 20
   const bottom = 34
-  const ticks = [0, 25, 50, 75, 100]
-  const y = (value: number) => top + (1 - clamp(value, 0, 100) / 100) * (H - top - bottom)
+  const ticks = [0, 0.25, 0.5, 0.75, 1].map((fraction) => Math.round(fraction * maxMarks))
+  const y = (value: number) => top + (1 - clamp(value, 0, maxMarks) / maxMarks) * (H - top - bottom)
   const x = (index: number) =>
     mocks.length <= 1 ? left + (W - left - right) / 2 : left + (index / (mocks.length - 1)) * (W - left - right)
   const scores = mocks.map(sessionScore)
@@ -396,11 +409,11 @@ function TrajectoryChart({ mocks }: { mocks: Session[] }) {
 
   return (
     <div className="trajectory-chart-wrap">
-      <svg viewBox={`0 0 ${W} ${H}`} className="trajectory-chart" role="img" aria-label="Line chart of net mock scores against the 60-mark target">
+      <svg viewBox={`0 0 ${W} ${H}`} className="trajectory-chart" role="img" aria-label={`Line chart of net mock scores against the ${target}-mark target`}>
         <defs>
           <linearGradient id="traj-fill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#1D6B52" stopOpacity="0.22" />
-            <stop offset="100%" stopColor="#1D6B52" stopOpacity="0.01" />
+            <stop offset="0%" stopColor={color} stopOpacity="0.22" />
+            <stop offset="100%" stopColor={color} stopOpacity="0.01" />
           </linearGradient>
         </defs>
 
@@ -412,7 +425,7 @@ function TrajectoryChart({ mocks }: { mocks: Session[] }) {
               y1={y(tick)}
               y2={y(tick)}
               stroke="rgba(20,53,44,0.09)"
-              strokeWidth={tick === 0 || tick === 100 ? 1.2 : 1}
+              strokeWidth={tick === 0 || tick === maxMarks ? 1.2 : 1}
             />
             <text x={left - 9} y={y(tick) + 4} textAnchor="end" className="chart-tick">
               {tick}
@@ -423,21 +436,21 @@ function TrajectoryChart({ mocks }: { mocks: Session[] }) {
         <line
           x1={left}
           x2={W - right}
-          y1={y(60)}
-          y2={y(60)}
+          y1={y(target)}
+          y2={y(target)}
           stroke="#E46B46"
           strokeWidth={1.6}
           strokeDasharray="6 6"
         />
-        <text x={W - right} y={y(60) - 7} textAnchor="end" className="chart-target-label">
-          60 target
+        <text x={W - right} y={y(target) - 7} textAnchor="end" className="chart-target-label">
+          {target} target
         </text>
 
         {points.length > 0 && (
           <>
             {area && <path d={area} fill="url(#traj-fill)" />}
             {points.length > 1 && (
-              <path d={line} fill="none" stroke="#1D6B52" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" />
+              <path d={line} fill="none" stroke={color} strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" />
             )}
             {points.map((point, index) => (
               <g key={point.session.id}>
@@ -446,7 +459,7 @@ function TrajectoryChart({ mocks }: { mocks: Session[] }) {
                   cy={point.y}
                   r={index === points.length - 1 ? 5.5 : 4}
                   fill={index === points.length - 1 ? '#C8E45B' : '#FBF8F0'}
-                  stroke="#1D6B52"
+                  stroke={color}
                   strokeWidth={2.2}
                 />
                 {labelIndices.has(index) && (
