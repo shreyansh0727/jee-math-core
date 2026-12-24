@@ -219,5 +219,74 @@
       "$-\\mathrm{Cl}$ has a lone pair and directs ortho/para (though it deactivates); $-\\mathrm{NHCOCH_3}$, $-\\mathrm{OH}$, $-\\mathrm{OCH_3}$ and $-\\mathrm{CH_3}$ are ortho/para directors.",
       "Hence the answer is $4$."
     ]
+  },
+  {
+    "id": "pyq-chemistry-2025-jan22s1-01",
+    "subject": "chemistry",
+    "chapterId": "chem-solutions",
+    "patternId": "chem-colligative",
+    "year": 2025,
+    "session": "22 Jan 2025, Shift 1",
+    "sourceLabel": "JEE Main 2025 (22 Jan Shift 1) Chemistry paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/23/12244-JEE-Main-2025-Question-Papers-With-Solutions-22-01-2025_Shift_1-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "Compare the boiling points of the given solutions: (i) $10^{-4}\\,\\mathrm{M}$ NaCl, (ii) $10^{-3}\\,\\mathrm{M}$ NaCl, (iii) $10^{-2}\\,\\mathrm{M}$ NaCl, (iv) $10^{-4}\\,\\mathrm{M}$ urea. The correct order is",
+    "options": [
+      "(i) > (ii) > (iii) > (iv)",
+      "(iii) > (ii) > (i) > (iv)",
+      "(ii) > (i) > (iii) > (iv)",
+      "(iii) > (i) > (ii) > (iv)"
+    ],
+    "answer": 1,
+    "hint": "Boiling-point elevation is $\\Delta T_b\\propto i\\,m$: NaCl gives $i=2$, urea gives $i=1$.",
+    "solution": [
+      "$\\Delta T_b\\propto i\\,m$, with $i=2$ for NaCl and $i=1$ for urea.",
+      "Effective values of $i\\,m$: (i) $2\\times10^{-4}$, (ii) $2\\times10^{-3}$, (iii) $2\\times10^{-2}$, (iv) $1\\times10^{-4}$.",
+      "Therefore the boiling-point order is (iii) > (ii) > (i) > (iv)."
+    ]
+  },
+  {
+    "id": "pyq-chemistry-2025-jan22s1-02",
+    "subject": "chemistry",
+    "chapterId": "chem-equilibrium",
+    "patternId": "chem-equil-ionic",
+    "year": 2025,
+    "session": "22 Jan 2025, Shift 1",
+    "sourceLabel": "JEE Main 2025 (22 Jan Shift 1) Chemistry paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/23/12244-JEE-Main-2025-Question-Papers-With-Solutions-22-01-2025_Shift_1-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "For the equilibrium $\\mathrm{NH_2COONH_4(s)\\rightleftharpoons 2NH_3(g)+CO_2(g)}$, the partial pressure of $\\mathrm{CO_2}$ at equilibrium is $0.4\\ \\text{atm}$ and the total pressure is $1\\ \\text{atm}$. The value of $K_p$ at the same temperature is",
+    "options": [
+      "$0.027\\ \\text{atm}^3$",
+      "$0.064\\ \\text{atm}^3$",
+      "$0.144\\ \\text{atm}^3$",
+      "$0.216\\ \\text{atm}^3$"
+    ],
+    "answer": 2,
+    "hint": "Find $p_{\\mathrm{NH_3}}$ from the total pressure, then write $K_p=(p_{\\mathrm{NH_3}})^2(p_{\\mathrm{CO_2}})$.",
+    "solution": [
+      "Only the two gases contribute to the total pressure, so $p_{\\mathrm{NH_3}}=1-0.4=0.6\\ \\text{atm}$.",
+      "$K_p=(p_{\\mathrm{NH_3}})^2(p_{\\mathrm{CO_2}})=(0.6)^2(0.4)$.",
+      "$K_p=0.36\\times0.4=0.144\\ \\text{atm}^3$."
+    ]
+  },
+  {
+    "id": "pyq-chemistry-2025-jan22s1-03",
+    "subject": "chemistry",
+    "chapterId": "chem-electrochem",
+    "patternId": "chem-faraday-electrolysis",
+    "year": 2025,
+    "session": "22 Jan 2025, Shift 1",
+    "sourceLabel": "JEE Main 2025 (22 Jan Shift 1) Chemistry paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/23/12244-JEE-Main-2025-Question-Papers-With-Solutions-22-01-2025_Shift_1-PDF-Download.pdf",
+    "type": "numerical",
+    "prompt": "A current of $2\\ \\text{A}$ is passed through molten $\\mathrm{AlCl_3}$ for $30$ minutes. The mass (in mg) of aluminium deposited at the cathode is (nearest integer)",
+    "answer": 336,
+    "hint": "Use $m=\\frac{M\\,I\\,t}{nF}$ with $M=27\\ \\text{g mol}^{-1}$, $n=3$ and $F=96500\\ \\text{C mol}^{-1}$, then convert to mg.",
+    "solution": [
+      "Charge passed $Q=It=2\\times30\\times60=3600\\ \\text{C}$, i.e. $\\frac{3600}{96500}$ faradays.",
+      "$\\mathrm{Al^{3+}+3e^-\\to Al}$, so the mass deposited is $m=\\frac{27\\times3600}{3\\times96500}=0.33575\\ \\text{g}$.",
+      "Converting to mg gives $335.75\\ \\text{mg}\\approx336\\ \\text{mg}$."
+    ]
   }
 ]
