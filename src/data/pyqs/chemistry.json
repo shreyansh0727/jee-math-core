@@ -288,5 +288,74 @@
       "$\\mathrm{Al^{3+}+3e^-\\to Al}$, so the mass deposited is $m=\\frac{27\\times3600}{3\\times96500}=0.33575\\ \\text{g}$.",
       "Converting to mg gives $335.75\\ \\text{mg}\\approx336\\ \\text{mg}$."
     ]
+  },
+  {
+    "id": "pyq-chemistry-2025-jan23s1-01",
+    "subject": "chemistry",
+    "chapterId": "chem-coordination",
+    "patternId": "chem-coord-isomer",
+    "year": 2025,
+    "session": "23 Jan 2025, Shift 1",
+    "sourceLabel": "JEE Main 2025 (23 Jan Shift 1) Chemistry paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/23/192951-JEE-Main-2025-Question-Papers-With-Solutions-23-Jan-2025-Shift-1-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "Which of the following compounds can show fac–mer isomerism?",
+    "options": [
+      "$[\\mathrm{Co(NH_3)_6}]Cl_3$",
+      "$[\\mathrm{Co(NH_3)_3Cl_3}]$",
+      "$[\\mathrm{Co(en)_2(NH_3)_2}]Cl_3$",
+      "$[\\mathrm{Co(H_2O)_6}]Cl_3$"
+    ],
+    "answer": 1,
+    "hint": "fac–mer isomerism needs an octahedral $\\mathrm{Ma_3b_3}$ complex built from two different monodentate ligands.",
+    "solution": [
+      "$[\\mathrm{Co(NH_3)_3Cl_3}]$ is an octahedral $\\mathrm{Ma_3b_3}$ complex with monodentate $\\mathrm{NH_3}$ and $\\mathrm{Cl^-}$ ligands.",
+      "The three identical ligands can occupy three mutually adjacent positions (fac) or two opposite plus one position (mer).",
+      "$[\\mathrm{Co(NH_3)_6}]Cl_3$ and $[\\mathrm{Co(H_2O)_6}]Cl_3$ are $\\mathrm{Ma_6}$ type, and $[\\mathrm{Co(en)_2(NH_3)_2}]Cl_3$ is $\\mathrm{Ma_4b_2}$ type (cis–trans only), so fac–mer isomerism is not possible for them."
+    ]
+  },
+  {
+    "id": "pyq-chemistry-2025-jan23s1-02",
+    "subject": "chemistry",
+    "chapterId": "chem-dblock",
+    "patternId": "chem-dblock-props",
+    "year": 2025,
+    "session": "23 Jan 2025, Shift 1",
+    "sourceLabel": "JEE Main 2025 (23 Jan Shift 1) Chemistry paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/23/192951-JEE-Main-2025-Question-Papers-With-Solutions-23-Jan-2025-Shift-1-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "Which of the following pairs of ions has the same colour in aqueous solution?",
+    "options": [
+      "$\\mathrm{Ti^{4+}},\\ \\mathrm{V^{3+}}$",
+      "$\\mathrm{Cr^{2+}},\\ \\mathrm{Cu^{2+}}$",
+      "$\\mathrm{Cr^{3+}},\\ \\mathrm{Ni^{2+}}$",
+      "$\\mathrm{Mn^{3+}},\\ \\mathrm{Fe^{2+}}$"
+    ],
+    "answer": 1,
+    "hint": "Colour comes from partly filled $d$-orbitals; recall the common colours of these transition-metal ions.",
+    "solution": [
+      "$\\mathrm{Ti^{4+}}$ ($d^0$) is colourless while $\\mathrm{V^{3+}}$ ($d^2$) is green.",
+      "$\\mathrm{Cr^{2+}}$ ($d^4$) and $\\mathrm{Cu^{2+}}$ ($d^9$) are both blue.",
+      "$\\mathrm{Cr^{3+}}$ is violet and $\\mathrm{Ni^{2+}}$ is green; $\\mathrm{Mn^{3+}}$ is violet and $\\mathrm{Fe^{2+}}$ is green."
+    ]
+  },
+  {
+    "id": "pyq-chemistry-2025-jan23s1-03",
+    "subject": "chemistry",
+    "chapterId": "chem-thermo",
+    "patternId": "chem-thermo-gibbs",
+    "year": 2025,
+    "session": "23 Jan 2025, Shift 1",
+    "sourceLabel": "JEE Main 2025 (23 Jan Shift 1) Chemistry paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/23/192951-JEE-Main-2025-Question-Papers-With-Solutions-23-Jan-2025-Shift-1-PDF-Download.pdf",
+    "type": "numerical",
+    "prompt": "For a reaction, $\\Delta H=55\\ \\text{kJ mol}^{-1}$ and $\\Delta S=175\\ \\text{J mol}^{-1}\\text{K}^{-1}$. The value of the Gibbs free energy change $\\Delta G$ (in $\\text{J mol}^{-1}$) at $T=25\\,^\\circ\\text{C}$ is",
+    "answer": 2850,
+    "hint": "$\\Delta G=\\Delta H-T\\Delta S$; use $T=298\\ \\text{K}$ and express $\\Delta H$ in joules.",
+    "solution": [
+      "$T=25\\,^\\circ\\text{C}=298\\ \\text{K}$ and $\\Delta H=55\\ \\text{kJ mol}^{-1}=55000\\ \\text{J mol}^{-1}$.",
+      "$\\Delta G=\\Delta H-T\\Delta S=55000-298\\times 175$.",
+      "$\\Delta G=55000-52150=2850\\ \\text{J mol}^{-1}$."
+    ]
   }
 ]
