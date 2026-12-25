@@ -289,5 +289,74 @@
       "$2.25\\ \\text{eV}>1.9\\ \\text{eV}$ (cerium) but $2.25\\ \\text{eV}<2.5\\ \\text{eV}$ (lithium).",
       "Emission occurs only from cerium."
     ]
+  },
+  {
+    "id": "pyq-physics-2025-jan23s1-01",
+    "subject": "physics",
+    "chapterId": "phy-thermo",
+    "patternId": "phy-thermo-first",
+    "year": 2025,
+    "session": "23 Jan 2025, Shift 1",
+    "sourceLabel": "JEE Main 2025 (23 Jan Shift 1) Physics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/23/192951-JEE-Main-2025-Question-Papers-With-Solutions-23-Jan-2025-Shift-1-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "The adiabatic constant of a gas is $\\frac{3}{2}$. If the volume of the gas, initially at $0\\,^\\circ\\text{C}$, is reduced to one fourth of its original volume, then the new temperature is",
+    "options": [
+      "$0\\ \\text{K}$",
+      "$273\\ \\text{K}$",
+      "$546\\ ^\\circ\\text{C}$",
+      "$546\\ \\text{K}$"
+    ],
+    "answer": 3,
+    "hint": "For an adiabatic change $TV^{\\gamma-1}=\\text{constant}$; convert $0\\,^\\circ\\text{C}$ to kelvin before substituting.",
+    "solution": [
+      "For an adiabatic process $T_1V_1^{\\gamma-1}=T_2V_2^{\\gamma-1}$, i.e. $T_2=T_1\\left(\\frac{V_1}{V_2}\\right)^{\\gamma-1}$.",
+      "Here $T_1=0\\,^\\circ\\text{C}=273\\ \\text{K}$, $\\gamma-1=\\frac{3}{2}-1=\\frac{1}{2}$ and $\\frac{V_1}{V_2}=4$.",
+      "$T_2=273\\times 4^{1/2}=273\\times 2=546\\ \\text{K}$."
+    ]
+  },
+  {
+    "id": "pyq-physics-2025-jan23s1-02",
+    "subject": "physics",
+    "chapterId": "phy-modern",
+    "patternId": "phy-modern-atoms",
+    "year": 2025,
+    "session": "23 Jan 2025, Shift 1",
+    "sourceLabel": "JEE Main 2025 (23 Jan Shift 1) Physics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/23/192951-JEE-Main-2025-Question-Papers-With-Solutions-23-Jan-2025-Shift-1-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "In a radioactive decay, the decay constant of element $A_2$ is $3$ times that of element $A_1$. The ratio of the number of nuclei of element $A_1$ to that of element $A_2$ after one half-life of $A_2$ is (assume the initial number of nuclei is the same for both elements)",
+    "options": [
+      "$2^{1/3}$",
+      "$2^{2/3}$",
+      "$2$",
+      "$2^{5/3}$"
+    ],
+    "answer": 1,
+    "hint": "Use $N=N_0e^{-\\lambda t}$ with $\\lambda_2=3\\lambda_1$ and $t=\\frac{\\ln 2}{\\lambda_2}$.",
+    "solution": [
+      "$N_1=N_0e^{-\\lambda_1 t}$ and $N_2=N_0e^{-\\lambda_2 t}$ with $\\lambda_2=3\\lambda_1$, so $\\frac{N_1}{N_2}=e^{(\\lambda_2-\\lambda_1)t}$.",
+      "One half-life of $A_2$ is $t=\\frac{\\ln 2}{\\lambda_2}=\\frac{\\ln 2}{3\\lambda_1}$, so $N_2=\\frac{N_0}{2}$ and $N_1=N_0e^{-\\ln 2/3}=N_0\\,2^{-1/3}$.",
+      "$\\frac{N_1}{N_2}=\\frac{2^{-1/3}}{2^{-1}}=2^{1-1/3}=2^{2/3}$."
+    ]
+  },
+  {
+    "id": "pyq-physics-2025-jan23s1-03",
+    "subject": "physics",
+    "chapterId": "phy-properties",
+    "patternId": "phy-properties-thermal",
+    "year": 2025,
+    "session": "23 Jan 2025, Shift 1",
+    "sourceLabel": "JEE Main 2025 (23 Jan Shift 1) Physics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/23/192951-JEE-Main-2025-Question-Papers-With-Solutions-23-Jan-2025-Shift-1-PDF-Download.pdf",
+    "type": "numerical",
+    "prompt": "A bullet of kinetic energy $125\\ \\text{J}$ strikes a lead block and raises its temperature by $50\\,^\\circ\\text{C}$. If the specific heat of lead is $0.1\\ \\text{J g}^{-1}(^\\circ\\text{C})^{-1}$ and half of the kinetic energy of the bullet is converted into heat, the mass of the lead block is $m$ gram. Then $2m$ is",
+    "answer": 25,
+    "hint": "Only half the kinetic energy becomes heat: $\\frac{1}{2}(\\text{KE})=ms\\Delta T$.",
+    "solution": [
+      "Heat absorbed by the block $Q=\\frac{1}{2}\\times 125=62.5\\ \\text{J}$.",
+      "$Q=ms\\Delta T\\Rightarrow 62.5=m\\times 0.1\\times 50=5m$, so $m=12.5\\ \\text{g}$.",
+      "$2m=25$."
+    ]
   }
 ]
