@@ -268,5 +268,77 @@
       "Multiplying by $3^3$: $\\det\\bigl(3\\operatorname{adj}(-6\\operatorname{adj}(3A))\\bigr)=3^3(216\\cdot2916)^2=3^3(2^5 3^9)^2=2^{10}3^{21}$.",
       "So $m=21$ and $n=10$, giving $4m+2n=84+20=104$."
     ]
+  },
+  {
+    "id": "pyq-maths-2025-jan23s1-01",
+    "subject": "maths",
+    "chapterId": "sequence",
+    "patternId": "sequence-apgp",
+    "year": 2025,
+    "session": "23 Jan 2025, Shift 1",
+    "sourceLabel": "JEE Main 2025 (23 Jan Shift 1) Mathematics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/23/192951-JEE-Main-2025-Question-Papers-With-Solutions-23-Jan-2025-Shift-1-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "If the first term of an arithmetic progression is $3$ and the sum of its first four terms is equal to $\\frac{1}{5}$ of the sum of the next four terms, then the sum of its first $20$ terms is",
+    "options": [
+      "$1080$",
+      "$364$",
+      "$-1080$",
+      "$-364$"
+    ],
+    "answer": 2,
+    "hint": "Write the first four terms and the next four terms with the same $a$ and $d$, then use $S_n=\\frac n2\\bigl(2a+(n-1)d\\bigr)$.",
+    "solution": [
+      "Let the first term be $a=3$ and the common difference be $d$.",
+      "Sum of first four terms $=2(2a+3d)$; sum of the next four $=2\\bigl(2(a+4d)+3d\\bigr)=2(2a+11d)$.",
+      "$2(2a+3d)=\\frac{1}{5}\\cdot 2(2a+11d)\\Rightarrow 5(2a+3d)=2a+11d\\Rightarrow 8a+4d=0\\Rightarrow d=-2a=-6$.",
+      "$S_{20}=\\frac{20}{2}\\bigl(2(3)+19(-6)\\bigr)=10(6-114)=-1080$."
+    ]
+  },
+  {
+    "id": "pyq-maths-2025-jan23s1-02",
+    "subject": "maths",
+    "chapterId": "diffeq",
+    "patternId": "diffeq-linear",
+    "year": 2025,
+    "session": "23 Jan 2025, Shift 1",
+    "sourceLabel": "JEE Main 2025 (23 Jan Shift 1) Mathematics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/23/192951-JEE-Main-2025-Question-Papers-With-Solutions-23-Jan-2025-Shift-1-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "If the curve satisfying the differential equation $\\frac{dy}{dx}=\\frac{6-2e^{2x}y}{1+e^{2x}}$ passes through $(0,0)$ and $(\\ln 2,k)$, then $k$ is equal to",
+    "options": [
+      "$\\frac{3}{5}\\ln 3$",
+      "$\\frac{6}{5}\\ln 2$",
+      "$\\frac{8}{9}\\ln 3$",
+      "$\\frac{7}{2}\\ln 2$"
+    ],
+    "answer": 1,
+    "hint": "Rewrite as a linear equation $\\frac{dy}{dx}+\\frac{2e^{2x}}{1+e^{2x}}y=\\frac{6}{1+e^{2x}}$; the integrating factor is $1+e^{2x}$.",
+    "solution": [
+      "The equation is linear: $\\frac{dy}{dx}+\\frac{2e^{2x}}{1+e^{2x}}y=\\frac{6}{1+e^{2x}}$.",
+      "Integrating factor $=e^{\\int\\frac{2e^{2x}}{1+e^{2x}}\\,dx}=e^{\\ln(1+e^{2x})}=1+e^{2x}$, so $\\frac{d}{dx}\\bigl[y(1+e^{2x})\\bigr]=6$.",
+      "Hence $y(1+e^{2x})=6x+C$; the curve passes through $(0,0)$, so $C=0$ and $y=\\frac{6x}{1+e^{2x}}$.",
+      "At $x=\\ln 2$: $k=\\frac{6\\ln 2}{1+e^{2\\ln 2}}=\\frac{6\\ln 2}{1+4}=\\frac{6}{5}\\ln 2$."
+    ]
+  },
+  {
+    "id": "pyq-maths-2025-jan23s1-03",
+    "subject": "maths",
+    "chapterId": "matrices",
+    "patternId": "matrix-system",
+    "year": 2025,
+    "session": "23 Jan 2025, Shift 1",
+    "sourceLabel": "JEE Main 2025 (23 Jan Shift 1) Mathematics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/23/192951-JEE-Main-2025-Question-Papers-With-Solutions-23-Jan-2025-Shift-1-PDF-Download.pdf",
+    "type": "numerical",
+    "prompt": "If the system of linear equations $(\\lambda-4)x+(\\lambda-2)y+\\lambda z=0$, $2x+3y+5z=0$ and $x+2y+6z=0$ has infinitely many solutions, then $\\lambda^2+\\lambda$ is",
+    "answer": 90,
+    "hint": "A homogeneous system has infinitely many solutions exactly when the determinant of its coefficient matrix is zero.",
+    "solution": [
+      "The system is homogeneous, so it has infinitely many solutions only when $\\Delta=|A|=0$.",
+      "$\\begin{vmatrix}\\lambda-4&\\lambda-2&\\lambda\\\\2&3&5\\\\1&2&6\\end{vmatrix}=0$.",
+      "Expanding along the first row: $(\\lambda-4)(18-10)-(\\lambda-2)(12-5)+\\lambda(4-3)=8(\\lambda-4)-7(\\lambda-2)+\\lambda=2\\lambda-18=0$, so $\\lambda=9$.",
+      "$\\lambda^2+\\lambda=81+9=90$."
+    ]
   }
 ]
