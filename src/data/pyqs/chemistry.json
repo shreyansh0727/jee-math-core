@@ -357,5 +357,74 @@
       "$\\Delta G=\\Delta H-T\\Delta S=55000-298\\times 175$.",
       "$\\Delta G=55000-52150=2850\\ \\text{J mol}^{-1}$."
     ]
+  },
+  {
+    "id": "pyq-chemistry-2025-jan24s1-01",
+    "subject": "chemistry",
+    "chapterId": "chem-pblock",
+    "patternId": "chem-pblock-oxide",
+    "year": 2025,
+    "session": "24 Jan 2025, Shift 1",
+    "sourceLabel": "JEE Main 2025 (24 Jan Shift 1) Chemistry paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/25/134331-JEE-Main-2025-Question-Papers-With-Solutions-24-Jan-2025-Shift-1-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "The difference in the melting point and boiling point of oxygen and sulphur can be explained by",
+    "options": [
+      "$\\text{Electronegativity}$",
+      "$\\text{Electron gain enthalpy}$",
+      "$\\text{Atomicity}$",
+      "$\\text{Ionisation energy}$"
+    ],
+    "answer": 2,
+    "hint": "Compare what each element actually exists as in its stable state: $\\mathrm{O_2}$ versus $\\mathrm{S_8}$.",
+    "solution": [
+      "Oxygen exists as the diatomic molecule $\\mathrm{O_2}$, a gas, while sulphur exists as the polyatomic molecule $\\mathrm{S_8}$, a solid.",
+      "The much larger intermolecular (van der Waals) forces in $\\mathrm{S_8}$ follow from the number of atoms per molecule, i.e. from atomicity, so atomicity explains the difference in melting and boiling points."
+    ]
+  },
+  {
+    "id": "pyq-chemistry-2025-jan24s1-02",
+    "subject": "chemistry",
+    "chapterId": "chem-electrochem",
+    "patternId": "chem-nernst-emf",
+    "year": 2025,
+    "session": "24 Jan 2025, Shift 1",
+    "sourceLabel": "JEE Main 2025 (24 Jan Shift 1) Chemistry paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/25/134331-JEE-Main-2025-Question-Papers-With-Solutions-24-Jan-2025-Shift-1-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "Find $E^{\\circ}_{\\text{cell}}$ for the cell based on the given information: $\\mathrm{Fe^{2+}+Ag^{+}\\rightarrow Fe^{3+}+Ag}$; $\\mathrm{Ag^{+}+e^{-}\\rightarrow Ag}$, $E^{\\circ}=x\\ \\text{V}$; $\\mathrm{Fe^{2+}+2e^{-}\\rightarrow Fe}$, $E^{\\circ}=y\\ \\text{V}$; $\\mathrm{Fe^{3+}+3e^{-}\\rightarrow Fe}$, $E^{\\circ}=z\\ \\text{V}$.",
+    "options": [
+      "$x+y-z$",
+      "$x+3y-2z$",
+      "$y-2x$",
+      "$x-3z+2y$"
+    ],
+    "answer": 3,
+    "hint": "Get $E^{\\circ}(\\mathrm{Fe^{3+}/Fe^{2+}})$ from the two iron couples using $\\Delta G^{\\circ}=-nFE^{\\circ}$, then add the oxidation and reduction potentials.",
+    "solution": [
+      "For $\\mathrm{Fe^{3+}+3e^{-}\\rightarrow Fe}$: $\\Delta G^{\\circ}=-3Fz$; for $\\mathrm{Fe^{2+}+2e^{-}\\rightarrow Fe}$: $\\Delta G^{\\circ}=-2Fy$.",
+      "Subtracting gives $\\mathrm{Fe^{3+}+e^{-}\\rightarrow Fe^{2+}}$ with $\\Delta G^{\\circ}=-(3z-2y)F$, so $E^{\\circ}(\\mathrm{Fe^{3+}/Fe^{2+}})=3z-2y$.",
+      "Oxidation half $\\mathrm{Fe^{2+}\\rightarrow Fe^{3+}+e^{-}}$ has $E^{\\circ}=-(3z-2y)=2y-3z$; reduction half $\\mathrm{Ag^{+}+e^{-}\\rightarrow Ag}$ has $E^{\\circ}=x$.",
+      "$E^{\\circ}_{\\text{cell}}=x+(2y-3z)=x-3z+2y$."
+    ]
+  },
+  {
+    "id": "pyq-chemistry-2025-jan24s1-03",
+    "subject": "chemistry",
+    "chapterId": "chem-equilibrium",
+    "patternId": "chem-equil-ionic",
+    "year": 2025,
+    "session": "24 Jan 2025, Shift 1",
+    "sourceLabel": "JEE Main 2025 (24 Jan Shift 1) Chemistry paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/25/134331-JEE-Main-2025-Question-Papers-With-Solutions-24-Jan-2025-Shift-1-PDF-Download.pdf",
+    "type": "numerical",
+    "prompt": "If the $K_{sp}$ of $\\mathrm{Cr(OH)_3}$ is $1.6\\times 10^{-30}\\ \\mathrm{M^{4}}$ and the molar solubility of the salt in water is $1.56\\times 10^{-x}$, then the value of $x$ is",
+    "answer": 8,
+    "hint": "Write $\\mathrm{Cr(OH)_3(s)\\rightleftharpoons Cr^{3+}(aq)+3OH^{-}(aq)}$; then $K_{sp}=s(3s)^{3}=27s^{4}$.",
+    "solution": [
+      "For $\\mathrm{Cr(OH)_3(s)\\rightleftharpoons Cr^{3+}(aq)+3OH^{-}(aq)}$, let the solubility be $s$: $K_{sp}=s\\,(3s)^{3}=27s^{4}$.",
+      "$s^{4}=\\frac{1.6\\times 10^{-30}}{27}=5.93\\times 10^{-32}\\ \\mathrm{M^{4}}$.",
+      "$s=1.56\\times 10^{-8}\\ \\mathrm{M}$, so $x=8$."
+    ]
   }
 ]
