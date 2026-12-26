@@ -340,5 +340,76 @@
       "Expanding along the first row: $(\\lambda-4)(18-10)-(\\lambda-2)(12-5)+\\lambda(4-3)=8(\\lambda-4)-7(\\lambda-2)+\\lambda=2\\lambda-18=0$, so $\\lambda=9$.",
       "$\\lambda^2+\\lambda=81+9=90$."
     ]
+  },
+  {
+    "id": "pyq-maths-2025-jan24s1-01",
+    "subject": "maths",
+    "chapterId": "integrals",
+    "patternId": "integral-area",
+    "year": 2025,
+    "session": "24 Jan 2025, Shift 1",
+    "sourceLabel": "JEE Main 2025 (24 Jan Shift 1) Mathematics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/25/134331-JEE-Main-2025-Question-Papers-With-Solutions-24-Jan-2025-Shift-1-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "The area of the region $S=\\{(x,y): x^{2}+4x+2 \\le y \\le |x+2|\\}$ is (in sq. units)",
+    "options": [
+      "$\\frac{24}{5}$",
+      "$5$",
+      "$\\frac{20}{3}$",
+      "$7$"
+    ],
+    "answer": 2,
+    "hint": "Complete the square, $x^{2}+4x+2=(x+2)^{2}-2$, then put $u=x+2$ and find where the two curves meet.",
+    "solution": [
+      "Put $u=x+2$: the region is $u^{2}-2 \\le y \\le |u|$, and the curves meet where $u^{2}-2=|u|$, i.e. $|u|=2$, so $-2 \\le u \\le 2$.",
+      "Area $=\\displaystyle\\int_{-2}^{2}\\bigl(|u|-(u^{2}-2)\\bigr)\\,du=2\\int_{0}^{2}(u-u^{2}+2)\\,du$.",
+      "Area $=2\\left[\\frac{u^{2}}{2}-\\frac{u^{3}}{3}+2u\\right]_{0}^{2}=2\\left(2-\\frac{8}{3}+4\\right)=2\\cdot\\frac{10}{3}=\\frac{20}{3}$."
+    ]
+  },
+  {
+    "id": "pyq-maths-2025-jan24s1-02",
+    "subject": "maths",
+    "chapterId": "trigonometry",
+    "patternId": "trig-identities",
+    "year": 2025,
+    "session": "24 Jan 2025, Shift 1",
+    "sourceLabel": "JEE Main 2025 (24 Jan Shift 1) Mathematics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/25/134331-JEE-Main-2025-Question-Papers-With-Solutions-24-Jan-2025-Shift-1-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "If $\\alpha$ and $\\beta$ are real numbers such that $\\sec^{2}\\bigl(\\tan^{-1}\\alpha\\bigr)+\\operatorname{cosec}^{2}\\bigl(\\cot^{-1}\\beta\\bigr)=36$ and $\\alpha+\\beta=8$, then $\\alpha^{2}+\\beta$ is ($\\alpha<\\beta$)",
+    "options": [
+      "$23$",
+      "$14$",
+      "$24$",
+      "$27$"
+    ],
+    "answer": 1,
+    "hint": "Use $\\sec^{2}\\theta=1+\\tan^{2}\\theta$ and $\\operatorname{cosec}^{2}\\theta=1+\\cot^{2}\\theta$ to convert the equation into one in $\\alpha^{2}+\\beta^{2}$.",
+    "solution": [
+      "$\\sec^{2}\\bigl(\\tan^{-1}\\alpha\\bigr)=1+\\alpha^{2}$ and $\\operatorname{cosec}^{2}\\bigl(\\cot^{-1}\\beta\\bigr)=1+\\beta^{2}$, so $\\alpha^{2}+\\beta^{2}=36-2=34$.",
+      "$(\\alpha+\\beta)^{2}=34+2\\alpha\\beta=64\\Rightarrow \\alpha\\beta=15$.",
+      "$\\alpha,\\beta$ are the roots of $x^{2}-8x+15=0$, i.e. $3$ and $5$; since $\\alpha<\\beta$, $\\alpha=3$ and $\\beta=5$.",
+      "$\\alpha^{2}+\\beta=3^{2}+5=14$."
+    ]
+  },
+  {
+    "id": "pyq-maths-2025-jan24s1-03",
+    "subject": "maths",
+    "chapterId": "complex",
+    "patternId": "complex-quadratic",
+    "year": 2025,
+    "session": "24 Jan 2025, Shift 1",
+    "sourceLabel": "JEE Main 2025 (24 Jan Shift 1) Mathematics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/25/134331-JEE-Main-2025-Question-Papers-With-Solutions-24-Jan-2025-Shift-1-PDF-Download.pdf",
+    "type": "numerical",
+    "prompt": "The product of all real roots of the equation $(x^{2}-9x+11)^{2}-(x-4)(x-5)=2$ is",
+    "answer": 99,
+    "hint": "Put $t=x^{2}-9x+11$; then $(x-4)(x-5)=t+9$, so the equation becomes quadratic in $t$.",
+    "solution": [
+      "With $t=x^{2}-9x+11$ we have $(x-4)(x-5)=x^{2}-9x+20=t+9$, so $t^{2}-(t+9)=2$, i.e. $t^{2}-t-11=0$.",
+      "$t=\\frac{1\\pm\\sqrt{45}}{2}$, and for each value of $t$ the roots satisfy $x^{2}-9x+(11-t)=0$ with product $11-t$.",
+      "Both quadratics have discriminant $81-4(11-t)=37+4t>0$, so all four roots are real.",
+      "Product of all roots $=(11-t_1)(11-t_2)=121-11(t_1+t_2)+t_1t_2=121-11-11=99$."
+    ]
   }
 ]
