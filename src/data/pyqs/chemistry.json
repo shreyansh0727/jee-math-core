@@ -426,5 +426,80 @@
       "$s^{4}=\\frac{1.6\\times 10^{-30}}{27}=5.93\\times 10^{-32}\\ \\mathrm{M^{4}}$.",
       "$s=1.56\\times 10^{-8}\\ \\mathrm{M}$, so $x=8$."
     ]
+  },
+  {
+    "id": "pyq-chemistry-2026-jan21s1-01",
+    "subject": "chemistry",
+    "chapterId": "chem-solutions",
+    "patternId": "chem-colligative",
+    "year": 2026,
+    "session": "21 Jan 2026, Shift 1",
+    "sourceLabel": "JEE Main 2026 (21 Jan Shift 1) Chemistry paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2026/11/26/162526-21%20Jan%202026%20Shift%201%20JEE%20Main%202026%20Chemistry%20Question%20Paper%20with%20solutions.pdf",
+    "type": "mcq",
+    "prompt": "Elements $P$ and $Q$ form two types of non-volatile, non-ionizable compounds $PQ$ and $PQ_2$. When $1\\,\\text{g}$ of $PQ$ is dissolved in $50\\,\\text{g}$ of solvent $A$, $\\Delta T_b$ was $1.176\\,\\text{K}$, while when $1\\,\\text{g}$ of $PQ_2$ is dissolved in $50\\,\\text{g}$ of solvent $A$, $\\Delta T_b$ was $0.689\\,\\text{K}$. ($K_b$ of $A=5\\,\\text{K kg mol}^{-1}$.) The molar masses of elements $P$ and $Q$ (in $\\text{g mol}^{-1}$) respectively, are",
+    "options": [
+      "$60, 25$",
+      "$25, 60$",
+      "$70, 110$",
+      "$65, 145$"
+    ],
+    "answer": 1,
+    "hint": "Use $\\Delta T_b=K_b m$ for each compound, then solve for $M_P$ and $M_Q$.",
+    "solution": [
+      "$\\Delta T_b=K_b\\frac{w\\times1000}{M\\times W}$; for $PQ$: $1.176=5\\times\\frac{1\\times1000}{M_{PQ}\\times50}\\Rightarrow M_{PQ}=85.03$.",
+      "For $PQ_2$: $0.689=5\\times\\frac{1\\times1000}{M_{PQ_2}\\times50}\\Rightarrow M_{PQ_2}=145.13$.",
+      "Then $M_P+M_Q=85.03$ and $M_P+2M_Q=145.13$, giving $M_Q\\approx60$ and $M_P\\approx25$."
+    ]
+  },
+  {
+    "id": "pyq-chemistry-2026-jan21s1-02",
+    "subject": "chemistry",
+    "chapterId": "chem-pblock",
+    "patternId": "chem-pblock-oxide",
+    "year": 2026,
+    "session": "21 Jan 2026, Shift 1",
+    "sourceLabel": "JEE Main 2026 (21 Jan Shift 1) Chemistry paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2026/11/26/162526-21%20Jan%202026%20Shift%201%20JEE%20Main%202026%20Chemistry%20Question%20Paper%20with%20solutions.pdf",
+    "type": "mcq",
+    "prompt": "Given below are two statements:\nStatement I: The number of pairs among $[\\mathrm{SiO_2},\\mathrm{CO_2}]$, $[\\mathrm{SnO},\\mathrm{SnO_2}]$, $[\\mathrm{PbO},\\mathrm{PbO_2}]$ and $[\\mathrm{GeO},\\mathrm{GeO_2}]$, which contain oxides that are both amphoteric, is $2$.\nStatement II: $\\mathrm{BF_3}$ is an electron deficient molecule, can act as a Lewis acid, forms adduct with $\\mathrm{NH_3}$ and has a trigonal planar geometry.\nIn the light of the above statements, choose the correct answer from the options given below:",
+    "options": [
+      "Statement I is true but Statement II is false",
+      "Both Statement I and Statement II are false",
+      "Both Statement I and Statement II are true",
+      "Statement I is false but Statement II is true"
+    ],
+    "answer": 2,
+    "hint": "Classify each oxide as acidic or amphoteric, and check the electron count and shape of $\\mathrm{BF_3}$.",
+    "solution": [
+      "The amphoteric oxides here are $\\mathrm{SnO}$, $\\mathrm{SnO_2}$, $\\mathrm{PbO}$ and $\\mathrm{PbO_2}$, so only the pairs $[\\mathrm{SnO},\\mathrm{SnO_2}]$ and $[\\mathrm{PbO},\\mathrm{PbO_2}]$ contain amphoteric oxides; the count is $2$, so Statement I is true.",
+      "$\\mathrm{BF_3}$ has a boron atom with six valence electrons, is trigonal planar ($sp^{2}$) and accepts a lone pair from $\\mathrm{NH_3}$, so Statement II is true.",
+      "Both statements are true, so the correct option is (C)."
+    ]
+  },
+  {
+    "id": "pyq-chemistry-2026-jan21s1-03",
+    "subject": "chemistry",
+    "chapterId": "chem-bonding",
+    "patternId": "chem-bond-vsepr",
+    "year": 2026,
+    "session": "21 Jan 2026, Shift 1",
+    "sourceLabel": "JEE Main 2026 (21 Jan Shift 1) Chemistry paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2026/11/26/162526-21%20Jan%202026%20Shift%201%20JEE%20Main%202026%20Chemistry%20Question%20Paper%20with%20solutions.pdf",
+    "type": "mcq",
+    "prompt": "Given below are two statements:\nStatement I: The number of species among $\\mathrm{SF_4}$, $\\mathrm{NH_4^+}$, $[\\mathrm{NiCl_4}]^{2-}$, $\\mathrm{XeF_4}$, $[\\mathrm{PtCl_4}]^{2-}$, $\\mathrm{SeF_4}$ and $[\\mathrm{Ni(CN)_4}]^{2-}$, that have tetrahedral geometry, is $3$.\nStatement II: In the set $[\\mathrm{NO_2}, \\mathrm{BeH_2}, \\mathrm{BF_3}, \\mathrm{AlCl_3}]$, all the molecules have incomplete octet around the central atom.\nIn the light of the above statements, choose the correct answer from the options given below:",
+    "options": [
+      "Statement I is true but Statement II is false",
+      "Both Statement I and Statement II are false",
+      "Statement I is false but Statement II is true",
+      "Both Statement I and Statement II are true"
+    ],
+    "answer": 2,
+    "hint": "Use VSEPR to count tetrahedral species and check whether each central atom has eight electrons.",
+    "solution": [
+      "$\\mathrm{NH_4^+}$ and $[\\mathrm{NiCl_4}]^{2-}$ are tetrahedral, while $\\mathrm{SF_4}$ and $\\mathrm{SeF_4}$ are see-saw and $\\mathrm{XeF_4}$, $[\\mathrm{PtCl_4}]^{2-}$, $[\\mathrm{Ni(CN)_4}]^{2-}$ are square planar; the count is $2$, so Statement I is false.",
+      "In $\\mathrm{NO_2}$, $\\mathrm{BeH_2}$, $\\mathrm{BF_3}$ and $\\mathrm{AlCl_3}$, the central atom has fewer than eight electrons, so Statement II is true.",
+      "Hence Statement I is false and Statement II is true, giving option (C)."
+    ]
   }
 ]
