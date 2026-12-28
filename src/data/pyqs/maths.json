@@ -487,5 +487,65 @@
       "Among the remaining $\\binom{4}{2}=6$ unordered pairs, symmetry requires each pair $\\{x,y\\}$ to be included in both directions or omitted.",
       "Hence the number of such relations is $2^{6}=64$."
     ]
+  },
+  {
+    "id": "pyq-maths-2025-jan24s2-01",
+    "subject": "maths",
+    "chapterId": "matrices",
+    "patternId": "matrix-system",
+    "year": 2025,
+    "session": "24 Jan 2025, Shift 2",
+    "sourceLabel": "JEE Main 2025 (24 Jan Shift 2) Mathematics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/25/16561-JEE-Main-2025-Question-Papers-With-Solutions-24-Jan-2025-Shift-2-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "If the system of equations $x+2y-3z=2$, $2x+\\lambda y+5z=5$, $4x+3y+\\mu z=33$ has infinitely many solutions, then $\\lambda+\\mu$ is equal to",
+    "options": ["$\\dfrac{1334}{5}$", "$\\dfrac{1269}{5}$", "$\\dfrac{261}{5}$", "$\\dfrac{1063}{5}$"],
+    "answer": 0,
+    "hint": "Infinitely many solutions need $\\Delta=0$ along with $\\Delta_x=\\Delta_y=\\Delta_z=0$; solve $\\Delta_z=0$ for $\\lambda$ first.",
+    "solution": [
+      "The coefficient determinant is $\\Delta=\\begin{vmatrix}1&2&-3\\\\2&\\lambda&5\\\\4&3&\\mu\\end{vmatrix}=\\lambda\\mu+12\\lambda-4\\mu+7$, and consistency also requires $\\Delta_z=\\begin{vmatrix}1&2&2\\\\2&\\lambda&5\\\\4&3&33\\end{vmatrix}=25\\lambda-95=0$.",
+      "Hence $\\lambda=\\frac{19}{5}$. Putting this in $\\lambda\\mu+12\\lambda-4\\mu+7=0$ gives $\\mu\\left(\\frac{19}{5}-4\\right)=-7-\\frac{228}{5}$, i.e. $-\\frac{\\mu}{5}=-\\frac{263}{5}$, so $\\mu=263$.",
+      "Therefore $\\lambda+\\mu=\\frac{19}{5}+263=\\frac{19+1315}{5}=\\frac{1334}{5}$. With these values the system reduces to two independent equations, so the solutions are indeed infinite."
+    ]
+  },
+  {
+    "id": "pyq-maths-2025-jan24s2-02",
+    "subject": "maths",
+    "chapterId": "sequence",
+    "patternId": "sequence-apgp",
+    "year": 2025,
+    "session": "24 Jan 2025, Shift 2",
+    "sourceLabel": "JEE Main 2025 (24 Jan Shift 2) Mathematics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/25/16561-JEE-Main-2025-Question-Papers-With-Solutions-24-Jan-2025-Shift-2-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "Let $S_n$ denote the sum of the first $n$ terms of an arithmetic progression. If $S_{40}=1030$ and $S_{12}=57$, then the value of $S_{30}-S_{10}$ is",
+    "options": ["$505$", "$510$", "$515$", "$520$"],
+    "answer": 2,
+    "hint": "Turn both sums into equations in $a$ and $d$, solve them, then evaluate $S_{30}-S_{10}=20a+390d$.",
+    "solution": [
+      "$S_{40}=20(2a+39d)=1030\\Rightarrow 2a+39d=\\frac{103}{2}$ and $S_{12}=6(2a+11d)=57\\Rightarrow 2a+11d=\\frac{19}{2}$.",
+      "Subtracting gives $28d=42$, so $d=\\frac{3}{2}$ and $2a=\\frac{19}{2}-\\frac{33}{2}=-7$, i.e. $a=-\\frac{7}{2}$.",
+      "$S_{30}-S_{10}=15(2a+29d)-5(2a+9d)=20a+390d=-70+585=515$."
+    ]
+  },
+  {
+    "id": "pyq-maths-2025-jan24s2-03",
+    "subject": "maths",
+    "chapterId": "stats",
+    "patternId": "stats-classical",
+    "year": 2025,
+    "session": "24 Jan 2025, Shift 2",
+    "sourceLabel": "JEE Main 2025 (24 Jan Shift 2) Mathematics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/25/16561-JEE-Main-2025-Question-Papers-With-Solutions-24-Jan-2025-Shift-2-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "A $2\\times 2$ matrix is chosen at random with each of its four entries either $0$ or $1$. If $E$ is the event that the matrix is invertible, then $P(E)$ is",
+    "options": ["$\\dfrac{5}{8}$", "$\\dfrac{3}{8}$", "$\\dfrac{1}{8}$", "$\\dfrac{7}{8}$"],
+    "answer": 1,
+    "hint": "There are $2^4=16$ matrices; count those with $ad-bc=0$ by splitting into $ad=bc=0$ and $ad=bc=1$.",
+    "solution": [
+      "For $\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}$ with entries in $\\{0,1\\}$ there are $2^4=16$ equally likely matrices, and the matrix is singular exactly when $ad=bc$.",
+      "Among the four pairs $(x,y)\\in\\{0,1\\}^2$, three have $xy=0$ and one has $xy=1$. So $ad=bc=0$ gives $3\\times 3=9$ matrices and $ad=bc=1$ gives $1\\times 1=1$, i.e. $10$ singular matrices.",
+      "Thus $16-10=6$ matrices are invertible, giving $P(E)=\\frac{6}{16}=\\frac{3}{8}$."
+    ]
   }
 ]
