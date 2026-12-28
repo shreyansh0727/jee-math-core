@@ -495,5 +495,70 @@
       "$\\Delta U=nC_V\\Delta T=10\\times5\\times(40-30)$.",
       "$\\Delta U=500\\,\\text{cal}$."
     ]
+  },
+  {
+    "id": "pyq-physics-2025-jan24s2-01",
+    "subject": "physics",
+    "chapterId": "phy-rotational",
+    "patternId": "phy-rotational-torque",
+    "year": 2025,
+    "session": "24 Jan 2025, Shift 2",
+    "sourceLabel": "JEE Main 2025 (24 Jan Shift 2) Physics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/25/16561-JEE-Main-2025-Question-Papers-With-Solutions-24-Jan-2025-Shift-2-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "A solid sphere and a hollow sphere roll without slipping, starting from rest, through equal distances on the same inclined plane in times $t_1$ and $t_2$ respectively. Then",
+    "options": ["$t_1>t_2$", "$t_1<t_2$", "$t_1=2t_2$", "$t_1=t_2$"],
+    "answer": 1,
+    "hint": "For pure rolling down an incline $a=\\dfrac{g\\sin\\theta}{1+k^2/R^2}$; compare $k^2/R^2=\\frac{2}{5}$ for the solid sphere with $\\frac{2}{3}$ for the hollow one.",
+    "solution": [
+      "For pure rolling, $a=\\frac{g\\sin\\theta}{1+k^2/R^2}$. A solid sphere has $k^2/R^2=\\frac{2}{5}$, so $a_{\\text{solid}}=\\frac{5}{7}g\\sin\\theta$; a hollow sphere has $k^2/R^2=\\frac{2}{3}$, so $a_{\\text{hollow}}=\\frac{3}{5}g\\sin\\theta$.",
+      "Since $\\frac{5}{7}>\\frac{3}{5}$, the solid sphere has the larger acceleration.",
+      "For equal distance from rest, $t=\\sqrt{\\frac{2s}{a}}$, so the solid sphere takes less time: $t_1<t_2$."
+    ]
+  },
+  {
+    "id": "pyq-physics-2025-jan24s2-02",
+    "subject": "physics",
+    "chapterId": "phy-properties",
+    "patternId": "phy-properties-thermal",
+    "year": 2025,
+    "session": "24 Jan 2025, Shift 2",
+    "sourceLabel": "JEE Main 2025 (24 Jan Shift 2) Physics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/25/16561-JEE-Main-2025-Question-Papers-With-Solutions-24-Jan-2025-Shift-2-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "The temperature of a body falls from $40^{\\circ}\\text{C}$ to $24^{\\circ}\\text{C}$ in $4$ minutes in surroundings at $16^{\\circ}\\text{C}$. What is the temperature of the body after a further $4$ minutes?",
+    "options": [
+      "$20^{\\circ}\\text{C}$",
+      "$22^{\\circ}\\text{C}$",
+      "$\\dfrac{56}{3}^{\\circ}\\text{C}$",
+      "$17^{\\circ}\\text{C}$"
+    ],
+    "answer": 2,
+    "hint": "Use Newton's law of cooling with the average temperature of each interval.",
+    "solution": [
+      "For the first $4$ minutes the average temperature is $\\frac{40+24}{2}=32^{\\circ}\\text{C}$, so $\\frac{40-24}{4}=k(32-16)$ gives $k=\\frac{1}{4}$.",
+      "For the next $4$ minutes, averaging $24^{\\circ}\\text{C}$ and the unknown $T$: $\\frac{24-T}{4}=\\frac{1}{4}\\left(\\frac{24+T}{2}-16\\right)$.",
+      "So $24-T=\\frac{24+T}{2}-16\\Rightarrow 48-2T=T-8\\Rightarrow T=\\frac{56}{3}^{\\circ}\\text{C}$."
+    ]
+  },
+  {
+    "id": "pyq-physics-2025-jan24s2-03",
+    "subject": "physics",
+    "chapterId": "phy-electrostatics",
+    "patternId": "phy-es-field",
+    "year": 2025,
+    "session": "24 Jan 2025, Shift 2",
+    "sourceLabel": "JEE Main 2025 (24 Jan Shift 2) Physics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/25/16561-JEE-Main-2025-Question-Papers-With-Solutions-24-Jan-2025-Shift-2-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "Two identical conducting spheres are placed at a distance $l$. One of them carries a charge of $4\\times 10^{-8}\\,\\text{C}$ while the other is neutral. The spheres are now connected by a conducting wire, and the force between them is found to be $9\\times 10^{-3}\\,\\text{N}$. Then $l$ is",
+    "options": ["$4\\,\\text{cm}$", "$4\\,\\text{m}$", "$2\\,\\text{cm}$", "$1\\,\\text{cm}$"],
+    "answer": 2,
+    "hint": "Connecting the identical spheres shares the charge equally, then use Coulomb's law with $q=\\frac{Q}{2}$.",
+    "solution": [
+      "After connection the total charge $4\\times 10^{-8}\\,\\text{C}$ divides equally, so each sphere carries $q=2\\times 10^{-8}\\,\\text{C}$.",
+      "By Coulomb's law, $F=\\frac{1}{4\\pi\\varepsilon_0}\\frac{q^2}{l^2}=9\\times 10^{-3}\\,\\text{N}$ gives $\\frac{9\\times 10^{9}\\times 4\\times 10^{-16}}{l^2}=9\\times 10^{-3}$.",
+      "Hence $l^2=4\\times 10^{-4}\\,\\text{m}^2$ and $l=2\\times 10^{-2}\\,\\text{m}=2\\,\\text{cm}$."
+    ]
   }
 ]
