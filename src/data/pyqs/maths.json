@@ -547,5 +547,64 @@
       "Among the four pairs $(x,y)\\in\\{0,1\\}^2$, three have $xy=0$ and one has $xy=1$. So $ad=bc=0$ gives $3\\times 3=9$ matrices and $ad=bc=1$ gives $1\\times 1=1$, i.e. $10$ singular matrices.",
       "Thus $16-10=6$ matrices are invertible, giving $P(E)=\\frac{6}{16}=\\frac{3}{8}$."
     ]
+  },
+  {
+    "id": "pyq-maths-2025-jan22s2-01",
+    "subject": "maths",
+    "chapterId": "sequence",
+    "patternId": "sequence-apgp",
+    "year": 2025,
+    "session": "22 Jan 2025, Shift 2",
+    "sourceLabel": "JEE Main 2025 (22 Jan Shift 2) Mathematics paper (memory-based) with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/23/122614-JEE-Main-2025-Question-Papers-With-Solutions-22-01-2025-Shift-2-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "The number of terms in an arithmetic progression is $2n$. The sum of the terms at even places is $40$ and the sum of the terms at odd places is $55$. If the first term exceeds the last term by $27$, then $n$ equals",
+    "options": ["$3$", "$5$", "$7$", "$4$"],
+    "answer": 1,
+    "hint": "Group the $2n$ terms into $n$ odd-place and $n$ even-place terms; subtracting the two sums gives $-nd$.",
+    "solution": [
+      "Odd places: $a+(a+2d)+\\ldots+(a+(2n-2)d)=na+n(n-1)d=55$.",
+      "Even places: $(a+d)+\\ldots+(a+(2n-1)d)=na+n^2d=40$; subtracting gives $-nd=15$.",
+      "First minus last is $a-[a+(2n-1)d]=-(2n-1)d=27$, so $\\dfrac{2n-1}{n}=\\dfrac{27}{15}=\\dfrac95$, giving $n=5$."
+    ]
+  },
+  {
+    "id": "pyq-maths-2025-jan22s2-02",
+    "subject": "maths",
+    "chapterId": "stats",
+    "patternId": "stats-conditional",
+    "year": 2025,
+    "session": "22 Jan 2025, Shift 2",
+    "sourceLabel": "JEE Main 2025 (22 Jan Shift 2) Mathematics paper (memory-based) with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/23/122614-JEE-Main-2025-Question-Papers-With-Solutions-22-01-2025-Shift-2-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "Let $A$ and $B$ be two events such that $P(A\\cap B)=\\dfrac{1}{10}$, and $P(A\\mid B)$ and $P(B\\mid A)$ are the roots of the equation $12x^2-7x+1=0$. Then $\\dfrac{P(A'\\cup B')}{P(A'\\cap B')}$ is equal to",
+    "options": ["$\\dfrac{4}{9}$", "$\\dfrac{9}{4}$", "$\\dfrac{3}{2}$", "$\\dfrac{2}{3}$"],
+    "answer": 1,
+    "hint": "Use $P(A\\mid B)P(B\\mid A)=\\dfrac{P(A\\cap B)^2}{P(A)P(B)}$ and the sum of roots.",
+    "solution": [
+      "The roots of $12x^2-7x+1=0$ are $\\dfrac13$ and $\\dfrac14$, so $P(A\\mid B)+P(B\\mid A)=\\dfrac{7}{12}$ and $P(A\\mid B)P(B\\mid A)=\\dfrac{1}{12}$.",
+      "Thus $P(A)P(B)=\\dfrac{(1/10)^2}{1/12}=\\dfrac{3}{25}$, and $P(A\\cap B)\\left(\\dfrac{1}{P(A)}+\\dfrac{1}{P(B)}\\right)=\\dfrac{7}{12}$ gives $P(A)+P(B)=\\dfrac{7}{10}$, so $P(A\\cup B)=\\dfrac{7}{10}-\\dfrac{1}{10}=\\dfrac35$.",
+      "By De Morgan's laws $P(A'\\cup B')=1-P(A\\cap B)=\\dfrac{9}{10}$ and $P(A'\\cap B')=1-P(A\\cup B)=\\dfrac{4}{10}$, so the ratio is $\\dfrac{9/10}{4/10}=\\dfrac94$."
+    ]
+  },
+  {
+    "id": "pyq-maths-2025-jan22s2-03",
+    "subject": "maths",
+    "chapterId": "matrices",
+    "patternId": "matrix-adjoint",
+    "year": 2025,
+    "session": "22 Jan 2025, Shift 2",
+    "sourceLabel": "JEE Main 2025 (22 Jan Shift 2) Mathematics paper (memory-based) with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/23/122614-JEE-Main-2025-Question-Papers-With-Solutions-22-01-2025-Shift-2-PDF-Download.pdf",
+    "type": "numerical",
+    "prompt": "Let $A$ be a $3\\times 3$ matrix with $\\det(A)=\\dfrac12$ and $\\operatorname{tr}(A)=10$. If $B=\\operatorname{adj}(\\operatorname{adj}(2A))$, then $\\det(B)+\\operatorname{tr}(B)$ is equal to ______.",
+    "answer": 336,
+    "hint": "For an $n\\times n$ matrix $P$, $\\operatorname{adj}(\\operatorname{adj}P)=|P|^{n-2}P$; here $n=3$.",
+    "solution": [
+      "With $n=3$, $\\operatorname{adj}(\\operatorname{adj}(2A))=|2A|^{3-2}(2A)=|2A|\\cdot 2A$.",
+      "$|2A|=2^3\\det A=8\\cdot\\dfrac12=4$, so $B=4\\cdot 2A=8A$.",
+      "Hence $\\det B=8^3\\det A=512\\cdot\\dfrac12=256$, $\\operatorname{tr}B=8\\operatorname{tr}A=80$, and $\\det B+\\operatorname{tr}B=256+80=336$."
+    ]
   }
 ]
