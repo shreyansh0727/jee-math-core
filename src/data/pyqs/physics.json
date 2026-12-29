@@ -560,5 +560,62 @@
       "By Coulomb's law, $F=\\frac{1}{4\\pi\\varepsilon_0}\\frac{q^2}{l^2}=9\\times 10^{-3}\\,\\text{N}$ gives $\\frac{9\\times 10^{9}\\times 4\\times 10^{-16}}{l^2}=9\\times 10^{-3}$.",
       "Hence $l^2=4\\times 10^{-4}\\,\\text{m}^2$ and $l=2\\times 10^{-2}\\,\\text{m}=2\\,\\text{cm}$."
     ]
+  },
+  {
+    "id": "pyq-physics-2025-jan22s2-01",
+    "subject": "physics",
+    "chapterId": "phy-emi",
+    "patternId": "phy-emi-ac",
+    "year": 2025,
+    "session": "22 Jan 2025, Shift 2",
+    "sourceLabel": "JEE Main 2025 (22 Jan Shift 2) Physics paper (memory-based) with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/23/122614-JEE-Main-2025-Question-Papers-With-Solutions-22-01-2025-Shift-2-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "In a series $LCR$ circuit, the maximum amplitude of current is $I_0$ when the resistance is $R$. If the resistor is replaced by a resistor of resistance $\\dfrac{R}{2}$ (keeping the same $L$ and $C$), the maximum amplitude of current becomes",
+    "options": ["$I_0$", "$2I_0$", "$\\dfrac{I_0}{2}$", "$\\dfrac{2I_0}{3}$"],
+    "answer": 1,
+    "hint": "Maximum current occurs at resonance, where the impedance is purely resistive: $I_0=\\dfrac{\\varepsilon_0}{R}$.",
+    "solution": [
+      "At resonance $X_L=X_C$, so the impedance equals the resistance and the current amplitude is maximum: $I_0=\\dfrac{\\varepsilon_0}{R}$.",
+      "The resonance condition depends only on $L$ and $C$, so replacing $R$ by $R/2$ gives $I_0'=\\dfrac{\\varepsilon_0}{R/2}=\\dfrac{2\\varepsilon_0}{R}=2I_0$."
+    ]
+  },
+  {
+    "id": "pyq-physics-2025-jan22s2-02",
+    "subject": "physics",
+    "chapterId": "phy-rotational",
+    "patternId": "phy-rotational-torque",
+    "year": 2025,
+    "session": "22 Jan 2025, Shift 2",
+    "sourceLabel": "JEE Main 2025 (22 Jan Shift 2) Physics paper (memory-based) with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/23/122614-JEE-Main-2025-Question-Papers-With-Solutions-22-01-2025-Shift-2-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "A force $\\vec F=(\\hat i+2\\hat j-3\\hat k)\\,\\text{N}$ acts at a point whose position vector is $\\vec r=(2\\hat i-3\\hat j+7\\hat k)\\,\\text{m}$. The torque about the origin is",
+    "options": ["$(5\\hat i-12\\hat j+7\\hat k)\\,\\text{N m}$", "$(-5\\hat i-12\\hat j+8\\hat k)\\,\\text{N m}$", "$(-5\\hat i+13\\hat j+7\\hat k)\\,\\text{N m}$", "$(-5\\hat i+13\\hat j-7\\hat k)\\,\\text{N m}$"],
+    "answer": 2,
+    "hint": "Torque is $\\vec\\tau=\\vec r\\times\\vec F$; evaluate the $3\\times 3$ determinant.",
+    "solution": [
+      "$\\vec\\tau=\\vec r\\times\\vec F=\\begin{vmatrix}\\hat i&\\hat j&\\hat k\\\\2&-3&7\\\\1&2&-3\\end{vmatrix}$.",
+      "Expanding, $\\vec\\tau=\\hat i\\big[(-3)(-3)-7(2)\\big]-\\hat j\\big[2(-3)-7(1)\\big]+\\hat k\\big[2(2)-(-3)(1)\\big]$.",
+      "This equals $\\hat i(9-14)-\\hat j(-6-7)+\\hat k(4+3)=-5\\hat i+13\\hat j+7\\hat k\\,\\text{N m}$."
+    ]
+  },
+  {
+    "id": "pyq-physics-2025-jan22s2-03",
+    "subject": "physics",
+    "chapterId": "phy-kinematics",
+    "patternId": "phy-kinematics",
+    "year": 2025,
+    "session": "22 Jan 2025, Shift 2",
+    "sourceLabel": "JEE Main 2025 (22 Jan Shift 2) Physics paper (memory-based) with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/23/122614-JEE-Main-2025-Question-Papers-With-Solutions-22-01-2025-Shift-2-PDF-Download.pdf",
+    "type": "numerical",
+    "prompt": "A projectile is fired with a speed of $20\\ \\text{m s}^{-1}$ at an angle of $60^\\circ$ with the horizontal. The speed of the projectile at the highest point of its trajectory is $x\\ \\text{m s}^{-1}$. The value of $x$ is ______.",
+    "answer": 10,
+    "hint": "At the highest point the vertical velocity is zero, so the speed is the constant horizontal component $u\\cos\\theta$.",
+    "solution": [
+      "The horizontal component is constant: $u_x=u\\cos\\theta=20\\cos60^\\circ$.",
+      "At the highest point $u_y=0$, so the speed is $u_x=20\\times\\dfrac12=10\\ \\text{m s}^{-1}$."
+    ]
   }
 ]

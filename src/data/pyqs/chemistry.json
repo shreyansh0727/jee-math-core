@@ -565,5 +565,65 @@
       "With $\\ln k_i=\\ln A_i-\\frac{E_{a_i}}{RT}$, comparing the $\\frac{1}{RT}$ terms gives $E_a=\\frac{1}{2}\\left(E_{a_1}+E_{a_3}-E_{a_2}\\right)$.",
       "$E_a=\\frac{1}{2}(10+60-30)=20\\ \\text{kJ mol}^{-1}$."
     ]
+  },
+  {
+    "id": "pyq-chemistry-2025-jan22s2-01",
+    "subject": "chemistry",
+    "chapterId": "chem-solutions",
+    "patternId": "chem-colligative",
+    "year": 2025,
+    "session": "22 Jan 2025, Shift 2",
+    "sourceLabel": "JEE Main 2025 (22 Jan Shift 2) Chemistry paper (memory-based) with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/23/122614-JEE-Main-2025-Question-Papers-With-Solutions-22-01-2025-Shift-2-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "The density of a $3\\ \\text{M}$ aqueous $\\mathrm{NaOH}$ solution is $1.25\\ \\text{g mL}^{-1}$. The molality of the solution is (molar mass of $\\mathrm{NaOH}=40\\ \\text{g mol}^{-1}$)",
+    "options": ["$2.65$", "$2.5$", "$2.8$", "$3$"],
+    "answer": 0,
+    "hint": "Take $1\\ \\text{L}$ of solution: its mass is $1000d$; subtract the mass of the $3$ moles of $\\mathrm{NaOH}$ to get the solvent mass.",
+    "solution": [
+      "$1\\ \\text{L}$ of solution contains $3$ mol of $\\mathrm{NaOH}$, i.e. $3\\times40=120\\ \\text{g}$, and has mass $1000\\times1.25=1250\\ \\text{g}$.",
+      "Mass of solvent $=1250-120=1130\\ \\text{g}=1.130\\ \\text{kg}$.",
+      "Molality $=\\dfrac{3}{1.130}\\approx2.65\\ \\text{mol kg}^{-1}$."
+    ]
+  },
+  {
+    "id": "pyq-chemistry-2025-jan22s2-02",
+    "subject": "chemistry",
+    "chapterId": "chem-pblock",
+    "patternId": "chem-pblock-oxide",
+    "year": 2025,
+    "session": "22 Jan 2025, Shift 2",
+    "sourceLabel": "JEE Main 2025 (22 Jan Shift 2) Chemistry paper (memory-based) with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/23/122614-JEE-Main-2025-Question-Papers-With-Solutions-22-01-2025-Shift-2-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "Which of the following anions does not undergo disproportionation?",
+    "options": ["$\\mathrm{ClO_4^-}$", "$\\mathrm{ClO_3^-}$", "$\\mathrm{ClO_2^-}$", "$\\mathrm{ClO^-}$"],
+    "answer": 0,
+    "hint": "Disproportionation needs the central atom to be in an intermediate oxidation state; chlorine ranges from $-1$ to $+7$.",
+    "solution": [
+      "In $\\mathrm{ClO_4^-}$ the oxidation state of chlorine is $+7$, its maximum possible value.",
+      "Chlorine can show oxidation states from $-1$ to $+7$, so species with chlorine in states $0,+1,+3,+5$ can disproportionate.",
+      "Since $+7$ cannot be oxidised further, $\\mathrm{ClO_4^-}$ does not undergo disproportionation."
+    ]
+  },
+  {
+    "id": "pyq-chemistry-2025-jan22s2-03",
+    "subject": "chemistry",
+    "chapterId": "chem-equilibrium",
+    "patternId": "chem-equil-ionic",
+    "year": 2025,
+    "session": "22 Jan 2025, Shift 2",
+    "sourceLabel": "JEE Main 2025 (22 Jan Shift 2) Chemistry paper (memory-based) with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/23/122614-JEE-Main-2025-Question-Papers-With-Solutions-22-01-2025-Shift-2-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "For the salt $\\mathrm{Zr_3(PO_4)_4}$, which relation correctly expresses its molar solubility $S$ in terms of the solubility product $K_{sp}$?",
+    "options": ["$S=\\left(\\dfrac{K_{sp}}{6912}\\right)^{1/7}$", "$S=\\left(\\dfrac{K_{sp}}{144}\\right)^{1/7}$", "$S=\\dfrac{K_{sp}}{6912}$", "$\\text{None of these}$"],
+    "answer": 0,
+    "hint": "Write $\\mathrm{Zr_3(PO_4)_4}\\rightleftharpoons 3Zr^{4+}+4PO_4^{3-}$; the ion concentrations are $3S$ and $4S$.",
+    "solution": [
+      "Let the solubility be $S$: then $[\\mathrm{Zr^{4+}}]=3S$ and $[\\mathrm{PO_4^{3-}}]=4S$.",
+      "$K_{sp}=(3S)^3(4S)^4=27\\cdot256\\,S^7=6912\\,S^7$.",
+      "Hence $S=\\left(\\dfrac{K_{sp}}{6912}\\right)^{1/7}$."
+    ]
   }
 ]
