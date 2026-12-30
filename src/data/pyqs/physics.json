@@ -617,5 +617,73 @@
       "The horizontal component is constant: $u_x=u\\cos\\theta=20\\cos60^\\circ$.",
       "At the highest point $u_y=0$, so the speed is $u_x=20\\times\\dfrac12=10\\ \\text{m s}^{-1}$."
     ]
+  },
+  {
+    "id": "pyq-physics-2025-jan23s2-01",
+    "subject": "physics",
+    "chapterId": "phy-emi",
+    "patternId": "phy-emi-ac",
+    "year": 2025,
+    "session": "23 Jan 2025, Shift 2",
+    "sourceLabel": "JEE Main 2025 (23 Jan Shift 2) Physics paper (memory-based) with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/24/131125-JEE-Main-2025-Question-Papers-With-Solutions-23-Jan-2025-Shift-2-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "In a series $LCR$ circuit the inductance is $L=100\\ \\text{mH}$ and the capacitance is $C=1\\ \\text{nF}$. The angular frequency of the source at which the current has maximum amplitude is",
+    "options": [
+      "$\\dfrac{10^{4}}{2\\pi}\\ \\text{rad s}^{-1}$",
+      "$\\dfrac{10^{5}}{2\\pi}\\ \\text{rad s}^{-1}$",
+      "$10^{5}\\ \\text{rad s}^{-1}$",
+      "$10^{6}\\ \\text{rad s}^{-1}$"
+    ],
+    "answer": 2,
+    "hint": "The current amplitude is maximum at resonance, where $\\omega=\\dfrac{1}{\\sqrt{LC}}$.",
+    "solution": [
+      "At resonance the impedance is minimum, so $\\omega=\\dfrac{1}{\\sqrt{LC}}$.",
+      "$LC=(100\\times10^{-3})(1\\times10^{-9})=10^{-10}\\ \\text{s}^{2}$.",
+      "Hence $\\omega=\\dfrac{1}{\\sqrt{10^{-10}}}=10^{5}\\ \\text{rad s}^{-1}$."
+    ]
+  },
+  {
+    "id": "pyq-physics-2025-jan23s2-02",
+    "subject": "physics",
+    "chapterId": "phy-modern",
+    "patternId": "phy-modern-photoelectric",
+    "year": 2025,
+    "session": "23 Jan 2025, Shift 2",
+    "sourceLabel": "JEE Main 2025 (23 Jan Shift 2) Physics paper (memory-based) with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/24/131125-JEE-Main-2025-Question-Papers-With-Solutions-23-Jan-2025-Shift-2-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "In a photoelectric experiment the stopping potential is $2\\ \\text{V}$ and the work function of the metal is $2.14\\ \\text{eV}$. Taking $hc=1242\\ \\text{eV nm}$, the wavelength of the incident light is",
+    "options": [
+      "$200\\ \\text{nm}$",
+      "$300\\ \\text{nm}$",
+      "$600\\ \\text{nm}$",
+      "$400\\ \\text{nm}$"
+    ],
+    "answer": 1,
+    "hint": "$eV_s=\\dfrac{hc}{\\lambda}-\\phi$, so first find $E=eV_s+\\phi$.",
+    "solution": [
+      "The photon energy is $E=eV_s+\\phi=2+2.14=4.14\\ \\text{eV}$.",
+      "Then $\\lambda=\\dfrac{hc}{E}=\\dfrac{1242}{4.14}=300\\ \\text{nm}$."
+    ]
+  },
+  {
+    "id": "pyq-physics-2025-jan23s2-03",
+    "subject": "physics",
+    "chapterId": "phy-kinematics",
+    "patternId": "phy-kinematics",
+    "year": 2025,
+    "session": "23 Jan 2025, Shift 2",
+    "sourceLabel": "JEE Main 2025 (23 Jan Shift 2) Physics paper (memory-based) with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/24/131125-JEE-Main-2025-Question-Papers-With-Solutions-23-Jan-2025-Shift-2-PDF-Download.pdf",
+    "type": "numerical",
+    "prompt": "A particle of mass $m$ is projected at $60^\\circ$ with the horizontal. If its initial kinetic energy is $KE_0$ and its kinetic energy at the maximum height is $\\dfrac{KE_0}{x}$, then the value of $x$ is ______.",
+    "answer": 4,
+    "hint": "At the maximum height the speed is the horizontal component $u\\cos\\theta$.",
+    "solution": [
+      "$KE_0=\\tfrac{1}{2}mu^{2}$, and at the highest point the speed is $u\\cos60^\\circ=\\dfrac{u}{2}$.",
+      "$KE=\\tfrac{1}{2}m\\left(\\dfrac{u}{2}\\right)^{2}=\\dfrac{1}{4}\\left(\\tfrac{1}{2}mu^{2}\\right)=\\dfrac{KE_0}{4}$.",
+      "Comparing with $\\dfrac{KE_0}{x}$ gives $x=4$."
+    ]
   }
 ]
