@@ -606,5 +606,74 @@
       "$|2A|=2^3\\det A=8\\cdot\\dfrac12=4$, so $B=4\\cdot 2A=8A$.",
       "Hence $\\det B=8^3\\det A=512\\cdot\\dfrac12=256$, $\\operatorname{tr}B=8\\operatorname{tr}A=80$, and $\\det B+\\operatorname{tr}B=256+80=336$."
     ]
+  },
+  {
+    "id": "pyq-maths-2025-jan23s2-01",
+    "subject": "maths",
+    "chapterId": "stats",
+    "patternId": "stats-variance-binomial",
+    "year": 2025,
+    "session": "23 Jan 2025, Shift 2",
+    "sourceLabel": "JEE Main 2025 (23 Jan Shift 2) Mathematics paper (memory-based) with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/24/131125-JEE-Main-2025-Question-Papers-With-Solutions-23-Jan-2025-Shift-2-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "Consider the arithmetic progression $8, 21, 34, 47, \\dots, 320$. The variance of this data set is",
+    "options": [
+      "$8788$",
+      "$8614$",
+      "$720$",
+      "$9402$"
+    ],
+    "answer": 0,
+    "hint": "For an AP with common difference $d$ and $n$ terms, the variance is $\\dfrac{d^{2}(n^{2}-1)}{12}$.",
+    "solution": [
+      "The common difference is $d=13$ and the number of terms is $n=\\dfrac{320-8}{13}+1=25$.",
+      "So $\\text{Variance}=\\dfrac{d^{2}(n^{2}-1)}{12}=\\dfrac{13^{2}(25^{2}-1)}{12}=\\dfrac{169\\times 624}{12}$.",
+      "Hence the variance is $169\\times 52=8788$."
+    ]
+  },
+  {
+    "id": "pyq-maths-2025-jan23s2-02",
+    "subject": "maths",
+    "chapterId": "threed",
+    "patternId": "threed-skew",
+    "year": 2025,
+    "session": "23 Jan 2025, Shift 2",
+    "sourceLabel": "JEE Main 2025 (23 Jan Shift 2) Mathematics paper (memory-based) with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/24/131125-JEE-Main-2025-Question-Papers-With-Solutions-23-Jan-2025-Shift-2-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "If the square of the shortest distance between the lines $\\dfrac{x-2}{1}=\\dfrac{y-1}{2}=\\dfrac{z+3}{-3}$ and $\\dfrac{x+1}{2}=\\dfrac{y+3}{4}=\\dfrac{z+5}{-5}$ is $\\dfrac{m}{n}$, where $m$ and $n$ are coprime, then $m+n$ equals",
+    "options": [
+      "$6$",
+      "$9$",
+      "$21$",
+      "$14$"
+    ],
+    "answer": 1,
+    "hint": "For skew lines, $d=\\dfrac{\\left|(\\vec a_2-\\vec a_1)\\cdot(\\vec b_1\\times\\vec b_2)\\right|}{|\\vec b_1\\times\\vec b_2|}$.",
+    "solution": [
+      "$\\vec b_1\\times\\vec b_2=(1,2,-3)\\times(2,4,-5)=(2,-1,0)$, so $|\\vec b_1\\times\\vec b_2|^{2}=5$.",
+      "With $\\vec a_2-\\vec a_1=(-3,-4,-2)$ we get $(\\vec a_2-\\vec a_1)\\cdot(\\vec b_1\\times\\vec b_2)=-6+4=-2$.",
+      "Therefore $(\\text{SD})^{2}=\\dfrac{(-2)^{2}}{5}=\\dfrac{4}{5}$, so $m+n=4+5=9$."
+    ]
+  },
+  {
+    "id": "pyq-maths-2025-jan23s2-03",
+    "subject": "maths",
+    "chapterId": "matrices",
+    "patternId": "matrix-system",
+    "year": 2025,
+    "session": "23 Jan 2025, Shift 2",
+    "sourceLabel": "JEE Main 2025 (23 Jan Shift 2) Mathematics paper (memory-based) with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/24/131125-JEE-Main-2025-Question-Papers-With-Solutions-23-Jan-2025-Shift-2-PDF-Download.pdf",
+    "type": "numerical",
+    "prompt": "If the system of linear equations $x+y+z=6$, $x+2y+5z=9$, $x+5y+\\lambda z=\\mu$ has no solution, then the value of $\\lambda$ equals ______.",
+    "answer": 17,
+    "hint": "No solution means the coefficient determinant is zero while the equations stay inconsistent.",
+    "solution": [
+      "The coefficient determinant is $\\begin{vmatrix}1&1&1\\\\1&2&5\\\\1&5&\\lambda\\end{vmatrix}=\\lambda-17$, so we need $\\lambda=17$.",
+      "With $\\lambda=17$ the first two equations give $y+4z=3$, while the third reduces to $4y+16z=\\mu-6$, i.e. $12=\\mu-6$.",
+      "Thus the system is inconsistent for $\\mu\\neq 18$ and has no solution, so $\\lambda=17$."
+    ]
   }
 ]
