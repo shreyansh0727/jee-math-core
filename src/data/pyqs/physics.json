@@ -685,5 +685,80 @@
       "$KE=\\tfrac{1}{2}m\\left(\\dfrac{u}{2}\\right)^{2}=\\dfrac{1}{4}\\left(\\tfrac{1}{2}mu^{2}\\right)=\\dfrac{KE_0}{4}$.",
       "Comparing with $\\dfrac{KE_0}{x}$ gives $x=4$."
     ]
+  },
+  {
+    "id": "pyq-physics-2026-jan22s1-01",
+    "subject": "physics",
+    "chapterId": "phy-electrostatics",
+    "patternId": "phy-es-field",
+    "year": 2026,
+    "session": "22 Jan 2026, Shift 1",
+    "sourceLabel": "JEE Main 2026 (22 Jan Shift 1) Physics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2026/11/26/162847-22%20Jan%202026%20Shift%201%20JEE%20Main%20Physics2026%20Question%20Paper%20with%20solutions.pdf",
+    "type": "mcq",
+    "prompt": "Electric field in a region is given by $\\vec{E}=Ax\\,\\hat{i}+By\\,\\hat{j}$, where $A=10\\,\\text{V/m}^{2}$ and $B=5\\,\\text{V/m}^{2}$. If the electric potential at the point $(10,20)$ is $500\\,\\text{V}$, then the electric potential at the origin is ______ $\\text{V}$.",
+    "options": [
+      "$500$",
+      "$2000$",
+      "$1000$",
+      "$0$"
+    ],
+    "answer": 1,
+    "hint": "Use $\\Delta V=-\\int \\vec{E}\\cdot d\\vec{r}$ between the origin and $(10,20)$.",
+    "solution": [
+      "$V(10,20)-V(0,0)=-\\int_{(0,0)}^{(10,20)}(Ax\\,dx+By\\,dy)=-\\left[\\frac{Ax^2}{2}+\\frac{By^2}{2}\\right]_{(0,0)}^{(10,20)}$.",
+      "With $A=10$, $B=5$, $x=10$, $y=20$: $-\\left(\\frac{10\\times100}{2}+\\frac{5\\times400}{2}\\right)=-(500+1000)=-1500$ V.",
+      "$500-V_0=-1500\\Rightarrow V_0=2000$ V."
+    ]
+  },
+  {
+    "id": "pyq-physics-2026-jan22s1-02",
+    "subject": "physics",
+    "chapterId": "phy-rotational",
+    "patternId": "phy-rotational-torque",
+    "year": 2026,
+    "session": "22 Jan 2026, Shift 1",
+    "sourceLabel": "JEE Main 2026 (22 Jan Shift 1) Physics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2026/11/26/162847-22%20Jan%202026%20Shift%201%20JEE%20Main%20Physics2026%20Question%20Paper%20with%20solutions.pdf",
+    "type": "mcq",
+    "prompt": "A solid sphere of mass $5\\,\\text{kg}$ and radius $10\\,\\text{cm}$ is kept in contact with another solid sphere of mass $10\\,\\text{kg}$ and radius $20\\,\\text{cm}$. The moment of inertia of this pair of spheres about the tangent passing through the point of contact is ______ $\\text{kg}\\,\\text{m}^{2}$.",
+    "options": [
+      "$0.36$",
+      "$0.72$",
+      "$0.18$",
+      "$0.63$"
+    ],
+    "answer": 3,
+    "hint": "Shift each sphere's central moment $\\frac{2}{5}mR^2$ to the common tangent with the parallel-axis theorem.",
+    "solution": [
+      "For each sphere the axis lies at distance $R$ from its centre, so it contributes $\\frac{2}{5}mR^2+mR^2=\\frac{7}{5}mR^2$.",
+      "$I=\\frac{7}{5}\\left[5(0.10)^2+10(0.20)^2\\right]=\\frac{7}{5}(0.05+0.40)$.",
+      "$I=\\frac{7}{5}(0.45)=0.63\\ \\text{kg}\\,\\text{m}^2$."
+    ]
+  },
+  {
+    "id": "pyq-physics-2026-jan22s1-03",
+    "subject": "physics",
+    "chapterId": "phy-thermo",
+    "patternId": "phy-thermo-first",
+    "year": 2026,
+    "session": "22 Jan 2026, Shift 1",
+    "sourceLabel": "JEE Main 2026 (22 Jan Shift 1) Physics paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2026/11/26/162847-22%20Jan%202026%20Shift%201%20JEE%20Main%20Physics2026%20Question%20Paper%20with%20solutions.pdf",
+    "type": "mcq",
+    "prompt": "The volume of an ideal gas increases $8$ times and its temperature becomes $\\frac{1}{4}$ of the initial temperature during a reversible process. If there is no exchange of heat in the process ($\\Delta Q=0$), then identify the gas from the following options (assume the gases given in the options are ideal gases).",
+    "options": [
+      "$\\text{CO}_2$",
+      "$\\text{NH}_3$",
+      "$\\text{He}$",
+      "$\\text{O}_2$"
+    ],
+    "answer": 2,
+    "hint": "With $Q=0$ the process is adiabatic, so $TV^{\\gamma-1}$ stays constant; solve for $\\gamma$.",
+    "solution": [
+      "Adiabatic: $TV^{\\gamma-1}=\\text{constant}$, so $\\frac{T}{4}(8V)^{\\gamma-1}=TV^{\\gamma-1}$.",
+      "Hence $8^{\\gamma-1}=4$, i.e. $2^{3(\\gamma-1)}=2^{2}$, so $\\gamma=\\frac{5}{3}$.",
+      "$\\gamma=\\frac{5}{3}$ means $f=3$, a monatomic gas, so the gas is $\\text{He}$."
+    ]
   }
 ]
