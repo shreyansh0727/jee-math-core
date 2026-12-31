@@ -698,5 +698,70 @@
       "In $[\\text{MnF}_6]^{3-}$, $\\text{Mn}+6(-1)=-3$, so $\\text{Mn}=+3$ and $\\text{Mn}^{3+}$ is $3d^{4}$.",
       "The other complexes contain $\\text{Fe}^{3+}$ ($3d^{5}$), $\\text{Co}^{3+}$ ($3d^{6}$) and $\\text{Co}^{2+}$ ($3d^{7}$)."
     ]
+  },
+  {
+    "id": "pyq-chemistry-2026-jan22s1-01",
+    "subject": "chemistry",
+    "chapterId": "chem-bonding",
+    "patternId": "chem-bond-vsepr",
+    "year": 2026,
+    "session": "22 Jan 2026, Shift 1",
+    "sourceLabel": "JEE Main 2026 (22 Jan Shift 1) Chemistry paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2026/11/26/16297-22%20Jan%202026%20Shift%201JEE%20Main%202026%20Chemistry%20Question%20Paper%20with%20solutions.pdf",
+    "type": "mcq",
+    "prompt": "Two p-block elements $X$ and $Y$ form fluorides of the type $EF_3$. The fluoride $XF_3$ is a Lewis acid while $YF_3$ is a Lewis base. The hybridizations of the central atoms of $XF_3$ and $YF_3$ respectively are",
+    "options": [
+      "Both $sp^3$",
+      "Both $sp^2$",
+      "$sp^3$ and $sp^2$",
+      "$sp^2$ and $sp^3$"
+    ],
+    "answer": 3,
+    "hint": "A Lewis-acid $EF_3$ has an empty orbital ($\\text{BF}_3$); a Lewis-base $EF_3$ keeps a lone pair ($\\text{NF}_3$).",
+    "solution": [
+      "$XF_3$ accepts an electron pair, so $X$ is electron-deficient: $X=\\text{B}$ and $\\text{BF}_3$ is $sp^2$ with an empty $2p$ orbital.",
+      "$YF_3$ donates a lone pair, so $Y=\\text{N}$ and $\\text{NF}_3$ is $sp^3$ (three bond pairs and one lone pair).",
+      "Hence the hybridizations are $sp^2$ and $sp^3$."
+    ]
+  },
+  {
+    "id": "pyq-chemistry-2026-jan22s1-02",
+    "subject": "chemistry",
+    "chapterId": "chem-kinetics",
+    "patternId": "chem-kinetics-order",
+    "year": 2026,
+    "session": "22 Jan 2026, Shift 1",
+    "sourceLabel": "JEE Main 2026 (22 Jan Shift 1) Chemistry paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2026/11/26/16297-22%20Jan%202026%20Shift%201JEE%20Main%202026%20Chemistry%20Question%20Paper%20with%20solutions.pdf",
+    "type": "numerical",
+    "prompt": "The temperature at which the rate constants of the given two gaseous reactions become equal is ______ $\\text{K}$. (Nearest integer)\n$X\\longrightarrow Y$, $k_1=10^{6}e^{-30000/T}$; $P\\longrightarrow Q$, $k_2=10^{4}e^{-24000/T}$. Given: $\\ln 10=2.303$.",
+    "answer": 1303,
+    "tolerance": 1,
+    "hint": "Set $k_1=k_2$, divide out the powers of $10$ to get $e^{6000/T}=100$, then take logs.",
+    "solution": [
+      "$10^{6}e^{-30000/T}=10^{4}e^{-24000/T}\\Rightarrow e^{6000/T}=10^{2}=100$.",
+      "$\\frac{6000}{T}=2\\ln 10=2(2.303)=4.606$.",
+      "$T=\\frac{6000}{4.606}=1302.64\\approx 1303$ K."
+    ]
+  },
+  {
+    "id": "pyq-chemistry-2026-jan22s1-03",
+    "subject": "chemistry",
+    "chapterId": "chem-hydrocarbons",
+    "patternId": "chem-hydro-addition",
+    "year": 2026,
+    "session": "22 Jan 2026, Shift 1",
+    "sourceLabel": "JEE Main 2026 (22 Jan Shift 1) Chemistry paper with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2026/11/26/16297-22%20Jan%202026%20Shift%201JEE%20Main%202026%20Chemistry%20Question%20Paper%20with%20solutions.pdf",
+    "type": "numerical",
+    "prompt": "The cycloalkene $(X)$ on bromination consumes one mole of bromine per mole of $(X)$ and gives the product $(Y)$ in which the ratio $\\text{C}:\\text{Br}$ is $3:1$. The percentage of bromine in the product $(Y)$ is ______ %. (Nearest integer). (Given: molar mass in g mol$^{-1}$: H = 1, C = 12, O = 16, Br = 80)",
+    "answer": 66,
+    "tolerance": 1,
+    "hint": "One $\\text{Br}_2$ adds two Br atoms, so $\\text{C}:\\text{Br}=3:1$ fixes six carbons and the product formula $\\text{C}_6\\text{H}_{10}\\text{Br}_2$.",
+    "solution": [
+      "Bromination adds both atoms of $\\text{Br}_2$, so $(Y)$ has $2$ Br; $\\text{C}:\\text{Br}=3:1$ gives $6$ C, hence $(X)=\\text{C}_6\\text{H}_{10}$ and $(Y)=\\text{C}_6\\text{H}_{10}\\text{Br}_2$.",
+      "Molar mass of $(Y)$: $6(12)+10(1)+2(80)=72+10+160=242\\ \\text{g}\\,\\text{mol}^{-1}$.",
+      "$\\%\\text{Br}=\\frac{160}{242}\\times100=66.11\\approx 66$."
+    ]
   }
 ]
