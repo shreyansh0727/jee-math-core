@@ -763,5 +763,74 @@
       "Molar mass of $(Y)$: $6(12)+10(1)+2(80)=72+10+160=242\\ \\text{g}\\,\\text{mol}^{-1}$.",
       "$\\%\\text{Br}=\\frac{160}{242}\\times100=66.11\\approx 66$."
     ]
+  },
+  {
+    "id": "pyq-chemistry-2025-jan28s1-01",
+    "subject": "chemistry",
+    "chapterId": "chem-bonding",
+    "patternId": "chem-bond-vsepr",
+    "year": 2025,
+    "session": "28 Jan 2025, Shift 1",
+    "sourceLabel": "JEE Main 2025 (28 Jan Shift 1) Chemistry paper (memory-based) with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/29/18535-JEE-Main-2025-Question-Papers-With-Solutions-28-Jan-2025-Shift-1-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "Which of the following pairs of molecules have square pyramidal shape?",
+    "options": [
+      "$\\mathrm{BrF_5},\\ \\mathrm{XeOF_4}$",
+      "$\\mathrm{SbF_5},\\ \\mathrm{BrF_5}$",
+      "$\\mathrm{PCl_5},\\ \\mathrm{XeOF_4}$",
+      "$\\mathrm{PCl_5},\\ \\mathrm{SbF_5}$"
+    ],
+    "answer": 0,
+    "hint": "Square pyramidal is the $AX_5E$ shape: count five bonding pairs plus one lone pair on the central atom.",
+    "solution": [
+      "$\\mathrm{BrF_5}$: Br has 5 bond pairs and 1 lone pair ($AX_5E$), so the shape is square pyramidal.",
+      "$\\mathrm{XeOF_4}$: Xe has 5 bond pairs (one Xe=O and four Xe–F) and 1 lone pair ($AX_5E$), so the shape is square pyramidal.",
+      "$\\mathrm{SbF_5}$ and $\\mathrm{PCl_5}$ are $AX_5$ species with no lone pair, hence trigonal bipyramidal; the required pair is $\\mathrm{BrF_5},\\ \\mathrm{XeOF_4}$."
+    ]
+  },
+  {
+    "id": "pyq-chemistry-2025-jan28s1-02",
+    "subject": "chemistry",
+    "chapterId": "chem-organic-oxygen",
+    "patternId": "chem-carbonyl-tests",
+    "year": 2025,
+    "session": "28 Jan 2025, Shift 1",
+    "sourceLabel": "JEE Main 2025 (28 Jan Shift 1) Chemistry paper (memory-based) with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/29/18535-JEE-Main-2025-Question-Papers-With-Solutions-28-Jan-2025-Shift-1-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "Which of the following reaction(s)/test(s) can be used to distinguish acetaldehyde and acetone? (A) Iodoform test (B) Cannizzaro reaction (C) Aldol condensation (D) Fehling's test (E) Tollen's test (F) Clemmensen's reduction",
+    "options": [
+      "(D), (E) only",
+      "(A), (B), (C), (F) only",
+      "(B), (C), (F) only",
+      "(B), (C), (D), (E) only"
+    ],
+    "answer": 0,
+    "hint": "Only aldehydes reduce Fehling's solution and Tollens' reagent; check which other tests are given by both carbonyls or by neither.",
+    "solution": [
+      "Acetaldehyde, being an aldehyde, reduces both Fehling's solution and Tollens' reagent, while acetone (a ketone) does not, so (D) and (E) distinguish them.",
+      "The iodoform test is positive for both acetaldehyde and acetone since both contain a $\\mathrm{CH_3CO{-}}$ group, so (A) cannot distinguish them.",
+      "Aldol condensation and Clemmensen's reduction occur with both compounds, and neither gives the Cannizzaro reaction (both have $\\alpha$-H); hence only (D), (E)."
+    ]
+  },
+  {
+    "id": "pyq-chemistry-2025-jan28s1-03",
+    "subject": "chemistry",
+    "chapterId": "chem-thermo",
+    "patternId": "chem-thermo-hess",
+    "year": 2025,
+    "session": "28 Jan 2025, Shift 1",
+    "sourceLabel": "JEE Main 2025 (28 Jan Shift 1) Chemistry paper (memory-based) with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/29/18535-JEE-Main-2025-Question-Papers-With-Solutions-28-Jan-2025-Shift-1-PDF-Download.pdf",
+    "type": "numerical",
+    "prompt": "The enthalpy of formation of $\\mathrm{H(g)}$ is $222\\text{ kJ/mol}$, that of $\\mathrm{O(g)}$ is $250\\text{ kJ/mol}$ and that of $\\mathrm{H_2O(g)}$ is $-248\\text{ kJ/mol}$. What is the value of the bond energy of the $\\mathrm{O{-}H}$ bond in $\\mathrm{H_2O}$ (in kJ/mol)?",
+    "answer": 471,
+    "hint": "Form $\\mathrm{H_2O(g)}$ from $2\\mathrm{H(g)}+\\mathrm{O(g)}$: $\\Delta_fH(\\mathrm{H_2O})=2\\Delta_fH(\\mathrm{H})+\\Delta_fH(\\mathrm{O})-2\\,BE_{\\mathrm{O-H}}$.",
+    "solution": [
+      "$\\Delta_fH(\\mathrm{H_2O,g})=2\\Delta_fH(\\mathrm{H,g})+\\Delta_fH(\\mathrm{O,g})-2\\,BE_{\\mathrm{O-H}}$, because forming two O–H bonds releases $2\\,BE_{\\mathrm{O-H}}$.",
+      "Substituting: $-248=2(222)+250-2\\,BE_{\\mathrm{O-H}}=694-2\\,BE_{\\mathrm{O-H}}$.",
+      "So $2\\,BE_{\\mathrm{O-H}}=942$ and $BE_{\\mathrm{O-H}}=471\\text{ kJ/mol}$."
+    ]
   }
 ]
