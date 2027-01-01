@@ -752,5 +752,76 @@
       "Only $y\\le 16$ is allowed, so $R=\\{(3,3),(7,8),(11,13)\\}$.",
       "Symmetry also needs $(8,7)$ and $(13,11)$, so $2$ elements must be added."
     ]
+  },
+  {
+    "id": "pyq-maths-2025-jan28s1-01",
+    "subject": "maths",
+    "chapterId": "integrals",
+    "patternId": "integral-properties",
+    "year": 2025,
+    "session": "28 Jan 2025, Shift 1",
+    "sourceLabel": "JEE Main 2025 (28 Jan Shift 1) Mathematics paper (memory-based) with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/29/18535-JEE-Main-2025-Question-Papers-With-Solutions-28-Jan-2025-Shift-1-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "If $I=\\displaystyle\\int_{-\\pi/2}^{\\pi/2}\\frac{96x^2\\cos^2 x}{1+e^x}\\,dx=\\pi(\\alpha\\pi^2+\\beta)$, then $(\\alpha+\\beta)^2$ is",
+    "options": [
+      "$100$",
+      "$144$",
+      "$169$",
+      "$196$"
+    ],
+    "answer": 0,
+    "hint": "Pair $x$ with $-x$: since $\\frac{1}{1+e^x}+\\frac{1}{1+e^{-x}}=1$, the integral collapses to $\\int_0^{\\pi/2}96x^2\\cos^2x\\,dx$.",
+    "solution": [
+      "Replacing $x$ by $-x$ and adding the two forms gives $\\frac{1}{1+e^x}+\\frac{1}{1+e^{-x}}=1$, so $I=\\int_0^{\\pi/2}96x^2\\cos^2x\\,dx$.",
+      "With $\\cos^2x=\\frac{1+\\cos2x}{2}$: $I=48\\int_0^{\\pi/2}x^2\\,dx+48\\int_0^{\\pi/2}x^2\\cos2x\\,dx$.",
+      "$48\\int_0^{\\pi/2}x^2\\,dx=48\\cdot\\frac{(\\pi/2)^3}{3}=2\\pi^3$, and integration by parts gives $\\int_0^{\\pi/2}x^2\\cos2x\\,dx=\\left[\\frac{x^2\\sin2x}{2}+\\frac{x\\cos2x}{2}-\\frac{\\sin2x}{4}\\right]_0^{\\pi/2}=-\\frac{\\pi}{4}$, so the second term is $-12\\pi$.",
+      "Thus $I=2\\pi^3-12\\pi=\\pi(2\\pi^2-12)$, giving $\\alpha=2$, $\\beta=-12$ and $(\\alpha+\\beta)^2=(-10)^2=100$."
+    ]
+  },
+  {
+    "id": "pyq-maths-2025-jan28s1-02",
+    "subject": "maths",
+    "chapterId": "threed",
+    "patternId": "threed-line",
+    "year": 2025,
+    "session": "28 Jan 2025, Shift 1",
+    "sourceLabel": "JEE Main 2025 (28 Jan Shift 1) Mathematics paper (memory-based) with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/29/18535-JEE-Main-2025-Question-Papers-With-Solutions-28-Jan-2025-Shift-1-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "If the image of the point $P(4,4,3)$ in the line $\\dfrac{x-1}{2}=\\dfrac{y-2}{1}=\\dfrac{z-1}{1}$ is $Q(\\alpha,\\beta,\\gamma)$, then $\\alpha+\\beta+\\gamma$ is equal to",
+    "options": [
+      "$7$",
+      "$\\dfrac{31}{3}$",
+      "$\\dfrac{11}{3}$",
+      "$8$"
+    ],
+    "answer": 1,
+    "hint": "Take a general point on the line, force $\\overrightarrow{PR}\\cdot(2,1,1)=0$ to get the foot $R$, then $Q=2R-P$.",
+    "solution": [
+      "A general point on the line is $R(2\\lambda+1,\\ \\lambda+2,\\ \\lambda+1)$.",
+      "$\\overrightarrow{PR}=(2\\lambda-3,\\ \\lambda-2,\\ \\lambda-2)$ is perpendicular to $(2,1,1)$, so $2(2\\lambda-3)+(\\lambda-2)+(\\lambda-2)=0$, i.e. $6\\lambda=10$ and $\\lambda=\\frac{5}{3}$.",
+      "Hence $R=\\left(\\frac{13}{3},\\frac{11}{3},\\frac{8}{3}\\right)$ and $Q=2R-P=\\left(\\frac{26}{3}-4,\\frac{22}{3}-4,\\frac{16}{3}-3\\right)=\\left(\\frac{14}{3},\\frac{10}{3},\\frac{7}{3}\\right)$.",
+      "Therefore $\\alpha+\\beta+\\gamma=\\frac{14+10+7}{3}=\\frac{31}{3}$."
+    ]
+  },
+  {
+    "id": "pyq-maths-2025-jan28s1-03",
+    "subject": "maths",
+    "chapterId": "sequence",
+    "patternId": "sequence-apgp",
+    "year": 2025,
+    "session": "28 Jan 2025, Shift 1",
+    "sourceLabel": "JEE Main 2025 (28 Jan Shift 1) Mathematics paper (memory-based) with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/29/18535-JEE-Main-2025-Question-Papers-With-Solutions-28-Jan-2025-Shift-1-PDF-Download.pdf",
+    "type": "numerical",
+    "prompt": "In an arithmetic progression, $T_m=\\dfrac{1}{25}$, $T_{25}=\\dfrac{1}{20}$ and $20\\sum_{r=1}^{25}T_r=13$. Then $5m\\sum_{r=m}^{2m}T_r$ equals ______.",
+    "answer": 126,
+    "hint": "Write $T_r=a+(r-1)d$; the sum condition together with $T_{25}$ fixes $a$ and $d$, then $T_m$ fixes $m$.",
+    "solution": [
+      "$20\\sum_{r=1}^{25}T_r=20\\cdot\\frac{25}{2}(2a+24d)=13$ together with $T_{25}=a+24d=\\frac{1}{20}$ gives $a=\\frac{1}{500}$ and $d=\\frac{1}{500}$.",
+      "$T_m=a+(m-1)d=\\frac{m}{500}=\\frac{1}{25}$ gives $m=20$.",
+      "$5m\\sum_{r=m}^{2m}T_r=100\\sum_{r=20}^{40}\\frac{r}{500}=\\frac{100}{500}\\cdot\\frac{(20+40)\\cdot21}{2}=126$."
+    ]
   }
 ]
