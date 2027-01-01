@@ -760,5 +760,73 @@
       "Hence $8^{\\gamma-1}=4$, i.e. $2^{3(\\gamma-1)}=2^{2}$, so $\\gamma=\\frac{5}{3}$.",
       "$\\gamma=\\frac{5}{3}$ means $f=3$, a monatomic gas, so the gas is $\\text{He}$."
     ]
+  },
+  {
+    "id": "pyq-physics-2025-jan28s1-01",
+    "subject": "physics",
+    "chapterId": "phy-shm-waves",
+    "patternId": "phy-waves",
+    "year": 2025,
+    "session": "28 Jan 2025, Shift 1",
+    "sourceLabel": "JEE Main 2025 (28 Jan Shift 1) Physics paper (memory-based) with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/29/18535-JEE-Main-2025-Question-Papers-With-Solutions-28-Jan-2025-Shift-1-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "Statement-I: Velocity of sound in solids is more as compared to that in gases. Statement-II: Bulk modulus of a gas is more than that of solids. Which of the following is correct?",
+    "options": [
+      "Statement-I is correct, Statement-II is correct",
+      "Statement-I is correct, Statement-II is incorrect",
+      "Statement-I is incorrect, Statement-II is correct",
+      "Statement-I is incorrect, Statement-II is incorrect"
+    ],
+    "answer": 1,
+    "hint": "Sound speed is $v=\\sqrt{B/\\rho}$ in a gas and $v=\\sqrt{Y/\\rho}$ in a solid; compare the elastic moduli.",
+    "solution": [
+      "Speed of sound in a medium depends on its elastic property and its inertia: $v=\\sqrt{B/\\rho}$ for gases and $v=\\sqrt{Y/\\rho}$ for solids.",
+      "The elastic modulus of a solid is many orders of magnitude larger than that of a gas, so sound travels much faster in solids (Statement-I is correct).",
+      "For a gas the bulk modulus depends on the process and is of the order of the gas pressure ($\\sim 10^5\\text{ Pa}$), far smaller than the bulk modulus of a solid, so Statement-II is incorrect."
+    ]
+  },
+  {
+    "id": "pyq-physics-2025-jan28s1-02",
+    "subject": "physics",
+    "chapterId": "phy-modern",
+    "patternId": "phy-modern-photoelectric",
+    "year": 2025,
+    "session": "28 Jan 2025, Shift 1",
+    "sourceLabel": "JEE Main 2025 (28 Jan Shift 1) Physics paper (memory-based) with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/29/18535-JEE-Main-2025-Question-Papers-With-Solutions-28-Jan-2025-Shift-1-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "The energy of a photon of wavelength $\\lambda$ is $E_0$, which is equal to the kinetic energy of a proton of mass $m_p$. The ratio of the de Broglie wavelengths of the proton and the photon is",
+    "options": [
+      "$\\dfrac{1}{c}\\sqrt{\\dfrac{2E_0}{m_p}}$",
+      "$\\dfrac{1}{c}\\sqrt{\\dfrac{E_0}{2m_p}}$",
+      "$\\dfrac{2}{c}\\sqrt{\\dfrac{E_0}{m_p}}$",
+      "$\\dfrac{1}{2c}\\sqrt{\\dfrac{E_0}{m_p}}$"
+    ],
+    "answer": 1,
+    "hint": "For the proton $p=\\sqrt{2m_pE_0}$; for the photon $\\lambda_{ph}=hc/E_0$.",
+    "solution": [
+      "Proton: $\\frac{1}{2}m_pv^2=E_0$ gives $p=\\sqrt{2m_pE_0}$, so $\\lambda_p=\\frac{h}{\\sqrt{2m_pE_0}}$.",
+      "Photon: $\\frac{hc}{\\lambda}=E_0$ gives $\\lambda_{ph}=\\frac{hc}{E_0}$.",
+      "$\\frac{\\lambda_p}{\\lambda_{ph}}=\\frac{h}{\\sqrt{2m_pE_0}}\\cdot\\frac{E_0}{hc}=\\frac{1}{c}\\sqrt{\\frac{E_0}{2m_p}}$."
+    ]
+  },
+  {
+    "id": "pyq-physics-2025-jan28s1-03",
+    "subject": "physics",
+    "chapterId": "phy-optics",
+    "patternId": "phy-optics-wave",
+    "year": 2025,
+    "session": "28 Jan 2025, Shift 1",
+    "sourceLabel": "JEE Main 2025 (28 Jan Shift 1) Physics paper (memory-based) with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/29/18535-JEE-Main-2025-Question-Papers-With-Solutions-28-Jan-2025-Shift-1-PDF-Download.pdf",
+    "type": "numerical",
+    "prompt": "In a YDSE, the distance of the 10th bright fringe from the central maxima is 10 mm when the wavelength of light used is 600 nm. Find the distance (in mm) of the 10th bright fringe from the central maxima if light of wavelength 660 nm is used instead.",
+    "answer": 11,
+    "hint": "For the same order and geometry, bright-fringe position is proportional to wavelength: $y\\propto\\lambda$.",
+    "solution": [
+      "The $n$-th bright fringe is at $y_n=\\frac{n\\lambda D}{d}$, so for the same $n$, $D$ and $d$ we have $y\\propto\\lambda$.",
+      "$\\frac{y_2}{y_1}=\\frac{\\lambda_2}{\\lambda_1}\\Rightarrow y_2=\\frac{660\\text{ nm}}{600\\text{ nm}}\\times10\\text{ mm}=11\\text{ mm}$."
+    ]
   }
 ]
