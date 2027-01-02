@@ -828,5 +828,73 @@
       "The $n$-th bright fringe is at $y_n=\\frac{n\\lambda D}{d}$, so for the same $n$, $D$ and $d$ we have $y\\propto\\lambda$.",
       "$\\frac{y_2}{y_1}=\\frac{\\lambda_2}{\\lambda_1}\\Rightarrow y_2=\\frac{660\\text{ nm}}{600\\text{ nm}}\\times10\\text{ mm}=11\\text{ mm}$."
     ]
+  },
+  {
+    "id": "pyq-physics-2025-jan28s2-01",
+    "subject": "physics",
+    "chapterId": "phy-modern",
+    "patternId": "phy-modern-atoms",
+    "year": 2025,
+    "session": "28 Jan 2025, Shift 2",
+    "sourceLabel": "JEE Main 2025 (28 Jan Shift 2) Physics paper (memory-based) with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/29/18939-JEE-Main-2025-Question-Papers-With-Solutions-28-Jan-2025-Shift-2-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "In Bohr’s model of a single-electron atom of atomic number $z$, the frequency of revolution of the electron in the $n^{\\text{th}}$ principal orbit is proportional to",
+    "options": [
+      "$\\dfrac{z}{n^{2}}$",
+      "$\\dfrac{z^{2}}{n^{3}}$",
+      "$\\dfrac{n^{3}}{z}$",
+      "$\\dfrac{z}{n}$"
+    ],
+    "answer": 1,
+    "hint": "Use $v\\propto \\dfrac{z}{n}$ and $r\\propto \\dfrac{n^{2}}{z}$, then $f=\\dfrac{v}{2\\pi r}$.",
+    "solution": [
+      "In Bohr’s model the orbital speed is $v\\propto \\dfrac{z}{n}$ and the radius is $r\\propto \\dfrac{n^{2}}{z}$.",
+      "$f=\\dfrac{v}{2\\pi r}\\propto \\dfrac{z/n}{n^{2}/z}=\\dfrac{z^{2}}{n^{3}}$."
+    ]
+  },
+  {
+    "id": "pyq-physics-2025-jan28s2-02",
+    "subject": "physics",
+    "chapterId": "phy-magnetism",
+    "patternId": "phy-magnetism-field",
+    "year": 2025,
+    "session": "28 Jan 2025, Shift 2",
+    "sourceLabel": "JEE Main 2025 (28 Jan Shift 2) Physics paper (memory-based) with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/29/18939-JEE-Main-2025-Question-Papers-With-Solutions-28-Jan-2025-Shift-2-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "An equilateral triangular frame of side $l$ carries a current $i$. The magnetic field at its centroid is",
+    "options": [
+      "$\\dfrac{3\\mu_0 i}{4\\pi l}$",
+      "$\\dfrac{3\\mu_0 i}{\\pi l}$",
+      "$\\dfrac{9\\mu_0 i}{2\\pi l}$",
+      "$\\dfrac{\\mu_0 i}{\\pi l}$"
+    ],
+    "answer": 2,
+    "hint": "Find the field of one side at the centroid’s perpendicular distance $l/(2\\sqrt3)$, then multiply by three.",
+    "solution": [
+      "Each side is a finite wire at perpendicular distance $d=\\dfrac{l}{2\\sqrt3}$ from the centroid, subtending $60^{\\circ}$ on each half.",
+      "For one side, $B=\\dfrac{\\mu_0 i}{4\\pi d}\\cdot 2\\sin 60^{\\circ}=\\dfrac{\\mu_0 i\\sqrt3}{4\\pi d}=\\dfrac{3\\mu_0 i}{2\\pi l}$.",
+      "The three sides contribute equally and in the same sense, so $B_{\\text{total}}=3\\cdot\\dfrac{3\\mu_0 i}{2\\pi l}=\\dfrac{9\\mu_0 i}{2\\pi l}$."
+    ]
+  },
+  {
+    "id": "pyq-physics-2025-jan28s2-03",
+    "subject": "physics",
+    "chapterId": "phy-electrostatics",
+    "patternId": "phy-es-field",
+    "year": 2025,
+    "session": "28 Jan 2025, Shift 2",
+    "sourceLabel": "JEE Main 2025 (28 Jan Shift 2) Physics paper (memory-based) with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/29/18939-JEE-Main-2025-Question-Papers-With-Solutions-28-Jan-2025-Shift-2-PDF-Download.pdf",
+    "type": "numerical",
+    "prompt": "An electric dipole of moment $6\\times 10^{-6}\\ \\mathrm{C\\,m}$ is placed parallel to a uniform electric field of strength $10^{6}\\ \\mathrm{N/C}$. The work done in rotating the dipole through $180^{\\circ}$ is $X$ joules; the value of $X$ is ______.",
+    "answer": 12,
+    "hint": "Work $=U_f-U_i$ with $U=-pE\\cos\\theta$, rotating from $\\theta=0^{\\circ}$ to $\\theta=180^{\\circ}$.",
+    "solution": [
+      "The dipole energy in the field is $U=-pE\\cos\\theta$.",
+      "From $\\theta=0^{\\circ}$ to $180^{\\circ}$: $W=U_f-U_i=(-pE\\cos 180^{\\circ})-(-pE\\cos 0^{\\circ})=2pE$.",
+      "$W=2\\times 6\\times 10^{-6}\\times 10^{6}=12\\ \\mathrm{J}$."
+    ]
   }
 ]

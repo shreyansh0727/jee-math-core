@@ -832,5 +832,73 @@
       "Substituting: $-248=2(222)+250-2\\,BE_{\\mathrm{O-H}}=694-2\\,BE_{\\mathrm{O-H}}$.",
       "So $2\\,BE_{\\mathrm{O-H}}=942$ and $BE_{\\mathrm{O-H}}=471\\text{ kJ/mol}$."
     ]
+  },
+  {
+    "id": "pyq-chemistry-2025-jan28s2-01",
+    "subject": "chemistry",
+    "chapterId": "chem-atomic",
+    "patternId": "chem-atomic-quantum",
+    "year": 2025,
+    "session": "28 Jan 2025, Shift 2",
+    "sourceLabel": "JEE Main 2025 (28 Jan Shift 2) Chemistry paper (memory-based) with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/29/18939-JEE-Main-2025-Question-Papers-With-Solutions-28-Jan-2025-Shift-2-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "The correct order of increasing energy of the following subshells $1s$, $2s$, $3p$, $3d$ is",
+    "options": [
+      "$1s<2s<3d<3p$",
+      "$2s<1s<3p<3d$",
+      "$1s<3p<2s<3d$",
+      "$1s<2s<3p<3d$"
+    ],
+    "answer": 3,
+    "hint": "Order subshells by $(n+l)$; when $(n+l)$ ties, the smaller $n$ lies lower.",
+    "solution": [
+      "Apply the $(n+l)$ rule: $1s\\to 1$, $2s\\to 2$, $3p\\to 4$, $3d\\to 5$.",
+      "All values are distinct, so increasing $(n+l)$ fixes the order: $1s<2s<3p<3d$."
+    ]
+  },
+  {
+    "id": "pyq-chemistry-2025-jan28s2-02",
+    "subject": "chemistry",
+    "chapterId": "chem-coordination",
+    "patternId": "chem-coord-magnetism",
+    "year": 2025,
+    "session": "28 Jan 2025, Shift 2",
+    "sourceLabel": "JEE Main 2025 (28 Jan Shift 2) Chemistry paper (memory-based) with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/29/18939-JEE-Main-2025-Question-Papers-With-Solutions-28-Jan-2025-Shift-2-PDF-Download.pdf",
+    "type": "mcq",
+    "prompt": "Which of the following complexes is paramagnetic?",
+    "options": [
+      "$[\\mathrm{NiCl_4}]^{2-}$",
+      "$[\\mathrm{Ni(CO)_4}]$",
+      "$[\\mathrm{Ni(CN)_4}]^{2-}$",
+      "$[\\mathrm{Fe(CO)_5}]$"
+    ],
+    "answer": 0,
+    "hint": "Count the $d$-electrons and check whether the ligand is weak or strong field to find unpaired electrons.",
+    "solution": [
+      "$[\\mathrm{NiCl_4}]^{2-}$: $\\mathrm{Ni^{2+}}$ is $d^{8}$ with weak-field $\\mathrm{Cl^-}$ in a tetrahedral field, giving two unpaired electrons — paramagnetic.",
+      "$[\\mathrm{Ni(CO)_4}]$ ($\\mathrm{Ni^{0}}$ is $d^{10}$) and $[\\mathrm{Fe(CO)_5}]$ ($\\mathrm{Fe^{0}}$ is $d^{8}$ with strong-field $\\mathrm{CO}$) have no unpaired electrons.",
+      "$[\\mathrm{Ni(CN)_4}]^{2-}$: $d^{8}$ with strong-field $\\mathrm{CN^-}$ in a square-planar field pairs all electrons, so it is diamagnetic."
+    ]
+  },
+  {
+    "id": "pyq-chemistry-2025-jan28s2-03",
+    "subject": "chemistry",
+    "chapterId": "chem-bonding",
+    "patternId": "chem-bond-vsepr",
+    "year": 2025,
+    "session": "28 Jan 2025, Shift 2",
+    "sourceLabel": "JEE Main 2025 (28 Jan Shift 2) Chemistry paper (memory-based) with answer key — eSaral",
+    "sourceUrl": "https://www.esaral.com/media/uploads/2025/1/29/18939-JEE-Main-2025-Question-Papers-With-Solutions-28-Jan-2025-Shift-2-PDF-Download.pdf",
+    "type": "numerical",
+    "prompt": "The number of paramagnetic species among $\\mathrm{O_2}$, $\\mathrm{O_2^{+}}$, $\\mathrm{O_2^{-}}$, $\\mathrm{NO_2}$, $\\mathrm{NO}$ and $\\mathrm{CO}$ is ______.",
+    "answer": 5,
+    "hint": "Check for unpaired electrons from molecular-orbital or valence-electron counting.",
+    "solution": [
+      "$\\mathrm{O_2}$ ($16e^-$), $\\mathrm{O_2^{+}}$ ($15e^-$) and $\\mathrm{O_2^{-}}$ ($17e^-$) each have unpaired electrons in $\\pi^{*}$ orbitals — paramagnetic.",
+      "$\\mathrm{NO_2}$ has an odd electron and $\\mathrm{NO}$ ($15e^-$) is also paramagnetic.",
+      "$\\mathrm{CO}$ ($14e^-$) has all electrons paired — diamagnetic. Hence the number of paramagnetic species is $5$."
+    ]
   }
 ]
